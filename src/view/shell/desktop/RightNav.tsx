@@ -87,8 +87,7 @@ export function DesktopRightNav({
    * scrollbar offset, which is only non-zero while a modal is open.
    */
   const endSpace = windowWidth / 2 - Math.abs(layout.endNavOffset) - outerWidth
-  const qrCardOverlaps =
-    endSpace < APP_QR_CARD_MARGIN + APP_QR_CARD_WIDTH
+  const qrCardOverlaps = endSpace < APP_QR_CARD_MARGIN + APP_QR_CARD_WIDTH
 
   return (
     <View

@@ -71,9 +71,12 @@ describe('Torah quote insertion', () => {
     'https://example.com/Rosh_Hashanah.22b',
     'Rosh_Hashanah.22b is the filename I saved',
     '— another citation\nI will read Rosh Hashanah 22b later',
-  ])('does not mistake unrelated prose or links for an inserted quote: %s', text => {
-    expect(isTorahQuoteAlreadyIncluded(text, source)).toBe(false)
-  })
+  ])(
+    'does not mistake unrelated prose or links for an inserted quote: %s',
+    text => {
+      expect(isTorahQuoteAlreadyIncluded(text, source)).toBe(false)
+    },
+  )
 
   it('preserves and compares a malformed pasted ref without throwing', () => {
     const malformed = {...source, ref: 'Genesis%ZZ 1:1', heRef: '', uri: ''}

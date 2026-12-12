@@ -33,7 +33,9 @@ describe('getAppQrUrl', () => {
         {type: 'post', name: 'alice.torah.example', rkey: '3abc'},
         'https://torah.example',
       ),
-    ).toBe('https://torah.example/profile/alice.torah.example/post/3abc?ref=web_qr')
+    ).toBe(
+      'https://torah.example/profile/alice.torah.example/post/3abc?ref=web_qr',
+    )
   })
 
   it('keeps DID profiles local and removes a trailing origin slash', () => {

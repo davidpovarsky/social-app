@@ -45,7 +45,7 @@ describe('source reader request lifecycle', () => {
     jest.resetAllMocks()
     jest
       .mocked(resolveTorahSource)
-      .mockImplementation(async ref => sourceFor(ref))
+      .mockImplementation(ref => Promise.resolve(sourceFor(ref)))
     jest.mocked(getText).mockResolvedValue(primaryText)
     jest.mocked(getManuscripts).mockResolvedValue([])
   })
@@ -60,7 +60,10 @@ describe('source reader request lifecycle', () => {
     expect(result.current.text).toBe(primaryText)
     expect(result.current.manuscripts).toEqual([])
 
-    await act(async () => optional.resolve([manuscript]))
+    await act(async () => {
+      optional.resolve([manuscript])
+      await optional.promise
+    })
     expect(result.current.manuscripts).toEqual([manuscript])
     expect(result.current.text).toBe(primaryText)
   })
@@ -68,7 +71,7 @@ describe('source reader request lifecycle', () => {
   it('clears the old source and manuscripts while a new source loads or fails', async () => {
     jest.mocked(getManuscripts).mockResolvedValueOnce([manuscript])
     const {result, rerender} = renderHook(
-      ({sourceRef}) => useSourceReaderData(sourceRef),
+      ({sourceRef}: {sourceRef: string}) => useSourceReaderData(sourceRef),
       {initialProps: {sourceRef: firstRef}},
     )
     await waitFor(() => expect(result.current.source?.ref).toBe(firstRef))
@@ -86,8 +89,8 @@ describe('source reader request lifecycle', () => {
     expect(result.current.text).toBeUndefined()
     expect(result.current.manuscripts).toEqual([])
 
-    await act(async () => pending.reject(new Error('offline')))
-    expect(result.current.isLoading).toBe(false)
+    act(() => pending.reject(new Error('offline')))
+    await waitFor(() => expect(result.current.isLoading).toBe(false))
     expect(result.current.error?.message).toBe('offline')
     expect(result.current.source).toBeUndefined()
     expect(result.current.text).toBeUndefined()
@@ -102,7 +105,7 @@ describe('source reader request lifecycle', () => {
     jest.mocked(getText).mockReturnValueOnce(oldText.promise)
     jest.mocked(getManuscripts).mockReturnValueOnce(oldManuscripts.promise)
     const {result, rerender} = renderHook(
-      ({sourceRef}) => useSourceReaderData(sourceRef),
+      ({sourceRef}: {sourceRef: string}) => useSourceReaderData(sourceRef),
       {initialProps: {sourceRef: firstRef}},
     )
     const oldSignal = jest.mocked(getText).mock.calls[0][1]
@@ -115,6 +118,11 @@ describe('source reader request lifecycle', () => {
       oldSource.resolve(sourceFor(firstRef))
       oldText.resolve({versions: [{language: 'he', text: ['ישן']}]})
       oldManuscripts.resolve([manuscript])
+      await Promise.all([
+        oldSource.promise,
+        oldText.promise,
+        oldManuscripts.promise,
+      ])
     })
     expect(result.current.source?.ref).toBe(nextRef)
     expect(result.current.text).toBe(primaryText)
@@ -135,7 +143,10 @@ describe('source reader request lifecycle', () => {
     expect(result.current.error).toBeUndefined()
     expect(oldSignal?.aborted).toBe(true)
 
-    await act(async () => retryText.resolve(primaryText))
+    await act(async () => {
+      retryText.resolve(primaryText)
+      await retryText.promise
+    })
     expect(result.current.source?.ref).toBe(firstRef)
     expect(result.current.text).toBe(primaryText)
     expect(result.current.error).toBeUndefined()

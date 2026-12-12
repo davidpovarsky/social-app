@@ -32,11 +32,12 @@ jest.mock('#/components/icons/Chevron', () => ({
 }))
 jest.mock('#/components/RichText', () => ({RichText: () => null}))
 jest.mock('#/components/Typography', () => ({
-  Text: require('react-native').Text,
+  Text: jest.requireActual<typeof import('react-native')>('react-native').Text,
 }))
 jest.mock('#/components/PostControls', () => {
-  const {createElement} = require('react')
-  const {Pressable} = require('react-native')
+  const {createElement} = jest.requireActual<typeof import('react')>('react')
+  const {Pressable} =
+    jest.requireActual<typeof import('react-native')>('react-native')
   return {
     PostControls: ({onPressReply}: {onPressReply: () => void}) =>
       createElement(Pressable, {
@@ -60,7 +61,10 @@ jest.mock('react-native-safe-area-context', () => ({
 }))
 jest.mock('react-native-reanimated', () => ({
   __esModule: true,
-  default: {View: require('react-native').View},
+  default: {
+    View: jest.requireActual<typeof import('react-native')>('react-native')
+      .View,
+  },
   interpolate: () => 104,
   runOnJS: (callback: () => void) => callback,
   useAnimatedStyle: () => ({}),
