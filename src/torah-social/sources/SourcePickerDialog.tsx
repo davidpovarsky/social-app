@@ -269,7 +269,7 @@ export function SourcePickerDialog({
                               t.atoms.border_contrast_medium,
                               {
                                 backgroundColor:
-                                  t.name === 'dark' ? '#1c1b18' : '#faf8f5',
+                                  t.name !== 'light' ? '#1c1b18' : '#faf8f5',
                                 borderRightWidth: 3,
                                 borderRightColor: t.palette.primary_500,
                               },
@@ -293,7 +293,7 @@ export function SourcePickerDialog({
                                 a.rounded_full,
                                 {
                                   backgroundColor:
-                                    t.name === 'dark'
+                                    t.name !== 'light'
                                       ? t.palette.contrast_100
                                       : t.palette.contrast_50,
                                 },
@@ -348,7 +348,7 @@ export function SourcePickerDialog({
                   a.border,
                   t.atoms.border_contrast_low,
                   {
-                    backgroundColor: t.name === 'dark' ? '#1E1B15' : '#FCF9F2',
+                    backgroundColor: t.name !== 'light' ? '#1E1B15' : '#FCF9F2',
                     borderRightWidth: 4,
                     borderRightColor: '#C4973B',
                   },

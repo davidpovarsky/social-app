@@ -216,7 +216,7 @@ export function SourceReaderDialog({
                       a.rounded_full,
                       language === 'he' && {
                         backgroundColor:
-                          t.name === 'dark'
+                          t.name !== 'light'
                             ? t.palette.contrast_100
                             : t.palette.contrast_50,
                       },
@@ -242,7 +242,7 @@ export function SourceReaderDialog({
                       a.rounded_full,
                       language === 'en' && {
                         backgroundColor:
-                          t.name === 'dark'
+                          t.name !== 'light'
                             ? t.palette.contrast_100
                             : t.palette.contrast_50,
                       },
@@ -300,7 +300,7 @@ export function SourceReaderDialog({
                 a.border_b,
                 t.atoms.border_contrast_low,
                 {
-                  backgroundColor: t.name === 'dark' ? '#1c1b18' : '#faf8f5',
+                  backgroundColor: t.name !== 'light' ? '#1c1b18' : '#faf8f5',
                 },
               ]}>
               <Text style={[a.text_xs, t.atoms.text_contrast_medium]}>

@@ -37,7 +37,7 @@ export function TorahQuoteBlock({
           t.atoms.border_contrast_low,
           styles.card,
           {
-            backgroundColor: t.name === 'dark' ? '#1E1B15' : '#FCF9F2',
+            backgroundColor: t.name !== 'light' ? '#1E1B15' : '#FCF9F2',
             borderRightWidth: 4,
             borderRightColor: '#C4973B',
             opacity: pressed ? 0.85 : 1,

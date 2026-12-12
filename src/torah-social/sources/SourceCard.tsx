@@ -80,7 +80,7 @@ export function TorahSourceCard({
           a.overflow_hidden,
           t.atoms.border_contrast_low,
           {
-            backgroundColor: t.name === 'dark' ? '#181714' : '#faf9f6',
+            backgroundColor: t.name !== 'light' ? '#181714' : '#faf9f6',
             borderRightWidth: isRTL ? 3 : 1,
             borderLeftWidth: isRTL ? 1 : 3,
             borderRightColor: isRTL
