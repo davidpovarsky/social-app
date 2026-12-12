@@ -6,7 +6,9 @@ import {useMutation} from '@tanstack/react-query'
 
 import {logger} from '#/logger'
 import {useAppviewClient} from '#/state/session'
+import {TORAH_ISOLATED_NETWORK} from '#/env'
 import {com} from '#/lexicons'
+import {getIsolatedReportService} from '#/torah-social/network'
 import {NEW_TO_OLD_REASONS_MAP, REPORT_MOD_TOOL_NAME} from './const'
 import {type ReportState} from './state'
 import {type ParsedReportSubject} from './types'
@@ -34,12 +36,12 @@ export function useSubmitReportMutation() {
       if (!state.selectedOption) {
         throw new Error(_(msg`Please select a reason for this report`))
       }
-      if (!state.selectedLabeler) {
+      if (!TORAH_ISOLATED_NETWORK && !state.selectedLabeler) {
         throw new Error(_(msg`Please select a moderation service`))
       }
 
       const labeler = state.selectedLabeler
-      const labelerSupportedReasonTypes = labeler.reasonTypes || []
+      const labelerSupportedReasonTypes = labeler?.reasonTypes || []
 
       let reasonType = state.selectedOption.reason
       const backwardsCompatibleReasonType = NEW_TO_OLD_REASONS_MAP[reasonType]
@@ -128,7 +130,7 @@ export function useSubmitReportMutation() {
         state.includeVideoTimestamp &&
         videoTimestampSeconds != null &&
         subject.type === 'post' &&
-        labeler.creator.did === api.moderation.did
+        (TORAH_ISOLATED_NETWORK || labeler?.creator.did === api.moderation.did)
           ? {videoTimestampSeconds}
           : undefined
 
@@ -139,10 +141,10 @@ export function useSubmitReportMutation() {
         }
       }
 
-      if (__DEV__) {
+      if (__DEV__ && !TORAH_ISOLATED_NETWORK) {
         logger.info('Submitting report (dry run)', {
           labeler: {
-            handle: labeler.creator.handle,
+            handle: labeler?.creator.handle,
           },
           report,
         })
@@ -157,11 +159,21 @@ export function useSubmitReportMutation() {
          * accepted. Both options are needed: strict parsing and schema
          * validation each reject the id on their own.
          */
-        await client.call(com.atproto.moderation.createReport, report, {
-          service: `${labeler.creator.did}#atproto_labeler`,
-          validateResponse: false,
-          strictResponseProcessing: false,
-        })
+        if (TORAH_ISOLATED_NETWORK) {
+          // This endpoint is owned by the configured AppView. It does not
+          // require a fabricated labeler profile or public DID discovery.
+          await client.call(com.atproto.moderation.createReport, report, {
+            service: getIsolatedReportService(),
+            validateResponse: true,
+            strictResponseProcessing: true,
+          })
+        } else if (labeler) {
+          await client.call(com.atproto.moderation.createReport, report, {
+            service: `${labeler.creator.did}#atproto_labeler`,
+            validateResponse: false,
+            strictResponseProcessing: false,
+          })
+        }
       }
     },
   })

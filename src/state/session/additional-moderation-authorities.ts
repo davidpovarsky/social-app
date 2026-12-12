@@ -1,5 +1,6 @@
 import {Client} from '@atproto/lex'
 
+import {TORAH_ISOLATED_NETWORK} from '#/env'
 import {device} from '#/storage'
 
 export const BR_LABELER = 'did:plc:ekitcvx7uwnauoqy5oest3hm' // Brazil
@@ -69,6 +70,9 @@ export function isNonConfigurableModerationAuthority(did: string) {
 }
 
 export function configureAdditionalModerationAuthorities() {
+  // The independent service supplies its own moderation authority. Country
+  // defaults belonging to Bluesky must not be added to that network's headers.
+  if (TORAH_ISOLATED_NETWORK) return
   const geolocation = device.get(['mergedGeolocation'])
   // default to all
   let additionalLabelers: string[] = MODERATION_AUTHORITIES_DIDS
@@ -84,7 +88,7 @@ export function configureAdditionalModerationAuthorities() {
 
   /*
    * Merge with whatever is already on the static rather than replacing it, so
-   * `switchToBskyAppLabeler`'s entry survives.
+   * `switchToNetworkAppLabeler`'s entry survives.
    */
   const appLabelers = Array.from(
     new Set<string>([...Client.appLabelers, ...additionalLabelers]),

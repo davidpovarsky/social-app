@@ -6,11 +6,8 @@ import {type Client} from '@atproto/lex'
 import BackgroundNotificationHandler from '@bsky.app/expo-background-notification-handler'
 import debounce from 'lodash.debounce'
 
-import {
-  NOTIF_SERVICE,
-  PUBLIC_APPVIEW_DID,
-  PUBLIC_STAGING_APPVIEW_DID,
-} from '#/lib/constants'
+import {NOTIF_SERVICE} from '#/lib/constants'
+import {getPushRegistrationTarget} from '#/lib/notifications/service'
 import {logger as notyLogger} from '#/lib/notifications/util'
 import {isNetworkError} from '#/lib/strings/errors'
 import {type SessionAccount, usePdsClient, useSession} from '#/state/session'
@@ -51,16 +48,14 @@ async function _registerPushToken({
 }) {
   try {
     const payload: app.bsky.notification.registerPush.$InputBody = {
-      serviceDid: currentAccount.service?.includes('staging')
-        ? PUBLIC_STAGING_APPVIEW_DID
-        : PUBLIC_APPVIEW_DID,
+      ...getPushRegistrationTarget(currentAccount.service),
       platform: Platform.OS,
       token: token.data,
-      appId: 'xyz.blueskyweb.app',
       ageRestricted: extra.ageRestricted ?? false,
     }
 
-    notyLogger.debug(`registerPushToken: registering`, {...payload})
+    const {token: _token, ...registrationInfo} = payload
+    notyLogger.debug(`registerPushToken: registering`, registrationInfo)
 
     await client.call(app.bsky.notification.registerPush, payload, {
       service: NOTIF_SERVICE,
@@ -354,12 +349,9 @@ export async function unregisterPushToken(clients: TemporaryPushClient[]) {
         await client.call(
           app.bsky.notification.unregisterPush,
           {
-            serviceDid: service.includes('staging')
-              ? PUBLIC_STAGING_APPVIEW_DID
-              : PUBLIC_APPVIEW_DID,
+            ...getPushRegistrationTarget(service),
             platform: Platform.OS,
             token: token.data,
-            appId: 'xyz.blueskyweb.app',
           },
           {
             service: NOTIF_SERVICE,

@@ -51,11 +51,10 @@ export function buildPdsClient(agent: Agent): Client {
 /**
  * Build the signed-in chat {@link Client}.
  *
- * {@link CHAT_PROXY_SERVICE} (`${CHAT_PROXY_DID}#bsky_chat`, default
- * `did:web:api.bsky.chat#bsky_chat`) is the client's `service`, so `chat.bsky.*`
- * calls are proxied to the chat service. The DID is read from the
- * env-configurable `CHAT_PROXY_DID` rather than a hard-coded constant, so it can
- * be retargeted per environment.
+ * {@link CHAT_PROXY_SERVICE} uses `#bsky_chat` for a separate chat service.
+ * In the isolated network, equal explicitly configured chat/AppView DIDs use
+ * `#bsky_appview`, matching the operator's cohosted service and PDS routing.
+ * Distinct service DIDs keep normal discovery and its transport protections.
  *
  * Unlike the PDS client, chat carries moderation authorities. The service uses
  * them to hydrate labels on profiles embedded in conversation responses, so

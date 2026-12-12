@@ -56,6 +56,8 @@ export type ReportAction =
   | {
       type: 'selectOption'
       option: ReportOption
+      /** Independent reports stay in the network's local report flow. */
+      localReport?: boolean
     }
   | {
       type: 'clearOption'
@@ -124,6 +126,7 @@ export function reducer(state: ReportState, action: ReportAction): ReportState {
       }
     case 'selectOption': {
       const isNcii =
+        !action.localReport &&
         action.option.reason === tools.ozone.report.defs.reasonSexualNCII.value
       return {
         ...state,

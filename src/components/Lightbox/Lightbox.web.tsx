@@ -416,6 +416,7 @@ function LightboxGalleryItem({
           source={{uri: source}}
           alt={alt}
           accessibilityLabel={alt ?? ''}
+          accessibilityHint={undefined}
           style={[a.w_full, a.h_full, zoomInWhenReady]}
           onLoad={handleLoad}
           contentFit="contain"

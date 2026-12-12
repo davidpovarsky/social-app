@@ -38,7 +38,7 @@ import {Loader} from '#/components/Loader'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
-import {IS_NATIVE} from '#/env'
+import {IS_NATIVE, TORAH_ISOLATED_NETWORK} from '#/env'
 import {type app} from '#/lexicons'
 import {useSubmitReportMutation} from './action'
 import {
@@ -178,8 +178,14 @@ function Inner(
     isLoading: isLabelerLoading,
     error: labelersLoadError,
     refetch: refetchLabelers,
-  } = useMyLabelersQuery({excludeNonConfigurableLabelers: true})
-  const isLoading = useDelayedLoading(500, isLabelerLoading)
+  } = useMyLabelersQuery({
+    excludeNonConfigurableLabelers: true,
+    enabled: !TORAH_ISOLATED_NETWORK,
+  })
+  const isLoading = useDelayedLoading(
+    500,
+    !TORAH_ISOLATED_NETWORK && isLabelerLoading,
+  )
   const copy = useCopyForSubject(props.subject)
   const {categories, getCategory} = useReportOptions()
   const [state, dispatch] = useReducer(reducer, initialState)
@@ -267,6 +273,11 @@ function Inner(
    */
   const isAlwaysBskyLabeler =
     hasSingleSupportedLabeler && (isBskyOnlyReason || isBskyOnlySubject)
+  const skipLabelerSelection = TORAH_ISOLATED_NETWORK || isAlwaysBskyLabeler
+  const activeStepIndex1 =
+    TORAH_ISOLATED_NETWORK && state.activeStepIndex1 >= 3
+      ? 4
+      : state.activeStepIndex1
 
   const onSubmit = useCallback(async () => {
     dispatch({type: 'clearError'})
@@ -369,7 +380,7 @@ function Inner(
               {/* Here to capture focus for a hot sec to prevent flash */}
               <Pressable accessible={false} />
             </View>
-          ) : labelersLoadError || !allLabelers ? (
+          ) : !TORAH_ISOLATED_NETWORK && (labelersLoadError || !allLabelers) ? (
             <Admonition.Outer type="error">
               <Admonition.Row>
                 <Admonition.Icon />
@@ -425,38 +436,39 @@ function Inner(
                     />
                   ))}
 
-                  {['post', 'account'].includes(props.subject.type) && (
-                    <Link
-                      to={SUPPORT_PAGE}
-                      label={l`Need to report a copyright violation, legal request, or regulatory compliance issue?`}>
-                      {({hovered, pressed}) => (
-                        <View
-                          style={[
-                            a.flex_row,
-                            a.align_center,
-                            a.w_full,
-                            a.px_md,
-                            a.py_sm,
-                            a.rounded_sm,
-                            a.border,
-                            hovered || pressed
-                              ? [t.atoms.border_contrast_high]
-                              : [t.atoms.border_contrast_low],
-                          ]}>
-                          <Text style={[a.flex_1, a.italic, a.leading_snug]}>
-                            <Trans>
-                              Need to report a copyright violation, legal
-                              request, or regulatory compliance issue?
-                            </Trans>
-                          </Text>
-                          <SquareArrowTopRightIcon
-                            size="sm"
-                            fill={t.atoms.text.color}
-                          />
-                        </View>
-                      )}
-                    </Link>
-                  )}
+                  {!TORAH_ISOLATED_NETWORK &&
+                    ['post', 'account'].includes(props.subject.type) && (
+                      <Link
+                        to={SUPPORT_PAGE}
+                        label={l`Need to report a copyright violation, legal request, or regulatory compliance issue?`}>
+                        {({hovered, pressed}) => (
+                          <View
+                            style={[
+                              a.flex_row,
+                              a.align_center,
+                              a.w_full,
+                              a.px_md,
+                              a.py_sm,
+                              a.rounded_sm,
+                              a.border,
+                              hovered || pressed
+                                ? [t.atoms.border_contrast_high]
+                                : [t.atoms.border_contrast_low],
+                            ]}>
+                            <Text style={[a.flex_1, a.italic, a.leading_snug]}>
+                              <Trans>
+                                Need to report a copyright violation, legal
+                                request, or regulatory compliance issue?
+                              </Trans>
+                            </Text>
+                            <SquareArrowTopRightIcon
+                              size="sm"
+                              fill={t.atoms.text.color}
+                            />
+                          </View>
+                        )}
+                      </Link>
+                    )}
                 </View>
               )}
             </>
@@ -499,7 +511,11 @@ function Inner(
                   key={o.reason}
                   option={o}
                   onSelect={() => {
-                    dispatch({type: 'selectOption', option: o})
+                    dispatch({
+                      type: 'selectOption',
+                      option: o,
+                      localReport: TORAH_ISOLATED_NETWORK,
+                    })
                   }}
                 />
               ))}
@@ -507,7 +523,7 @@ function Inner(
           ) : null}
         </StepOuter>
 
-        {isAlwaysBskyLabeler ? (
+        {TORAH_ISOLATED_NETWORK ? null : isAlwaysBskyLabeler ? (
           <ActionOnce
             check={() => !state.selectedLabeler}
             callback={() => {
@@ -598,22 +614,22 @@ function Inner(
 
         <StepOuter>
           <StepTitle
-            index={isAlwaysBskyLabeler ? 3 : 4}
+            index={skipLabelerSelection ? 3 : 4}
             title={l`Submit report`}
             activeIndex1={
-              isAlwaysBskyLabeler
-                ? state.activeStepIndex1 - 1
-                : state.activeStepIndex1
+              skipLabelerSelection ? activeStepIndex1 - 1 : activeStepIndex1
             }
           />
-          {state.activeStepIndex1 === 4 && (
+          {activeStepIndex1 === 4 && (
             <>
               <View style={[a.pb_xs, a.gap_xs]}>
                 <Text style={[a.leading_snug, a.pb_xs]}>
                   <Trans>
                     Your report will be sent to{' '}
                     <Text style={[a.font_semi_bold, a.leading_snug]}>
-                      {state.selectedLabeler?.creator.displayName}
+                      {TORAH_ISOLATED_NETWORK
+                        ? 'Torah Social'
+                        : state.selectedLabeler?.creator.displayName}
                     </Text>
                     .
                   </Trans>{' '}
@@ -660,7 +676,9 @@ function Inner(
               </View>
 
               {videoTimestampSeconds !== undefined &&
-                state.selectedLabeler?.creator.did === api.moderation.did && (
+                (TORAH_ISOLATED_NETWORK ||
+                  state.selectedLabeler?.creator.did ===
+                    api.moderation.did) && (
                   <IncludeVideoTimestampToggle
                     seconds={videoTimestampSeconds}
                     selected={state.includeVideoTimestamp}
