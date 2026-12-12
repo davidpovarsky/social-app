@@ -26,15 +26,18 @@ import {RichText} from '#/components/RichText'
 import {Text} from '#/components/Typography'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
+import {getExpandedPanelHeight} from './panelLayout'
 
 export const PEEK_HEIGHT = 104
 
 export function DockedPostPanel({
   post: initialPost,
   onClose,
+  maxHeight,
 }: {
   post: app.bsky.feed.defs.PostView
   onClose: (afterClose: () => void) => void
+  maxHeight?: number
 }) {
   const t = useTheme()
   const insets = useSafeAreaInsets()
@@ -77,8 +80,12 @@ export function DockedPostPanel({
   }, [onClose, openComposer, post, record, isTombstone])
 
   const collapsedHeight = PEEK_HEIGHT + insets.bottom
-  const expandedHeight =
-    Math.min(520, Math.max(340, winHeight * 0.65)) + insets.bottom
+  const expandedHeight = getExpandedPanelHeight({
+    windowHeight: winHeight,
+    collapsedHeight,
+    bottomInset: insets.bottom,
+    availableHeight: maxHeight,
+  })
 
   const [expandedState, setExpandedState] = useState(false)
   const progress = useSharedValue(0)

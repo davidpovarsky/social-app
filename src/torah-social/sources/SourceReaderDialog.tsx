@@ -12,7 +12,7 @@ import {useLingui} from '@lingui/react/macro'
 
 import {shareUrl} from '#/lib/sharing'
 import {getPhysicalTextAlignStyle} from '#/lib/strings/text-direction'
-import {atoms as a, useTheme, web} from '#/alf'
+import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import {ArrowShareRight_Stroke2_Corner2_Rounded as ShareIcon} from '#/components/icons/ArrowShareRight'
@@ -38,10 +38,12 @@ export function SourceReaderDialog({
   post?: app.bsky.feed.defs.PostView
 }) {
   const t = useTheme()
+  const {gtMobile} = useBreakpoints()
   const {t: l} = useLingui()
   const {source, text, manuscripts, error, isLoading, retry} =
     useSourceReaderData(sourceRef)
   const [viewLanguage, setViewLanguage] = useState<'he' | 'en'>('he')
+  const [readerBodyHeight, setReaderBodyHeight] = useState<number>()
   const [viewMode, setViewMode] = useState<'text' | 'image' | 'manuscripts'>(
     'text',
   )
@@ -77,8 +79,24 @@ export function SourceReaderDialog({
   return (
     <Dialog.Outer control={control} nativeOptions={{fullHeight: true}}>
       <Dialog.Handle />
-      <Dialog.ScrollableInner label={title} style={web({maxWidth: 680})}>
-        <View style={[a.w_full, t.atoms.bg]}>
+      <Dialog.ScrollableInner
+        label={title}
+        style={web({
+          maxWidth: 680,
+          height: gtMobile ? '80dvh' : 'calc(100dvh - 40px)',
+          overflow: 'hidden',
+        })}
+        contentContainerStyle={web({padding: 0, flex: 1, minHeight: 0})}
+        footer={
+          post ? (
+            <DockedPostPanel
+              post={post}
+              onClose={control.close}
+              maxHeight={readerBodyHeight}
+            />
+          ) : null
+        }>
+        <View style={[a.w_full, t.atoms.bg, web({flex: 1, minHeight: 0})]}>
           {/* Minimal, focused header */}
           <View
             style={[
@@ -88,6 +106,7 @@ export function SourceReaderDialog({
               a.px_lg,
               a.py_md,
               a.border_b,
+              web({flexShrink: 0}),
               t.atoms.border_contrast_low,
             ]}>
             <View style={[a.flex_row, a.align_center, a.gap_sm]}>
@@ -307,6 +326,11 @@ export function SourceReaderDialog({
 
           {/* Reader Body */}
           <ScrollView
+            testID="sourceReaderScroll"
+            style={web({flex: 1, minHeight: 0})}
+            onLayout={event =>
+              setReaderBodyHeight(event.nativeEvent.layout.height)
+            }
             contentContainerStyle={[
               a.p_lg,
               a.gap_md,
@@ -504,7 +528,6 @@ export function SourceReaderDialog({
           </ScrollView>
         </View>
       </Dialog.ScrollableInner>
-      {post ? <DockedPostPanel post={post} onClose={control.close} /> : null}
     </Dialog.Outer>
   )
 }
