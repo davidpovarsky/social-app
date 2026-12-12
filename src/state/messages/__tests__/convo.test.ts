@@ -1,4 +1,5 @@
 import {type Client} from '@atproto/lex'
+import {type DidString, toDatetimeString} from '@atproto/syntax'
 import {afterEach, describe, expect, it, jest} from '@jest/globals'
 
 import {Convo} from '#/state/messages/convo/agent'
@@ -95,7 +96,14 @@ function createFakeChatService({latest}: {latest: number}) {
    * `historyHeld` holds pages of history, and `newestHeld` the newest page,
    * until `release`. Either way the page is read when the call is made.
    */
-  const state = {latest, historyHeld: false, newestHeld: false}
+  const state = {
+    latest,
+    historyHeld: false,
+    newestHeld: false,
+    reactionHeld: false,
+    reactionResult: undefined as chat.bsky.convo.defs.MessageView | undefined,
+    reactionError: undefined as Error | undefined,
+  }
   const heldPages: (() => void)[] = []
 
   const call = jest.fn(
@@ -114,6 +122,13 @@ function createFakeChatService({latest}: {latest: number}) {
         }
         return {messages, cursor: oldest > 1 ? rev(oldest) : undefined}
       }
+      if (method === chat.bsky.convo.addReaction) {
+        if (state.reactionHeld) {
+          await new Promise<void>(resolve => heldPages.push(resolve))
+        }
+        if (state.reactionError) throw state.reactionError
+        return {message: state.reactionResult}
+      }
       throw new Error('unexpected method')
     },
   )
@@ -126,9 +141,15 @@ function createFakeChatService({latest}: {latest: number}) {
         ([method]) => method === chat.bsky.convo.getMessages,
       )
     },
+    getReactionCalls() {
+      return call.mock.calls.filter(
+        ([method]) => method === chat.bsky.convo.addReaction,
+      )
+    },
     release() {
       state.historyHeld = false
       state.newestHeld = false
+      state.reactionHeld = false
       for (const release of heldPages.splice(0)) release()
     },
   }
@@ -265,6 +286,92 @@ describe(`#/state/messages/convo`, () => {
       expect(convo.getSnapshot().status).toBe(ConvoStatus.Ready)
       expect(messageIds(convo)).toEqual(ids(1, 10))
       expect(service.getMessagesCalls()).toHaveLength(1)
+    })
+  })
+
+  describe(`reactions on live messages`, () => {
+    function withReactions(values: string[], did: DidString) {
+      return {
+        ...message(11),
+        reactions: values.map(value => ({
+          value,
+          sender: {did},
+          createdAt: toDatetimeString(new Date()),
+        })),
+      }
+    }
+
+    it(`does not count another participant's reactions toward the sender's limit`, async () => {
+      const {convo, service, events} = await createConvo()
+      const incoming = withReactions(['👍', '🎉', '❤️', '🙂', '🙏'], OTHER)
+      events.emit({type: 'logs', logs: [log('logCreateMessage', 11, incoming)]})
+      service.state.reactionResult = {
+        ...incoming,
+        reactions: [
+          ...incoming.reactions,
+          ...withReactions(['🌟'], SELF).reactions,
+        ],
+      }
+
+      await convo.addReaction(incoming.id, '🌟')
+
+      expect(service.getReactionCalls()).toHaveLength(1)
+      expect(findMessage(convo, incoming.id)?.reactions).toHaveLength(6)
+    })
+
+    it(`optimistically adds the sender's emoji even when a peer used the same emoji`, async () => {
+      const {convo, service, events} = await createConvo()
+      const incoming = withReactions(['👍'], OTHER)
+      events.emit({type: 'logs', logs: [log('logCreateMessage', 11, incoming)]})
+      service.state.reactionHeld = true
+      service.state.reactionResult = {
+        ...incoming,
+        reactions: [
+          ...incoming.reactions,
+          ...withReactions(['👍'], SELF).reactions,
+        ],
+      }
+      const pending = convo.addReaction(incoming.id, '👍')
+      try {
+        expect(findMessage(convo, incoming.id)?.reactions).toEqual(
+          expect.arrayContaining([
+            expect.objectContaining({value: '👍', sender: {did: SELF}}),
+            expect.objectContaining({value: '👍', sender: {did: OTHER}}),
+          ]),
+        )
+      } finally {
+        service.release()
+        await pending
+      }
+    })
+
+    it(`still rejects the sender's sixth distinct reaction`, async () => {
+      const {convo, service, events} = await createConvo()
+      const incoming = withReactions(['👍', '🎉', '❤️', '🙂', '🙏'], SELF)
+      events.emit({type: 'logs', logs: [log('logCreateMessage', 11, incoming)]})
+
+      await expect(convo.addReaction(incoming.id, '🌟')).rejects.toThrow(
+        'Maximum reactions reached',
+      )
+      expect(service.getReactionCalls()).toHaveLength(0)
+      expect(findMessage(convo, incoming.id)?.reactions).toEqual(
+        incoming.reactions,
+      )
+    })
+
+    it(`restores the prior reactions if the service rejects the optimistic addition`, async () => {
+      const {convo, service, events} = await createConvo()
+      const incoming = withReactions(['👍'], OTHER)
+      events.emit({type: 'logs', logs: [log('logCreateMessage', 11, incoming)]})
+      service.state.reactionHeld = true
+      service.state.reactionError = new Error('reaction service unavailable')
+      const pending = convo.addReaction(incoming.id, '🌟').catch(error => error)
+      expect(findMessage(convo, incoming.id)?.reactions).toHaveLength(2)
+      service.release()
+      expect(await pending).toBe(service.state.reactionError)
+      expect(findMessage(convo, incoming.id)?.reactions).toEqual(
+        incoming.reactions,
+      )
     })
   })
 
