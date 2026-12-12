@@ -248,8 +248,10 @@ function LightboxGallery({
           scrollEnabled={isAltExpanded}
           contentContainerStyle={[a.px_4xl, a.py_2xl]}>
           <Pressable
+            accessibilityRole="button"
             accessibilityLabel={l`Expand alt text`}
             accessibilityHint={l`If alt text is long, toggles alt text expanded state`}
+            accessibilityState={{expanded: isAltExpanded}}
             onPress={() => {
               setAltExpanded(!isAltExpanded)
             }}>
@@ -413,6 +415,7 @@ function LightboxGalleryItem({
         <Image
           source={{uri: source}}
           alt={alt}
+          accessibilityLabel={alt ?? ''}
           style={[a.w_full, a.h_full, zoomInWhenReady]}
           onLoad={handleLoad}
           contentFit="contain"
