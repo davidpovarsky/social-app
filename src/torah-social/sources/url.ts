@@ -23,9 +23,15 @@ export function isSefariaSourceUri(uri: string): boolean {
  */
 export function normalizeSefariaRef(ref: string): string {
   if (!ref || typeof ref !== 'string') return ''
-  return decodeURIComponent(ref)
-    .replaceAll('_', ' ')
-    .replaceAll('.', ' ')
+  let decoded = ref
+  try {
+    decoded = decodeURIComponent(ref)
+  } catch {
+    // Keep malformed pasted refs comparable without losing their literal text.
+  }
+  return decoded
+    .replace(/[\u200e\u200f\u2066-\u2069]/g, '')
+    .replace(/[_.:]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .toLowerCase()
@@ -36,7 +42,8 @@ export function normalizeSefariaRef(ref: string): string {
  */
 export function areSefariaRefsEqual(a?: string, b?: string): boolean {
   if (!a || !b) return false
-  return normalizeSefariaRef(a) === normalizeSefariaRef(b)
+  const normalized = normalizeSefariaRef(a)
+  return Boolean(normalized) && normalized === normalizeSefariaRef(b)
 }
 
 export function refFromSefariaUri(uri: string): string | undefined {
@@ -80,7 +87,7 @@ export function cleanSefariaUri(uri: string): string {
  */
 export function areSefariaUrisEqual(a?: string, b?: string): boolean {
   if (!a || !b) return false
-  return cleanSefariaUri(a).toLowerCase() === cleanSefariaUri(b).toLowerCase()
+  return areSefariaRefsEqual(refFromSefariaUri(a), refFromSefariaUri(b))
 }
 
 export function buildSefariaSourceUri(

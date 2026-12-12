@@ -1,5 +1,5 @@
 import {type TorahSource} from '../sefaria/types'
-import {cleanSefariaUri, normalizeSefariaRef} from './url'
+import {normalizeSefariaRef, refFromSefariaUri} from './url'
 
 export const TORAH_QUOTE_REGEX =
   /(?:^|\n)>\s*(?:״([^״\n]+)״|"([^"\n]+)"|([^\n(]+))?\s*(?:\n|\s)*\(?(?:📖\s*)?([^·\n)]+)?(?:\s*·\s*)?(https?:\/\/(?:www\.)?sefaria\.org\/[^\s)]+)\)?/g
@@ -31,7 +31,7 @@ export function formatTorahQuoteForInsertion(source: TorahSource): string {
 
 /**
  * Prevent accidental repeated insertion from search, autocomplete, and auto-detection.
- * Checks heRef, normalized English ref, clean URI, and URL pathname.
+ * Compare complete citation lines or Sefaria links, never ref substrings.
  */
 export function isTorahQuoteAlreadyIncluded(
   text: string,
@@ -39,37 +39,22 @@ export function isTorahQuoteAlreadyIncluded(
 ): boolean {
   if (!text || !source) return false
 
-  const heRef = source.heRef?.trim()
-  if (
-    heRef &&
-    (text.includes(`— ${heRef}`) || text.includes(`מקור: ${heRef}`))
-  ) {
-    return true
+  const refs = new Set(
+    [source.heRef, source.ref, source.uri && refFromSefariaUri(source.uri)]
+      .filter((ref): ref is string => Boolean(ref))
+      .map(normalizeSefariaRef)
+      .filter(Boolean),
+  )
+
+  for (const line of text.split(/\r?\n/)) {
+    const citation = line.match(/^[\t ]*(?:—|מקור:)[\t ]*(.+?)[\t ]*$/)
+    if (citation && refs.has(normalizeSefariaRef(citation[1]))) return true
   }
 
-  const rawRef = source.ref?.trim()
-  if (rawRef) {
-    if (text.includes(`— ${rawRef}`) || text.includes(`מקור: ${rawRef}`)) {
-      return true
-    }
-    const norm = normalizeSefariaRef(rawRef)
-    if (
-      norm &&
-      text.toLowerCase().includes(norm) &&
-      (text.includes('—') || text.includes('מקור:'))
-    ) {
-      return true
-    }
-  }
-
-  if (source.uri) {
-    const clean = cleanSefariaUri(source.uri)
-    if (clean && text.includes(clean)) return true
-    try {
-      const url = new URL(clean)
-      const pathOnly = url.pathname.replace(/^\/+|\/+$/g, '')
-      if (pathOnly && text.includes(pathOnly)) return true
-    } catch {}
+  for (const match of text.matchAll(/https?:\/\/[^\s<>"()]+/giu)) {
+    const uri = match[0].replace(/[.,;!?\]}]+$/g, '')
+    const ref = refFromSefariaUri(uri)
+    if (ref && refs.has(normalizeSefariaRef(ref))) return true
   }
 
   return false

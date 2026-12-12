@@ -8,10 +8,12 @@ import {
 } from 'react-native'
 import {setStringAsync} from 'expo-clipboard'
 import {Image} from 'expo-image'
+import {useLingui} from '@lingui/react/macro'
 
 import {shareUrl} from '#/lib/sharing'
 import {getPhysicalTextAlignStyle} from '#/lib/strings/text-direction'
 import {atoms as a, useTheme, web} from '#/alf'
+import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import {ArrowShareRight_Stroke2_Corner2_Rounded as ShareIcon} from '#/components/icons/ArrowShareRight'
 import {Clipboard_Stroke2_Corner2_Rounded as CopyIcon} from '#/components/icons/Clipboard'
@@ -21,45 +23,10 @@ import * as Menu from '#/components/Menu'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {type app} from '#/lexicons'
-import {getManuscripts, getText, resolveTorahSource} from '../sefaria/api'
-import {
-  type SefariaManuscript,
-  type SefariaTextResponse,
-  type SefariaVersion,
-  type TorahSource,
-} from '../sefaria/types'
 import {formatCanonicalHebrewRef} from '../util/bidi'
 import {DockedPostPanel, PEEK_HEIGHT} from './DockedPostPanel'
-
-function flattenText(value: unknown): string[] {
-  if (typeof value === 'string') {
-    const line = value.trim()
-    return line ? [line] : []
-  }
-  if (Array.isArray(value)) return value.flatMap(flattenText)
-  return []
-}
-
-function languageOf(version: SefariaVersion) {
-  return version.language?.toLowerCase()
-}
-
-function pickVersion(
-  data: SefariaTextResponse | undefined,
-  language: 'he' | 'en',
-) {
-  const versions = data?.versions ?? []
-  if (language === 'he') {
-    return (
-      versions.find(v => languageOf(v) === 'he') ??
-      versions.find(v => languageOf(v) === 'hebrew')
-    )
-  }
-  return (
-    versions.find(v => languageOf(v) === 'en') ??
-    versions.find(v => languageOf(v) === 'english')
-  )
-}
+import {getReaderText} from './readerText'
+import {useSourceReaderData} from './useSourceReaderData'
 
 export function SourceReaderDialog({
   control,
@@ -71,62 +38,26 @@ export function SourceReaderDialog({
   post?: app.bsky.feed.defs.PostView
 }) {
   const t = useTheme()
-  const [source, setSource] = useState<TorahSource>()
-  const [text, setText] = useState<SefariaTextResponse>()
-  const [manuscripts, setManuscripts] = useState<SefariaManuscript[]>([])
+  const {t: l} = useLingui()
+  const {source, text, manuscripts, error, isLoading, retry} =
+    useSourceReaderData(sourceRef)
   const [viewLanguage, setViewLanguage] = useState<'he' | 'en'>('he')
   const [viewMode, setViewMode] = useState<'text' | 'image' | 'manuscripts'>(
     'text',
   )
-  const [error, setError] = useState<string>()
-
   useEffect(() => {
-    const abort = new AbortController()
-
-    // 1. Primary content: core metadata and text
-    Promise.all([
-      resolveTorahSource(sourceRef, abort.signal),
-      getText(sourceRef, abort.signal),
-    ])
-      .then(([nextSource, nextText]) => {
-        if (abort.signal.aborted) return
-        setError(undefined)
-        setViewMode('text')
-        setSource(nextSource)
-        setText(nextText)
-      })
-      .catch(err => {
-        if (abort.signal.aborted) return
-        setError(err instanceof Error ? err.message : 'לא ניתן לטעון את המקור')
-      })
-
-    // 2. Supplementary content: manuscripts (non-fatal, independent)
-    getManuscripts(sourceRef, abort.signal)
-      .then(nextManuscripts => {
-        if (abort.signal.aborted) return
-        setManuscripts(nextManuscripts || [])
-      })
-      .catch(() => {
-        // Non-fatal supplementary failure
-      })
-
-    return () => abort.abort()
+    setViewMode('text')
   }, [sourceRef])
 
-  const hebrewVersion = useMemo(() => pickVersion(text, 'he'), [text])
-  const englishVersion = useMemo(() => pickVersion(text, 'en'), [text])
-  const hasEnglish = Boolean(englishVersion)
-
-  const hebrewLines = useMemo(
-    () => flattenText(hebrewVersion?.text),
-    [hebrewVersion],
-  )
-  const englishLines = useMemo(
-    () => flattenText(englishVersion?.text),
-    [englishVersion],
-  )
-
-  const currentLines = viewLanguage === 'he' ? hebrewLines : englishLines
+  const {
+    hebrewLines,
+    englishLines,
+    language,
+    lines: currentLines,
+  } = useMemo(() => getReaderText(text, viewLanguage), [text, viewLanguage])
+  const hasBothLanguages = hebrewLines.length > 0 && englishLines.length > 0
+  const canRetry =
+    !isLoading && Boolean(error || (source && currentLines.length === 0))
   const title = formatCanonicalHebrewRef(sourceRef, source?.heRef)
 
   const handleCopy = async () => {
@@ -245,7 +176,7 @@ export function SourceReaderDialog({
               </Menu.Root>
 
               {/* Language toggle: עברית / English */}
-              {hasEnglish && viewMode === 'text' ? (
+              {hasBothLanguages && viewMode === 'text' ? (
                 <View
                   style={[
                     a.flex_row,
@@ -264,7 +195,7 @@ export function SourceReaderDialog({
                       a.px_sm,
                       a.py_2xs,
                       a.rounded_full,
-                      viewLanguage === 'he' && {
+                      language === 'he' && {
                         backgroundColor:
                           t.name === 'dark'
                             ? t.palette.contrast_100
@@ -274,7 +205,7 @@ export function SourceReaderDialog({
                     <Text
                       style={[
                         a.text_xs,
-                        viewLanguage === 'he'
+                        language === 'he'
                           ? [a.font_semi_bold, t.atoms.text_contrast_high]
                           : t.atoms.text_contrast_medium,
                       ]}>
@@ -290,7 +221,7 @@ export function SourceReaderDialog({
                       a.px_sm,
                       a.py_2xs,
                       a.rounded_full,
-                      viewLanguage === 'en' && {
+                      language === 'en' && {
                         backgroundColor:
                           t.name === 'dark'
                             ? t.palette.contrast_100
@@ -300,7 +231,7 @@ export function SourceReaderDialog({
                     <Text
                       style={[
                         a.text_xs,
-                        viewLanguage === 'en'
+                        language === 'en'
                           ? [a.font_semi_bold, t.atoms.text_contrast_high]
                           : t.atoms.text_contrast_medium,
                       ]}>
@@ -381,9 +312,9 @@ export function SourceReaderDialog({
               a.gap_md,
               {paddingBottom: post ? PEEK_HEIGHT + 36 : 40},
             ]}>
-            {!source && !error ? (
+            {isLoading ? (
               <View style={[a.py_xl, a.align_center]}>
-                <ActivityIndicator />
+                <ActivityIndicator testID="sourceReaderLoading" />
               </View>
             ) : null}
 
@@ -396,7 +327,7 @@ export function SourceReaderDialog({
                     ...getPhysicalTextAlignStyle('right'),
                   },
                 ]}>
-                {error}
+                {error.message || l`לא ניתן לטעון את המקור`}
               </Text>
             ) : null}
 
@@ -408,7 +339,7 @@ export function SourceReaderDialog({
                     <Text
                       key={`line-${index}`}
                       style={[
-                        viewLanguage === 'he'
+                        language === 'he'
                           ? [
                               a.text_lg,
                               a.leading_relaxed,
@@ -420,7 +351,10 @@ export function SourceReaderDialog({
                           : [
                               a.text_md,
                               a.leading_normal,
-                              getPhysicalTextAlignStyle('left'),
+                              {
+                                ...getPhysicalTextAlignStyle('left'),
+                                writingDirection: 'ltr',
+                              },
                             ],
                       ]}>
                       {line}
@@ -438,6 +372,18 @@ export function SourceReaderDialog({
                 ) : null}
               </View>
             )}
+
+            {canRetry ? (
+              <Button
+                testID="sourceReaderRetryButton"
+                label={l`נסה שוב`}
+                onPress={retry}
+                variant="solid"
+                color="primary"
+                size="small">
+                <ButtonText>{l`נסה שוב`}</ButtonText>
+              </Button>
+            ) : null}
 
             {/* Source Image View */}
             {viewMode === 'image' && source?.imageUrl ? (
@@ -558,7 +504,7 @@ export function SourceReaderDialog({
           </ScrollView>
         </View>
       </Dialog.ScrollableInner>
-      {post ? <DockedPostPanel post={post} /> : null}
+      {post ? <DockedPostPanel post={post} onClose={control.close} /> : null}
     </Dialog.Outer>
   )
 }

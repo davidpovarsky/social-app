@@ -31,8 +31,10 @@ export const PEEK_HEIGHT = 104
 
 export function DockedPostPanel({
   post: initialPost,
+  onClose,
 }: {
   post: app.bsky.feed.defs.PostView
+  onClose: (afterClose: () => void) => void
 }) {
   const t = useTheme()
   const insets = useSafeAreaInsets()
@@ -60,17 +62,19 @@ export function DockedPostPanel({
   const {openComposer} = useOpenComposer()
   const onPressReply = useCallback(() => {
     if (isTombstone || !record) return
-    openComposer({
-      replyTo: {
-        uri: post.uri,
-        cid: post.cid,
-        text: record.text,
-        author: post.author,
-        langs: record.langs,
-      },
-      logContext: 'PostReply',
+    onClose(() => {
+      openComposer({
+        replyTo: {
+          uri: post.uri,
+          cid: post.cid,
+          text: record.text,
+          author: post.author,
+          langs: record.langs,
+        },
+        logContext: 'PostReply',
+      })
     })
-  }, [openComposer, post, record, isTombstone])
+  }, [onClose, openComposer, post, record, isTombstone])
 
   const collapsedHeight = PEEK_HEIGHT + insets.bottom
   const expandedHeight =
