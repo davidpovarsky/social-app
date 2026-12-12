@@ -251,7 +251,7 @@ function LightboxGallery({
             accessibilityRole="button"
             accessibilityLabel={l`Expand alt text`}
             accessibilityHint={l`If alt text is long, toggles alt text expanded state`}
-            accessibilityState={{expanded: isAltExpanded}}
+            aria-expanded={isAltExpanded}
             onPress={() => {
               setAltExpanded(!isAltExpanded)
             }}>
