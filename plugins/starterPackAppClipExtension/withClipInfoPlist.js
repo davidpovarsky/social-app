@@ -3,6 +3,7 @@ const {withInfoPlist} = require('expo/config-plugins')
 const plist = require('@expo/plist')
 const path = require('path')
 const fs = require('fs')
+const {APP_GROUP_INFO_KEY, getSharedAppGroup} = require('../sharedAppGroup')
 
 const withClipInfoPlist = (config, {targetName}) => {
   return withInfoPlist(config, config => {
@@ -13,6 +14,7 @@ const withClipInfoPlist = (config, {targetName}) => {
     )
 
     const newPlist = plist.default.build({
+      [APP_GROUP_INFO_KEY]: getSharedAppGroup(config),
       NSAppClip: {
         NSAppClipRequestEphemeralUserNotification: false,
         NSAppClipRequestLocationConfirmation: false,

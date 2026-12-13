@@ -131,6 +131,12 @@ describe('App Clip orientations', () => {
       slug: 'bluesky',
       version: '1.0.0',
       ...options,
+      ios: {
+        ...options.ios,
+        entitlements: {
+          'com.apple.security.application-groups': ['group.example.testapp'],
+        },
+      },
     })
 
     for (const key of [

@@ -1,12 +1,7 @@
-const {withEntitlementsPlist} = require('expo/config-plugins')
+const {withSharedAppGroup} = require('../sharedAppGroup')
 
 const withAppEntitlements = config => {
-  return withEntitlementsPlist(config, async config => {
-    config.modResults['com.apple.security.application-groups'] = [
-      `group.app.bsky`,
-    ]
-    return config
-  })
+  return withSharedAppGroup(config)
 }
 
 module.exports = {withAppEntitlements}

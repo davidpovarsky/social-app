@@ -73,14 +73,22 @@ const withXcodeTarget = (config, {targetName}) => {
             IOSConfig.DeviceFamily.formatDeviceFamilies(
               IOSConfig.DeviceFamily.getDeviceFamilies(config),
             )
-          buildSettingsObj.DEVELOPMENT_TEAM = 'B3LX46C5HS'
+          if (config.ios?.appleTeamId) {
+            buildSettingsObj.DEVELOPMENT_TEAM = config.ios.appleTeamId
+          }
           buildSettingsObj.IPHONEOS_DEPLOYMENT_TARGET = '16.4'
           buildSettingsObj.ASSETCATALOG_COMPILER_APPICON_NAME = 'AppIcon'
         }
       }
     }
 
-    pbxProject.addTargetAttribute('DevelopmentTeam', 'B3LX46C5HS', targetName)
+    if (config.ios?.appleTeamId) {
+      pbxProject.addTargetAttribute(
+        'DevelopmentTeam',
+        config.ios.appleTeamId,
+        target,
+      )
+    }
 
     if (!pbxProject.hash.project.objects.PBXTargetDependency) {
       pbxProject.hash.project.objects.PBXTargetDependency = {}

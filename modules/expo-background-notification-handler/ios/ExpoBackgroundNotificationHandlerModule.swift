@@ -1,6 +1,6 @@
 import ExpoModulesCore
 
-let APP_GROUP = "group.app.bsky"
+let APP_GROUP = Bundle.main.object(forInfoDictionaryKey: "SharedAppGroup") as? String
 
 let DEFAULTS: [String: Any] = [
   "playSoundChat": true,
@@ -22,7 +22,7 @@ let DEFAULTS: [String: Any] = [
  * or killed
  */
 public class ExpoBackgroundNotificationHandlerModule: Module {
-  let userDefaults = UserDefaults(suiteName: APP_GROUP)
+  let userDefaults = APP_GROUP.flatMap { UserDefaults(suiteName: $0) }
 
   public func definition() -> ModuleDefinition {
     Name("ExpoBackgroundNotificationHandler")

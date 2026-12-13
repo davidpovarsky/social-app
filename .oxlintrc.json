@@ -400,6 +400,20 @@
     },
     {
       "files": [
+        "plugins/**/*.js"
+      ],
+      "env": {
+        "node": true,
+        "browser": false
+      },
+      "rules": {
+        "import/no-nodejs-modules": "off",
+        "typescript/no-unsafe-call": "off",
+        "typescript/no-unsafe-member-access": "off"
+      }
+    },
+    {
+      "files": [
         "**/__tests__/**/*.{js,jsx,ts,tsx}",
         "**/*.test.{js,jsx,ts,tsx}"
       ],

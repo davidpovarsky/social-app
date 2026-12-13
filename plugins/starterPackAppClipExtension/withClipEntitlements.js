@@ -2,6 +2,7 @@ const {withInfoPlist} = require('expo/config-plugins')
 const plist = require('@expo/plist')
 const path = require('path')
 const fs = require('fs')
+const {getExtensionEntitlements} = require('../sharedAppGroup')
 
 const withClipEntitlements = (config, {targetName}) => {
   return withInfoPlist(config, config => {
@@ -11,13 +12,12 @@ const withClipEntitlements = (config, {targetName}) => {
       `${targetName}.entitlements`,
     )
 
-    const appClipEntitlements = {
-      'com.apple.security.application-groups': [`group.app.bsky`],
+    const appClipEntitlements = getExtensionEntitlements(config, targetName, {
       'com.apple.developer.parent-application-identifiers': [
         `$(AppIdentifierPrefix)${config.ios.bundleIdentifier}`,
       ],
       'com.apple.developer.associated-domains': config.ios.associatedDomains,
-    }
+    })
 
     fs.mkdirSync(path.dirname(entitlementsPath), {
       recursive: true,

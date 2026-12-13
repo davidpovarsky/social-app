@@ -2,6 +2,7 @@ const {withInfoPlist} = require('expo/config-plugins')
 const plist = require('@expo/plist')
 const path = require('path')
 const fs = require('fs')
+const {getExtensionEntitlements} = require('../sharedAppGroup')
 
 const withExtensionEntitlements = (config, {extensionName}) => {
   return withInfoPlist(config, config => {
@@ -11,9 +12,10 @@ const withExtensionEntitlements = (config, {extensionName}) => {
       `${extensionName}.entitlements`,
     )
 
-    const shareExtensionEntitlements = {
-      'com.apple.security.application-groups': [`group.app.bsky`],
-    }
+    const shareExtensionEntitlements = getExtensionEntitlements(
+      config,
+      extensionName,
+    )
 
     fs.mkdirSync(path.dirname(extensionEntitlementsPath), {
       recursive: true,

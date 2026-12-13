@@ -3,7 +3,8 @@ import WebKit
 import StoreKit
 
 class ViewController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate {
-  let defaults = UserDefaults(suiteName: "group.app.bsky")
+  let defaults = (Bundle.main.object(forInfoDictionaryKey: "SharedAppGroup") as? String)
+    .flatMap { UserDefaults(suiteName: $0) }
 
   var window: UIWindow
   var webView: WKWebView?

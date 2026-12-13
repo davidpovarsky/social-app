@@ -175,7 +175,8 @@ class ShareViewController: UIViewController {
   }
 
   private func getTempUrl(ext: String) -> URL? {
-    if let dir = FileManager().containerURL(forSecurityApplicationGroupIdentifier: "group.app.bsky") {
+    if let group = Bundle.main.object(forInfoDictionaryKey: "SharedAppGroup") as? String,
+       let dir = FileManager().containerURL(forSecurityApplicationGroupIdentifier: group) {
       return URL(string: "\(dir.absoluteString)\(ProcessInfo.processInfo.globallyUniqueString).\(ext)")!
     }
     return nil
