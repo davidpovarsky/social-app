@@ -18,11 +18,16 @@ type ReaderData = {
 }
 
 /** Keeps metadata, text, and optional manuscripts scoped to one reader request. */
-export function useSourceReaderData(sourceRef: string) {
+export function useSourceReaderData(sourceRef: string, enabled = true) {
   const [attempt, setAttempt] = useState(0)
   const [data, setData] = useState<ReaderData>()
 
   useEffect(() => {
+    if (!enabled) {
+      setData(undefined)
+      return
+    }
+
     const abort = new AbortController()
     setData({sourceRef, attempt, isLoading: true, manuscripts: []})
 
@@ -57,18 +62,20 @@ export function useSourceReaderData(sourceRef: string) {
       })
 
     return () => abort.abort()
-  }, [sourceRef, attempt])
+  }, [sourceRef, attempt, enabled])
 
   // Hide previous content in the render before the new effect has started.
   const current =
-    data?.sourceRef === sourceRef && data.attempt === attempt ? data : undefined
+    enabled && data?.sourceRef === sourceRef && data.attempt === attempt
+      ? data
+      : undefined
 
   return {
     source: current?.source,
     text: current?.text,
     manuscripts: current?.manuscripts ?? [],
     error: current?.error,
-    isLoading: current?.isLoading ?? true,
+    isLoading: enabled && (current?.isLoading ?? true),
     retry: () => setAttempt(value => value + 1),
   }
 }

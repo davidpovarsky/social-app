@@ -52,6 +52,82 @@ describe('source reader request lifecycle', () => {
     jest.mocked(getManuscripts).mockResolvedValue([])
   })
 
+  it('keeps a closed reader idle through ref changes and retries, then loads when opened', async () => {
+    const {result, rerender} = renderHook(
+      ({sourceRef, enabled}: {sourceRef: string; enabled: boolean}) =>
+        useSourceReaderData(sourceRef, enabled),
+      {initialProps: {sourceRef: firstRef, enabled: false}},
+    )
+    expect(result.current.isLoading).toBe(false)
+    expect(result.current.source).toBeUndefined()
+    act(() => result.current.retry())
+    rerender({sourceRef: nextRef, enabled: false})
+    expect(getSourceReaderContent).not.toHaveBeenCalled()
+    expect(getManuscripts).not.toHaveBeenCalled()
+
+    rerender({sourceRef: nextRef, enabled: true})
+    await waitFor(() => expect(result.current.source?.ref).toBe(nextRef))
+    expect(getSourceReaderContent).toHaveBeenCalledTimes(1)
+    expect(jest.mocked(getSourceReaderContent).mock.calls[0][0]).toBe(nextRef)
+  })
+
+  it('cancels primary loading on close and rejects its late response after reopening', async () => {
+    const oldContent = deferred<ReaderContent>()
+    jest.mocked(getSourceReaderContent).mockReturnValueOnce(oldContent.promise)
+    const {result, rerender} = renderHook(
+      ({enabled}: {enabled: boolean}) => useSourceReaderData(firstRef, enabled),
+      {initialProps: {enabled: true}},
+    )
+    const oldSignal = jest.mocked(getSourceReaderContent).mock.calls[0][1]
+
+    rerender({enabled: false})
+    expect(oldSignal?.aborted).toBe(true)
+    expect(result.current.isLoading).toBe(false)
+    expect(result.current.text).toBeUndefined()
+    expect(getManuscripts).not.toHaveBeenCalled()
+
+    rerender({enabled: true})
+    await waitFor(() => expect(result.current.text).toBe(primaryText))
+    await act(async () => {
+      oldContent.resolve({
+        source: sourceFor(firstRef),
+        text: {versions: [{language: 'he', text: ['ישן']}]},
+      })
+      await oldContent.promise
+    })
+    expect(result.current.text).toBe(primaryText)
+    expect(getSourceReaderContent).toHaveBeenCalledTimes(2)
+    expect(getManuscripts).toHaveBeenCalledTimes(1)
+  })
+
+  it('cancels optional loading on close, clears the view and refreshes on reopen', async () => {
+    const oldOptional = deferred<SefariaManuscript[]>()
+    jest.mocked(getManuscripts).mockReturnValueOnce(oldOptional.promise)
+    const {result, rerender} = renderHook(
+      ({enabled}: {enabled: boolean}) => useSourceReaderData(firstRef, enabled),
+      {initialProps: {enabled: true}},
+    )
+    await waitFor(() => expect(result.current.text).toBe(primaryText))
+    const oldSignal = jest.mocked(getManuscripts).mock.calls[0][1]
+
+    rerender({enabled: false})
+    expect(oldSignal?.aborted).toBe(true)
+    expect(result.current.text).toBeUndefined()
+    expect(result.current.source).toBeUndefined()
+    expect(result.current.manuscripts).toEqual([])
+    expect(result.current.isLoading).toBe(false)
+
+    rerender({enabled: true})
+    await waitFor(() => expect(result.current.text).toBe(primaryText))
+    await act(async () => {
+      oldOptional.resolve([manuscript])
+      await oldOptional.promise
+    })
+    expect(result.current.manuscripts).toEqual([])
+    expect(getSourceReaderContent).toHaveBeenCalledTimes(2)
+    expect(getManuscripts).toHaveBeenCalledTimes(2)
+  })
+
   it('shows the primary source before optional manuscripts finish loading', async () => {
     const optional = deferred<SefariaManuscript[]>()
     jest.mocked(getManuscripts).mockReturnValueOnce(optional.promise)

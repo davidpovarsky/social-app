@@ -40,8 +40,9 @@ export function SourceReaderDialog({
   const t = useTheme()
   const {gtMobile} = useBreakpoints()
   const {t: l} = useLingui()
+  const [isReaderOpen, setIsReaderOpen] = useState(false)
   const {source, text, manuscripts, error, isLoading, retry} =
-    useSourceReaderData(sourceRef)
+    useSourceReaderData(sourceRef, isReaderOpen)
   const [viewLanguage, setViewLanguage] = useState<'he' | 'en'>('he')
   const [readerBodyHeight, setReaderBodyHeight] = useState<number>()
   const [viewMode, setViewMode] = useState<'text' | 'image' | 'manuscripts'>(
@@ -77,7 +78,11 @@ export function SourceReaderDialog({
   }
 
   return (
-    <Dialog.Outer control={control} nativeOptions={{fullHeight: true}}>
+    <Dialog.Outer
+      control={control}
+      onOpen={() => setIsReaderOpen(true)}
+      onClose={() => setIsReaderOpen(false)}
+      nativeOptions={{fullHeight: true}}>
       <Dialog.Handle />
       <Dialog.ScrollableInner
         label={title}
