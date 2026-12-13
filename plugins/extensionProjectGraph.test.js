@@ -5,6 +5,7 @@ const parser = require('xcode/lib/parser/pbxproj')
 
 const notifications = require('./notificationsExtension/withXcodeTarget')
 const share = require('./shareExtension/withXcodeTarget')
+const clip = require('./starterPackAppClipExtension/withXcodeTarget')
 
 jest.mock('expo/config-plugins', () => ({
   ...jest.requireActual('expo/config-plugins'),
@@ -20,7 +21,7 @@ const entries = section =>
   Object.entries(section).filter(([key]) => !key.endsWith('_comment'))
 
 /** Use the installed parser, writer and graph methods with stable fixture IDs. */
-function createProject() {
+function createProject({withWidget = true} = {}) {
   const project = new XcodeProject('project.pbxproj')
   // RN Jest stubs crypto; UUID randomness is unrelated to project structure.
   let nextId = 0
@@ -103,6 +104,11 @@ function createProject() {
     mainGroup,
   )
 
+  if (withWidget) addWidget(project)
+  return project
+}
+
+function addWidget(project) {
   const widgets = project.addTarget('ExpoWidgetsTarget', 'app_extension')
   project.addBuildPhase([], 'PBXSourcesBuildPhase', 'Sources', widgets.uuid)
   const widgetGroup = project.pbxCreateGroup('ExpoWidgetsTarget')
@@ -113,7 +119,6 @@ function createProject() {
     widgetGroup,
   )
   project.addTargetAttribute('DevelopmentTeam', 'WIDGET_TEAM', widgets)
-  return project
 }
 
 function target(project, name) {
@@ -171,15 +176,8 @@ function existingState(project) {
   })
 }
 
-function generateExtensions() {
-  const project = createProject()
-  const original = existingState(project)
-  const originalConfigurationIds = new Set(
-    entries(project.hash.project.objects.XCBuildConfiguration).map(
-      ([id]) => id,
-    ),
-  )
-  const config = {
+function configFor(project) {
+  return {
     name: 'Torah Social',
     slug: 'torah-social',
     version: '1.2.3',
@@ -190,6 +188,17 @@ function generateExtensions() {
     },
     modResults: project,
   }
+}
+
+function generateExtensions() {
+  const project = createProject()
+  const original = existingState(project)
+  const originalConfigurationIds = new Set(
+    entries(project.hash.project.objects.XCBuildConfiguration).map(
+      ([id]) => id,
+    ),
+  )
+  const config = configFor(project)
   notifications.withXcodeTarget(config, {
     extensionName: 'BlueskyNSE',
     controllerName: 'NotificationService',
@@ -202,6 +211,105 @@ function generateExtensions() {
   project.hash = parser.parse(project.writeSync())
   return {project, original, originalConfigurationIds}
 }
+
+function expectDependencies(project, names) {
+  const objects = project.hash.project.objects
+  const dependencies = target(project, 'TorahSocial')[1].dependencies
+  const expected = names.map(name => target(project, name)[0]).sort()
+  expect(
+    dependencies
+      .map(({value}) => objects.PBXTargetDependency[value].target)
+      .sort(),
+  ).toEqual(expected)
+  expect(entries(objects.PBXTargetDependency)).toHaveLength(names.length)
+  expect(entries(objects.PBXContainerItemProxy)).toHaveLength(names.length)
+  for (const {value} of dependencies) {
+    const dependency = objects.PBXTargetDependency[value]
+    const proxy = objects.PBXContainerItemProxy[dependency.targetProxy]
+    expect(proxy.containerPortal).toBe(PROJECT)
+    expect(String(proxy.proxyType)).toBe('1')
+    expect(proxy.remoteGlobalIDString).toBe(dependency.target)
+  }
+}
+
+describe.each([
+  ['BlueskyNSE', notifications.withXcodeTarget, 'NotificationService'],
+  ['Share-with-Bluesky', share.withXcodeTarget, 'ShareViewController'],
+])('%s dependency creation', (name, withTarget, controllerName) => {
+  it.each([
+    [
+      'both dependency sections',
+      ['PBXTargetDependency', 'PBXContainerItemProxy'],
+    ],
+    ['target dependency section', ['PBXTargetDependency']],
+    ['container proxy section', ['PBXContainerItemProxy']],
+  ])('creates one linked dependency when %s are absent', (_label, absent) => {
+    const project = createProject({withWidget: false})
+    for (const section of absent) delete project.hash.project.objects[section]
+    withTarget(configFor(project), {
+      extensionName: name,
+      controllerName,
+      soundFiles: ['dm.aiff'],
+    })
+    project.hash = parser.parse(project.writeSync())
+    expectDependencies(project, [name])
+  })
+})
+
+it('keeps both fresh-template extension dependencies when widgets are added last', () => {
+  const project = createProject({withWidget: false})
+  delete project.hash.project.objects.PBXTargetDependency
+  delete project.hash.project.objects.PBXContainerItemProxy
+  const config = configFor(project)
+  notifications.withXcodeTarget(config, {
+    extensionName: 'BlueskyNSE',
+    controllerName: 'NotificationService',
+    soundFiles: ['dm.aiff'],
+  })
+  share.withXcodeTarget(config, {
+    extensionName: 'Share-with-Bluesky',
+    controllerName: 'ShareViewController',
+  })
+  expectDependencies(project, ['BlueskyNSE', 'Share-with-Bluesky'])
+  addWidget(project)
+  project.hash = parser.parse(project.writeSync())
+  expectDependencies(project, [
+    'BlueskyNSE',
+    'Share-with-Bluesky',
+    'ExpoWidgetsTarget',
+  ])
+})
+
+it.each(['first', 'last'])(
+  'links App Clip exactly once when created %s',
+  position => {
+    const project = createProject({withWidget: false})
+    delete project.hash.project.objects.PBXTargetDependency
+    delete project.hash.project.objects.PBXContainerItemProxy
+    const config = configFor(project)
+    const addClip = () =>
+      clip.withXcodeTarget(config, {targetName: 'BlueskyClip'})
+    if (position === 'first') addClip()
+    notifications.withXcodeTarget(config, {
+      extensionName: 'BlueskyNSE',
+      controllerName: 'NotificationService',
+      soundFiles: ['dm.aiff'],
+    })
+    share.withXcodeTarget(config, {
+      extensionName: 'Share-with-Bluesky',
+      controllerName: 'ShareViewController',
+    })
+    if (position === 'last') addClip()
+    addWidget(project)
+    project.hash = parser.parse(project.writeSync())
+    expectDependencies(project, [
+      'BlueskyNSE',
+      'Share-with-Bluesky',
+      'BlueskyClip',
+      'ExpoWidgetsTarget',
+    ])
+  },
+)
 
 it('connects both extension groups and resolves every child exactly once', () => {
   const {project} = generateExtensions()

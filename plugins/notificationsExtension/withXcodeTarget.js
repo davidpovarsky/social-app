@@ -7,6 +7,11 @@ const withXcodeTarget = (
   return withXcodeProject(config, config => {
     let pbxProject = config.modResults
 
+    // xcode.addTarget only links dependencies when both sections exist.
+    const objects = pbxProject.hash.project.objects
+    objects.PBXTargetDependency ??= {}
+    objects.PBXContainerItemProxy ??= {}
+
     const target = pbxProject.addTarget(
       extensionName,
       'app_extension',

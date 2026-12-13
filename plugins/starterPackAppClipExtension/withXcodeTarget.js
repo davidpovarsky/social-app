@@ -10,6 +10,11 @@ const withXcodeTarget = (config, {targetName}) => {
   return withXcodeProject(config, config => {
     const pbxProject = config.modResults
 
+    // xcode.addTarget only links dependencies when both sections exist.
+    const objects = pbxProject.hash.project.objects
+    objects.PBXTargetDependency ??= {}
+    objects.PBXContainerItemProxy ??= {}
+
     const target = pbxProject.addTarget(targetName, 'application', targetName)
     target.pbxNativeTarget.productType = `"com.apple.product-type.application.on-demand-install-capable"`
     pbxProject.addBuildPhase(
@@ -89,16 +94,6 @@ const withXcodeTarget = (config, {targetName}) => {
         target,
       )
     }
-
-    if (!pbxProject.hash.project.objects.PBXTargetDependency) {
-      pbxProject.hash.project.objects.PBXTargetDependency = {}
-    }
-    if (!pbxProject.hash.project.objects.PBXContainerItemProxy) {
-      pbxProject.hash.project.objects.PBXContainerItemProxy = {}
-    }
-    pbxProject.addTargetDependency(pbxProject.getFirstTarget().uuid, [
-      target.uuid,
-    ])
 
     pbxProject.addBuildPhase(
       [`${targetName}.app`],
