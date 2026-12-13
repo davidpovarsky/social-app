@@ -50,6 +50,8 @@ function createProject(targetName) {
     addPbxGroup: jest.fn(() => ({uuid: 'EXTENSION_GROUP'})),
     addFile: jest.fn(),
     addSourceFile: jest.fn(),
+    addResourceFile: jest.fn(),
+    addToPbxGroup: jest.fn(),
     pbxXCBuildConfigurationSection: () => ({
       ...configurations,
       EXTENSION_DEBUG_comment: 'Debug',
@@ -58,7 +60,9 @@ function createProject(targetName) {
     addTargetAttribute: XcodeProject.prototype.addTargetAttribute,
     addTargetDependency: jest.fn(),
     getFirstTarget: () => ({uuid: 'MAIN_TARGET'}),
-    getFirstProject: () => ({firstProject: {attributes}}),
+    getFirstProject: () => ({
+      firstProject: {attributes, mainGroup: 'MAIN_GROUP'},
+    }),
     hash: {project: {objects: {}}},
   }
   return {project, configurations, attributes}

@@ -16,7 +16,12 @@ const withXcodeTarget = (config, {extensionName, controllerName}) => {
       'Resources',
       target.uuid,
     )
-    const pbxGroupKey = pbxProject.pbxCreateGroup(extensionName, extensionName)
+    // File references already include the extension folder relative to ios.
+    const pbxGroupKey = pbxProject.pbxCreateGroup(extensionName)
+    pbxProject.addToPbxGroup(
+      pbxGroupKey,
+      pbxProject.getFirstProject().firstProject.mainGroup,
+    )
     pbxProject.addFile(`${extensionName}/Info.plist`, pbxGroupKey)
     pbxProject.addSourceFile(
       `${extensionName}/${controllerName}.swift`,
