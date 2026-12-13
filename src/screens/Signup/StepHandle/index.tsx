@@ -22,7 +22,7 @@ import {
   useHandleAvailabilityQuery,
 } from '#/state/queries/handle-availability'
 import {useSignupContext} from '#/screens/Signup/state'
-import {atoms as a, native, useTheme} from '#/alf'
+import {atoms as a, native, useTheme, web} from '#/alf'
 import * as TextField from '#/components/forms/TextField'
 import {useThrottledValue} from '#/components/hooks/useThrottledValue'
 import {At_Stroke2_Corner0_Rounded as AtIcon} from '#/components/icons/At'
@@ -163,7 +163,7 @@ export function StepHandle() {
         ref={IS_WEB ? sift.refs.setAnchor : undefined}
         onLayout={IS_WEB ? () => void sift.updatePosition() : undefined}
         style={[a.gap_sm, a.pt_lg, a.z_10]}>
-        <View>
+        <View {...web({dir: 'ltr'})}>
           <TextField.Root isInvalid={textFieldInvalid}>
             <TextField.Icon icon={AtIcon} />
             <TextField.Input
