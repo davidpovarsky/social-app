@@ -88,3 +88,6 @@ Bluesky Social PBC has committed to a software patent non-aggression pledge. For
 ## P.S.
 
 We ❤️ you and all of the ways you support us. Thank you for making Bluesky a great place!
+
+
+[מפת הקוד · Project code atlas](CODE_ATLAS.md)
