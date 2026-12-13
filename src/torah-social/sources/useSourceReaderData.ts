@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react'
 
-import {getManuscripts, getText, resolveTorahSource} from '../sefaria/api'
+import {getManuscripts, getSourceReaderContent} from '../sefaria/api'
 import {
   type SefariaManuscript,
   type SefariaTextResponse,
@@ -35,24 +35,25 @@ export function useSourceReaderData(sourceRef: string) {
       )
     }
 
-    void Promise.all([
-      resolveTorahSource(sourceRef, abort.signal),
-      getText(sourceRef, abort.signal),
-    ])
-      .then(([source, text]) => {
+    void getSourceReaderContent(sourceRef, abort.signal)
+      .then(({source, text}) => {
+        if (abort.signal.aborted) return
         updateCurrent({source, text, isLoading: false})
+
+        /* Optional requests share the rate-limited queue with primary text.
+         * Start them only after the source is readable, using its canonical ref.
+         */
+        void getManuscripts(source.ref, abort.signal)
+          .then(manuscripts => updateCurrent({manuscripts}))
+          .catch(() => {
+            // Optional content must not hide the primary source.
+          })
       })
       .catch(error => {
         updateCurrent({
           isLoading: false,
           error: error instanceof Error ? error : new Error(''),
         })
-      })
-
-    void getManuscripts(sourceRef, abort.signal)
-      .then(manuscripts => updateCurrent({manuscripts}))
-      .catch(() => {
-        // Optional content must not hide the primary source or an actionable error.
       })
 
     return () => abort.abort()

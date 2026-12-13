@@ -540,4 +540,54 @@ describe('Sefaria request resilience — real API module, fake clock and fetch',
     expect(source.preview).toBeUndefined()
     expect(await resolved(api.getManuscripts('Berakhot 2a'))).toEqual([])
   })
+
+  it('requires reader text even when the same source remains attachable', async () => {
+    fetchMock.mockImplementation(input =>
+      Promise.resolve(
+        requestUrl(input).includes('/api/ref/')
+          ? response(refData('Berakhot 2a'))
+          : response({}, 500),
+      ),
+    )
+    expect(
+      await rejected(api.getSourceReaderContent('Berakhot 2a')),
+    ).toMatchObject({message: 'Sefaria request failed (500)'})
+    const source = await resolved(api.resolveTorahSource('Berakhot 2a'))
+    expect(source.ref).toBe('Berakhot 2a')
+    expect(source.preview).toBeUndefined()
+  })
+
+  it('loads one canonical reader text response with matching attribution', async () => {
+    const text = {
+      heRef: 'ברכות ב׳ ע״א',
+      versions: [
+        {
+          language: 'he',
+          text: ['מאימתי קורין'],
+          versionTitle: 'Synthetic primary version',
+          license: 'Synthetic fixture',
+        },
+      ],
+    }
+    fetchMock.mockImplementation(input =>
+      Promise.resolve(
+        requestUrl(input).includes('/api/ref/')
+          ? response(refData('Berakhot 2a'))
+          : response(text),
+      ),
+    )
+    const result = await resolved(api.getSourceReaderContent('ברכות ב׳ ע״א'))
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(requestUrl(fetchMock.mock.calls[1][0])).toContain(
+      '/api/v3/texts/Berakhot%202a?',
+    )
+    expect(result.text).toEqual(text)
+    expect(result.source).toMatchObject({
+      ref: 'Berakhot 2a',
+      heRef: text.heRef,
+      preview: 'מאימתי קורין',
+      versionTitle: text.versions[0].versionTitle,
+      license: text.versions[0].license,
+    })
+  })
 })
