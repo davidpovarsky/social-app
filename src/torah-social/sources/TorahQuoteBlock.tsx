@@ -19,7 +19,8 @@ export function TorahQuoteBlock({
 }) {
   const t = useTheme()
   const readerControl = Dialog.useDialogControl()
-  const displayRef = refName || refFromSefariaUri(uri) || 'מקור תורני'
+  const sourceRef = refFromSefariaUri(uri)
+  const displayRef = refName || sourceRef || 'מקור תורני'
   const cleanUri = cleanSefariaUri(uri)
 
   return (
@@ -121,7 +122,10 @@ export function TorahQuoteBlock({
         </View>
       </Pressable>
 
-      <SourceReaderDialog control={readerControl} sourceRef={uri} />
+      <SourceReaderDialog
+        control={readerControl}
+        sourceRef={sourceRef || uri}
+      />
     </>
   )
 }
