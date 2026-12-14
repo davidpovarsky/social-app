@@ -3,6 +3,7 @@ import {
   formatTorahQuoteForInsertion,
   hasTorahQuoteBlock,
   isTorahQuoteAlreadyIncluded,
+  parseTorahQuoteBlocks,
 } from './quoteBlock'
 
 const source: TorahSource = {
@@ -103,5 +104,37 @@ describe('Torah quote insertion', () => {
     const old =
       '> ״דברי תורה״\n(📖 ברכות · https://www.sefaria.org/Berakhot.22b)'
     expect(hasTorahQuoteBlock(old)).toBe(true)
+  })
+})
+
+describe('legacy Torah quote blocks', () => {
+  it.each([
+    'https://www.sefaria.org/Berakhot.22b',
+    'https://sefaria.org.il/Berakhot.22b',
+    'http://www.sefaria.org.il/Berakhot.22b?lang=he#no-image',
+    'HTTPS://WWW.SEFARIA.ORG/Berakhot.22b',
+  ])(
+    'renders official source links and preserves surrounding prose: %s',
+    uri => {
+      const text = `הקדמה\n> ״דברי תורה״\n(📖 ברכות · ${uri})\nסיום`
+
+      expect(hasTorahQuoteBlock(text)).toBe(true)
+      expect(hasTorahQuoteBlock(text)).toBe(true)
+      expect(parseTorahQuoteBlocks(text)).toEqual([
+        {type: 'text', content: 'הקדמה'},
+        {type: 'quote', quote: 'דברי תורה', refName: 'ברכות', uri},
+        {type: 'text', content: 'סיום'},
+      ])
+    },
+  )
+
+  it.each([
+    'https://example.test/Berakhot.22b',
+    'https://sefaria.org.example.test/Berakhot.22b',
+  ])('keeps other hosts as ordinary text: %s', uri => {
+    const text = `> ״דברי תורה״\n(📖 ברכות · ${uri})`
+
+    expect(hasTorahQuoteBlock(text)).toBe(false)
+    expect(parseTorahQuoteBlocks(text)).toEqual([{type: 'text', content: text}])
   })
 })

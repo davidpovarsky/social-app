@@ -2,7 +2,7 @@ import {type TorahSource} from '../sefaria/types'
 import {normalizeSefariaRef, refFromSefariaUri} from './url'
 
 export const TORAH_QUOTE_REGEX =
-  /(?:^|\n)>\s*(?:״([^״\n]+)״|"([^"\n]+)"|([^\n(]+))?\s*(?:\n|\s)*\(?(?:📖\s*)?([^·\n)]+)?(?:\s*·\s*)?(https?:\/\/(?:www\.)?sefaria\.org\/[^\s)]+)\)?/g
+  /(?:^|\n)>\s*(?:״([^״\n]+)״|"([^"\n]+)"|([^\n(]+))?\s*(?:\n|\s)*\(?(?:📖\s*)?([^·\n)]+)?(?:\s*·\s*)?(https?:\/\/(?:www\.)?sefaria\.org(?:\.il)?\/[^\s)]+)\)?/gi
 
 export type TorahBlockText = {
   type: 'text'
@@ -62,7 +62,7 @@ export function isTorahQuoteAlreadyIncluded(
 
 export function hasTorahQuoteBlock(text: string): boolean {
   if (!text || typeof text !== 'string') return false
-  if (!text.includes('sefaria.org')) return false
+  if (!text.toLowerCase().includes('sefaria.org')) return false
   TORAH_QUOTE_REGEX.lastIndex = 0
   return TORAH_QUOTE_REGEX.test(text)
 }
