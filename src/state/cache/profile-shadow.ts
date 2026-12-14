@@ -38,6 +38,7 @@ import {findAllProfilesInQueryData as findAllProfilesInAtmospherePublicationsQue
 import {findAllProfilesInQueryData as findAllProfilesInAtmosphereActivityFeedQueryData} from '#/screens/Atmosphere/ActivityTab/useActivityFeedQuery'
 import {findAllProfilesInQueryData as findAllProfilesInAtmosphereExploreQueryData} from '#/screens/Atmosphere/data/useAtmosphereExploreQuery'
 import {type app} from '#/lexicons'
+import {getFollowerCountShadow} from '#/torah-social/profile-counts'
 import type * as bsky from '#/types/bsky'
 import {castAsShadow, type Shadow} from './types'
 
@@ -309,6 +310,7 @@ export function mergeShadow<TProfileView extends bsky.profile.AnyProfileView>(
 ): Shadow<TProfileView> {
   return castAsShadow({
     ...profile,
+    ...getFollowerCountShadow(profile, shadow),
     viewer: {
       ...(profile.viewer || {}),
       following:
