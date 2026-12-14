@@ -37,14 +37,26 @@ export function TorahSourceCard({
   const isRTL = useIsRTL()
   const reader = Dialog.useDialogControl()
   const sourceRef = refFromSefariaUri(uri)
-  const [source, setSource] = useState<TorahSource>()
-  const [imageError, setImageError] = useState(false)
+  const [loadedSource, setLoadedSource] = useState<{
+    ref: string
+    data: TorahSource
+  }>()
+  const [failedImage, setFailedImage] = useState<{
+    ref: string
+    uri: string
+  }>()
+  const source =
+    loadedSource && loadedSource.ref === sourceRef
+      ? loadedSource.data
+      : undefined
 
   useEffect(() => {
     if (!sourceRef) return
     const abort = new AbortController()
     void resolveTorahSource(sourceRef, abort.signal)
-      .then(setSource)
+      .then(data => {
+        if (!abort.signal.aborted) setLoadedSource({ref: sourceRef, data})
+      })
       .catch(() => {})
     return () => abort.abort()
   }, [sourceRef])
@@ -60,7 +72,10 @@ export function TorahSourceCard({
       ? undefined
       : fallbackDescription)
   const allowImage = !hasNoImageParam(uri)
-  const showImage = Boolean(allowImage && source?.imageUrl && !imageError)
+  const imageUrl = source?.imageUrl
+  const imageError =
+    failedImage?.ref === sourceRef && failedImage.uri === imageUrl
+  const showImage = Boolean(allowImage && imageUrl && !imageError)
   const ChevronIcon = isRTL ? ChevronLeft : ChevronRight
 
   return (
@@ -95,7 +110,7 @@ export function TorahSourceCard({
         ]}>
         <View style={[a.p_md, a.gap_xs]}>
           <View style={[a.flex_row, a.gap_md, a.align_center]}>
-            {showImage && source?.imageUrl ? (
+            {showImage && imageUrl ? (
               <View
                 style={[
                   a.rounded_xs,
@@ -109,12 +124,14 @@ export function TorahSourceCard({
                   },
                 ]}>
                 <Image
-                  source={{uri: source.imageUrl}}
+                  source={{uri: imageUrl}}
                   style={[a.w_full, a.h_full]}
                   contentFit="cover"
                   accessibilityLabel={`תמונת מקור: ${title}`}
                   accessibilityHint="מציג תמונת מקור"
-                  onError={() => setImageError(true)}
+                  onError={() =>
+                    setFailedImage({ref: sourceRef, uri: imageUrl})
+                  }
                 />
               </View>
             ) : null}
