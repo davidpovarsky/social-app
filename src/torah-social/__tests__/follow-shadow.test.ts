@@ -76,7 +76,7 @@ describe('suggested account follow shadows', () => {
     ).rejects.toThrow('The response was interrupted')
 
     expect(states.get(FIRST_DID)).toBe(FOLLOW_URI)
-    expect(followed.viewer.following).toBe(FOLLOW_URI)
+    expect(followed.viewer?.following).toBe(FOLLOW_URI)
   })
 
   it('does not leave pending state for a selected account omitted from the result', async () => {
