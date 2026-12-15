@@ -9,7 +9,10 @@ import {
 import {useDebouncedValue} from '#/lib/hooks/useDebouncedValue'
 import {createServiceClient} from '#/lib/lexClient'
 import {createFullHandle} from '#/lib/strings/handles'
+import {getErrorStatus, isXrpcError} from '#/lib/xrpc-error'
+import {resolvePdsForIdentifier} from '#/state/queries/pds-detection'
 import {useAnalytics} from '#/analytics'
+import {TORAH_ISOLATED_NETWORK} from '#/env'
 import {com} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 
@@ -79,6 +82,31 @@ export async function checkHandleAvailability(
     birthDate?: string
   },
 ) {
+  if (TORAH_ISOLATED_NETWORK) {
+    if (serviceDid !== BSKY_SERVICE_DID) {
+      throw new Error(
+        'Handle availability requires the configured Torah Social server',
+      )
+    }
+    /*
+     * The independent PDS has no entryway-only availability endpoint. Reuse
+     * bounded local repository discovery without disclosing signup details.
+     * Account creation still decides reserved names and concurrent claims.
+     */
+    try {
+      const account = await resolvePdsForIdentifier(handle)
+      return {available: account === null} as const
+    } catch (error) {
+      if (
+        isXrpcError(error) &&
+        getErrorStatus(error) === 400 &&
+        (error.error === 'RepoDeactivated' || error.error === 'RepoTakendown')
+      ) {
+        return {available: false} as const
+      }
+      throw error
+    }
+  }
   if (serviceDid === BSKY_SERVICE_DID) {
     /*
      * Runs pre-auth during signup, so it goes through a one-off service client

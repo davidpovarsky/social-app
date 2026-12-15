@@ -11,6 +11,8 @@ module.exports = function (_config) {
    * App version number. Should be incremented as part of a release cycle.
    */
   const VERSION = pkg.version
+  const IOS_BUNDLE_IDENTIFIER = 'com.davidpovarsky.torahsocial'
+  const IOS_APP_GROUP = `group.${IOS_BUNDLE_IDENTIFIER}`
 
   /**
    * Uses built-in Expo env vars
@@ -65,13 +67,14 @@ module.exports = function (_config) {
       ios: {
         buildNumber: process.env.BSKY_IOS_BUILD_NUMBER ?? '1',
         supportsTablet: true,
-        bundleIdentifier: 'com.davidpovarsky.torahsocial',
+        bundleIdentifier: IOS_BUNDLE_IDENTIFIER,
         appleTeamId: process.env.EXPO_APPLE_TEAM_ID,
         config: {
           usesNonExemptEncryption: false,
         },
         icon: IOS_ICON_FILE,
         infoPlist: {
+          SharedAppGroup: IOS_APP_GROUP,
           CFBundleAllowMixedLocalizations: true,
           ExpoLocalization_supportsRTL: true,
           UISupportedInterfaceOrientations: ['UIInterfaceOrientationPortrait'],
@@ -84,7 +87,11 @@ module.exports = function (_config) {
           CADisableMinimumFrameDurationOnPhone: true,
           UIBackgroundModes: ['remote-notification'],
           NSUserActivityTypes: ['INSendMessageIntent'],
-          LSApplicationQueriesSchemes: SHARE_PLATFORM_QUERIES.iosSchemes,
+          LSApplicationQueriesSchemes: [
+            ...SHARE_PLATFORM_QUERIES.iosSchemes,
+            // Sharing a post to Instagram Stories
+            'instagram-stories',
+          ],
           NSCameraUsageDescription:
             'Used for profile pictures, posts, and other kinds of content.',
           NSPhotoLibraryAddUsageDescription:
@@ -141,9 +148,7 @@ module.exports = function (_config) {
         entitlements: {
           'com.apple.developer.kernel.increased-memory-limit': true,
           'com.apple.developer.kernel.extended-virtual-addressing': true,
-          'com.apple.security.application-groups': [
-            'group.com.davidpovarsky.torahsocial',
-          ],
+          'com.apple.security.application-groups': [IOS_APP_GROUP],
           'com.apple.developer.usernotifications.communication': true,
           // 'com.apple.developer.device-information.user-assigned-device-name': true,
           'com.apple.developer.declared-age-range': true,
@@ -274,6 +279,12 @@ module.exports = function (_config) {
           },
         ],
         [
+          'expo-media-library',
+          {
+            preventAutomaticLimitedAccessAlert: true,
+          },
+        ],
+        [
           'expo-localization',
           {
             // The selected app language controls direction on every platform.
@@ -288,8 +299,8 @@ module.exports = function (_config) {
         [
           'expo-widgets',
           {
-            bundleIdentifier: 'com.davidpovarsky.torahsocial.TorahWidgets',
-            groupIdentifier: 'group.com.davidpovarsky.torahsocial',
+            bundleIdentifier: `${IOS_BUNDLE_IDENTIFIER}.TorahWidgets`,
+            groupIdentifier: IOS_APP_GROUP,
             enableAndroid: true,
             widgets: [
               {
@@ -586,22 +597,16 @@ module.exports = function (_config) {
                 appExtensions: [
                   {
                     targetName: 'Share-with-Bluesky',
-                    bundleIdentifier:
-                      'com.davidpovarsky.torahsocial.Share-with-Bluesky',
+                    bundleIdentifier: `${IOS_BUNDLE_IDENTIFIER}.Share-with-Bluesky`,
                     entitlements: {
-                      'com.apple.security.application-groups': [
-                        'group.com.davidpovarsky.torahsocial',
-                      ],
+                      'com.apple.security.application-groups': [IOS_APP_GROUP],
                     },
                   },
                   {
                     targetName: 'BlueskyNSE',
-                    bundleIdentifier:
-                      'com.davidpovarsky.torahsocial.BlueskyNSE',
+                    bundleIdentifier: `${IOS_BUNDLE_IDENTIFIER}.BlueskyNSE`,
                     entitlements: {
-                      'com.apple.security.application-groups': [
-                        'group.com.davidpovarsky.torahsocial',
-                      ],
+                      'com.apple.security.application-groups': [IOS_APP_GROUP],
                     },
                   },
                   ...(IS_ISOLATED_TORAH
@@ -609,17 +614,15 @@ module.exports = function (_config) {
                     : [
                         {
                           targetName: 'BlueskyClip',
-                          bundleIdentifier:
-                            'com.davidpovarsky.torahsocial.AppClip',
-                          parentBundleIdentifier:
-                            'com.davidpovarsky.torahsocial',
+                          bundleIdentifier: `${IOS_BUNDLE_IDENTIFIER}.AppClip`,
+                          parentBundleIdentifier: IOS_BUNDLE_IDENTIFIER,
                           entitlements: {
                             'com.apple.security.application-groups': [
-                              'group.com.davidpovarsky.torahsocial',
+                              IOS_APP_GROUP,
                             ],
                             'com.apple.developer.parent-application-identifiers':
                               [
-                                '$(AppIdentifierPrefix)com.davidpovarsky.torahsocial',
+                                `$(AppIdentifierPrefix)${IOS_BUNDLE_IDENTIFIER}`,
                               ],
                             'com.apple.developer.associated-domains':
                               ASSOCIATED_DOMAINS,

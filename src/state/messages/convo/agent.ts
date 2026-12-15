@@ -1653,9 +1653,18 @@ export class Convo {
       const prevMessage = this.newMessages.get(messageId)
       if (
         bsky.isType(chat.bsky.convo.defs.messageView, prevMessage) &&
-        !prevMessage.reactions?.find(reaction => reaction.value === emoji)
+        !prevMessage.reactions?.find(
+          reaction =>
+            reaction.sender.did === this.senderUserDid &&
+            reaction.value === emoji,
+        )
       ) {
-        if (prevMessage.reactions && prevMessage.reactions.length >= 5)
+        if (
+          prevMessage.reactions &&
+          prevMessage.reactions.filter(
+            reaction => reaction.sender.did === this.senderUserDid,
+          ).length >= 5
+        )
           throw new Error('Maximum reactions reached')
         this.newMessages.set(messageId, {
           ...prevMessage,

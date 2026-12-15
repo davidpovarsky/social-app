@@ -203,6 +203,10 @@ export function createInput(Component: typeof TextInput) {
             value={value}
             onChangeText={onChangeText}
             isInvalid={isInvalid}
+            inputRef={inputRef}
+            style={style}
+            onFocus={onFocus}
+            onBlur={onBlur}
             {...rest}
           />
         </Root>

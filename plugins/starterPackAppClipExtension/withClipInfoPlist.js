@@ -3,6 +3,7 @@ const {withInfoPlist} = require('expo/config-plugins')
 const plist = require('@expo/plist')
 const path = require('path')
 const fs = require('fs')
+const {APP_GROUP_INFO_KEY, getSharedAppGroup} = require('../sharedAppGroup')
 
 const withClipInfoPlist = (config, {targetName}) => {
   return withInfoPlist(config, config => {
@@ -13,11 +14,23 @@ const withClipInfoPlist = (config, {targetName}) => {
     )
 
     const newPlist = plist.default.build({
+      [APP_GROUP_INFO_KEY]: getSharedAppGroup(config),
       NSAppClip: {
         NSAppClipRequestEphemeralUserNotification: false,
         NSAppClipRequestLocationConfirmation: false,
       },
       UILaunchScreen: {},
+      UIApplicationSceneManifest: {
+        UIApplicationSupportsMultipleScenes: false,
+        UISceneConfigurations: {
+          UIWindowSceneSessionRoleApplication: [
+            {
+              UISceneConfigurationName: 'Default Configuration',
+              UISceneDelegateClassName: '$(PRODUCT_MODULE_NAME).SceneDelegate',
+            },
+          ],
+        },
+      },
       CFBundleName: '$(PRODUCT_NAME)',
       CFBundleIdentifier: '$(PRODUCT_BUNDLE_IDENTIFIER)',
       CFBundleVersion: '$(CURRENT_PROJECT_VERSION)',

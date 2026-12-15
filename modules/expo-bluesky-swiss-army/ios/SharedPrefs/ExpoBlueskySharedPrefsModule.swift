@@ -2,7 +2,8 @@ import Foundation
 import ExpoModulesCore
 
 public class ExpoBlueskySharedPrefsModule: Module {
-  let defaults = UserDefaults(suiteName: "group.app.bsky")
+  let defaults = (Bundle.main.object(forInfoDictionaryKey: "SharedAppGroup") as? String)
+    .flatMap { UserDefaults(suiteName: $0) }
 
   func getDefaults(_ info: String = "(no info)") -> UserDefaults? {
     guard let defaults = self.defaults else {

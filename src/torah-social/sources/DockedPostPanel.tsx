@@ -26,13 +26,18 @@ import {RichText} from '#/components/RichText'
 import {Text} from '#/components/Typography'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
+import {getExpandedPanelHeight} from './panelLayout'
 
 export const PEEK_HEIGHT = 104
 
 export function DockedPostPanel({
   post: initialPost,
+  onClose,
+  maxHeight,
 }: {
   post: app.bsky.feed.defs.PostView
+  onClose: (afterClose: () => void) => void
+  maxHeight?: number
 }) {
   const t = useTheme()
   const insets = useSafeAreaInsets()
@@ -60,21 +65,27 @@ export function DockedPostPanel({
   const {openComposer} = useOpenComposer()
   const onPressReply = useCallback(() => {
     if (isTombstone || !record) return
-    openComposer({
-      replyTo: {
-        uri: post.uri,
-        cid: post.cid,
-        text: record.text,
-        author: post.author,
-        langs: record.langs,
-      },
-      logContext: 'PostReply',
+    onClose(() => {
+      openComposer({
+        replyTo: {
+          uri: post.uri,
+          cid: post.cid,
+          text: record.text,
+          author: post.author,
+          langs: record.langs,
+        },
+        logContext: 'PostReply',
+      })
     })
-  }, [openComposer, post, record, isTombstone])
+  }, [onClose, openComposer, post, record, isTombstone])
 
   const collapsedHeight = PEEK_HEIGHT + insets.bottom
-  const expandedHeight =
-    Math.min(520, Math.max(340, winHeight * 0.65)) + insets.bottom
+  const expandedHeight = getExpandedPanelHeight({
+    windowHeight: winHeight,
+    collapsedHeight,
+    bottomInset: insets.bottom,
+    availableHeight: maxHeight,
+  })
 
   const [expandedState, setExpandedState] = useState(false)
   const progress = useSharedValue(0)
@@ -174,12 +185,12 @@ export function DockedPostPanel({
           left: 0,
           right: 0,
           zIndex: 50,
-          backgroundColor: t.name === 'dark' ? '#1c1b18' : '#ffffff',
+          backgroundColor: t.name !== 'light' ? '#1c1b18' : '#ffffff',
           borderTopLeftRadius: 18,
           borderTopRightRadius: 18,
           shadowColor: '#000',
           shadowOffset: {width: 0, height: -4},
-          shadowOpacity: t.name === 'dark' ? 0.35 : 0.12,
+          shadowOpacity: t.name !== 'light' ? 0.35 : 0.12,
           shadowRadius: 10,
           elevation: 12,
         },

@@ -34,6 +34,7 @@ import * as toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useAnalytics} from '#/analytics'
 import {IS_WEB} from '#/env'
+import {withOptimisticProfileFollows} from '#/torah-social/follow-shadow'
 import type * as bsky from '#/types/bsky'
 import {bulkWriteFollows} from '../util'
 
@@ -120,21 +121,15 @@ export function StepSuggestedAccounts() {
       }
     },
     mutationFn: async () => {
-      for (const did of followableDids) {
-        updateProfileShadow(queryClient, did, {
-          followingUri: 'pending',
-        })
-      }
-      const uris = await wait(
-        1e3,
-        bulkWriteFollows(pdsClient, appviewClient, followableDids),
+      await withOptimisticProfileFollows(
+        suggestedUsers?.actors.filter(user =>
+          followableDids.includes(user.did),
+        ) ?? [],
+        () =>
+          wait(1e3, bulkWriteFollows(pdsClient, appviewClient, followableDids)),
+        (did, followingUri) =>
+          updateProfileShadow(queryClient, did, {followingUri}),
       )
-      for (const did of followableDids) {
-        const uri = uris.get(did)
-        updateProfileShadow(queryClient, did, {
-          followingUri: uri,
-        })
-      }
       return followableDids
     },
     onSuccess: newlyFollowed => {
@@ -142,6 +137,8 @@ export function StepSuggestedAccounts() {
       setFollowedUsers(followed => [...followed, ...newlyFollowed])
     },
     onError: e => {
+      // A failed batch may still contain accepted writes; read canonical state.
+      void refetch()
       logger.error(
         'Failed to follow all suggested accounts during onboarding',
         {

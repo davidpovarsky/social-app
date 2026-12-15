@@ -2,7 +2,7 @@ import Intents
 import UIKit
 import UserNotifications
 
-let APP_GROUP = "group.app.bsky"
+let APP_GROUP = Bundle.main.object(forInfoDictionaryKey: "SharedAppGroup") as? String
 typealias ContentHandler = (UNNotificationContent) -> Void
 
 // This extension allows us to do some processing of the received notification
@@ -66,6 +66,8 @@ class NotificationService: UNNotificationServiceExtension {
       mutateWithChatMessage(bestAttempt)
       mutateWithGroupSubtitle(bestAttempt, userInfo: request.content.userInfo)
       mutateWithBadge(bestAttempt)
+      contentHandler(bestAttempt)
+    } else if reason == "moderation-inbox" {
       contentHandler(bestAttempt)
     } else {
       mutateWithBadge(bestAttempt)
@@ -263,7 +265,7 @@ class NotificationService: UNNotificationServiceExtension {
 private class NSEUtil {
   static let shared = NSEUtil()
 
-  var prefs = UserDefaults(suiteName: APP_GROUP)
+  var prefs = APP_GROUP.flatMap { UserDefaults(suiteName: $0) }
   var prefsQueue = DispatchQueue(label: "NSEPrefsQueue")
 
   static func createCopy(_ content: UNNotificationContent) -> UNMutableNotificationContent? {

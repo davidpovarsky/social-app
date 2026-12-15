@@ -141,8 +141,7 @@ export function Outer({
       setDisableDrag: () => {},
       isWithinDialog: true,
       isHeightConstrained: false,
-      shouldMeasureContentHeight: false,
-      setDesiredContentHeight: () => {},
+      setContentScrollViewTag: () => {},
     }),
     [close, preventDismiss],
   )
@@ -154,6 +153,8 @@ export function Outer({
           <Context.Provider value={context}>
             <RemoveScrollBar />
             <Pressable
+              // Keep the portal root above shell navigation's stacking context.
+              style={[web(a.fixed), a.inset_0, a.z_10]}
               accessibilityHint={undefined}
               accessibilityLabel={_(msg`Close active dialog`)}
               onPointerDown={e => {

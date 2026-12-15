@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react'
+import {useCallback, useEffect, useRef, useState} from 'react'
 import {ActivityIndicator, Pressable, View} from 'react-native'
 
 import {getPhysicalTextAlignStyle} from '#/lib/strings/text-direction'
@@ -37,6 +37,21 @@ export function SourcePickerDialog({
   const [includeImage, setIncludeImage] = useState(true)
   const [error, setError] = useState<string>()
   const actionPending = useRef(false)
+  const resolution = useRef<AbortController | null>(null)
+
+  const cancelResolution = useCallback(() => {
+    resolution.current?.abort()
+    resolution.current = null
+    setIsResolving(false)
+  }, [])
+
+  useEffect(
+    () => () => {
+      resolution.current?.abort()
+      resolution.current = null
+    },
+    [],
+  )
 
   useEffect(() => {
     const value = query.trim()
@@ -47,6 +62,7 @@ export function SourcePickerDialog({
     }
 
     const abort = new AbortController()
+    setSuggestions([])
     const timer = setTimeout(() => {
       setIsSearching(true)
       void searchTorahSources(value, abort.signal)
@@ -72,24 +88,36 @@ export function SourcePickerDialog({
   }, [query, resolvedSource])
 
   const resolveSourceItem = async (value: string) => {
-    if (isResolving || !value.trim()) return
+    if (resolution.current || !value.trim()) return
+    const abort = new AbortController()
+    resolution.current = abort
     setIsResolving(true)
     setError(undefined)
     try {
-      const source = await resolveTorahSource(value)
-      setResolvedSource(source)
+      const source = await resolveTorahSource(value, abort.signal)
+      if (!abort.signal.aborted && resolution.current === abort) {
+        setResolvedSource(source)
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'המקור לא זוהה בספרייה')
+      if (!abort.signal.aborted && resolution.current === abort) {
+        setError(err instanceof Error ? err.message : 'המקור לא זוהה בספרייה')
+      }
     } finally {
-      setIsResolving(false)
+      if (resolution.current === abort) {
+        resolution.current = null
+        setIsResolving(false)
+      }
     }
   }
 
   const resetAfterClose = () => {
+    cancelResolution()
     actionPending.current = false
     setQuery('')
     setSuggestions([])
     setResolvedSource(null)
+    setIsSearching(false)
+    setError(undefined)
   }
 
   const handleAttachSource = () => {
@@ -97,7 +125,7 @@ export function SourcePickerDialog({
     actionPending.current = true
     const targetUri = buildSefariaSourceUri(resolvedSource.uri, includeImage)
     onSelect(targetUri)
-    control.close(resetAfterClose)
+    control.close()
   }
 
   const handleInsertIntoText = () => {
@@ -111,10 +139,11 @@ export function SourcePickerDialog({
     actionPending.current = true
     const formatted = formatTorahQuoteForInsertion(resolvedSource)
     textInputWebEmitter.emit('insert-text', formatted)
-    control.close(resetAfterClose)
+    control.close()
   }
 
   const handleReset = () => {
+    cancelResolution()
     actionPending.current = false
     setResolvedSource(null)
     setQuery('')
@@ -123,7 +152,10 @@ export function SourcePickerDialog({
   }
 
   return (
-    <Dialog.Outer control={control} nativeOptions={{fullHeight: true}}>
+    <Dialog.Outer
+      control={control}
+      onClose={resetAfterClose}
+      nativeOptions={{fullHeight: true}}>
       <Dialog.Handle />
       <Dialog.ScrollableInner
         label="הוסף מקור תורני"
@@ -164,6 +196,7 @@ export function SourcePickerDialog({
                   autoFocus
                   value={query}
                   onChangeText={txt => {
+                    cancelResolution()
                     setQuery(txt)
                     setError(undefined)
                   }}
@@ -236,7 +269,7 @@ export function SourcePickerDialog({
                               t.atoms.border_contrast_medium,
                               {
                                 backgroundColor:
-                                  t.name === 'dark' ? '#1c1b18' : '#faf8f5',
+                                  t.name !== 'light' ? '#1c1b18' : '#faf8f5',
                                 borderRightWidth: 3,
                                 borderRightColor: t.palette.primary_500,
                               },
@@ -260,7 +293,7 @@ export function SourcePickerDialog({
                                 a.rounded_full,
                                 {
                                   backgroundColor:
-                                    t.name === 'dark'
+                                    t.name !== 'light'
                                       ? t.palette.contrast_100
                                       : t.palette.contrast_50,
                                 },
@@ -315,7 +348,7 @@ export function SourcePickerDialog({
                   a.border,
                   t.atoms.border_contrast_low,
                   {
-                    backgroundColor: t.name === 'dark' ? '#1E1B15' : '#FCF9F2',
+                    backgroundColor: t.name !== 'light' ? '#1E1B15' : '#FCF9F2',
                     borderRightWidth: 4,
                     borderRightColor: '#C4973B',
                   },

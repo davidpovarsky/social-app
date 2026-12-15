@@ -7,6 +7,11 @@ const withXcodeTarget = (
   return withXcodeProject(config, config => {
     let pbxProject = config.modResults
 
+    // xcode.addTarget only links dependencies when both sections exist.
+    const objects = pbxProject.hash.project.objects
+    objects.PBXTargetDependency ??= {}
+    objects.PBXContainerItemProxy ??= {}
+
     const target = pbxProject.addTarget(
       extensionName,
       'app_extension',
@@ -19,7 +24,12 @@ const withXcodeTarget = (
       'Resources',
       target.uuid,
     )
-    const pbxGroupKey = pbxProject.pbxCreateGroup(extensionName, extensionName)
+    // File references already include the extension folder relative to ios.
+    const pbxGroupKey = pbxProject.pbxCreateGroup(extensionName)
+    pbxProject.addToPbxGroup(
+      pbxGroupKey,
+      pbxProject.getFirstProject().firstProject.mainGroup,
+    )
     pbxProject.addFile(`${extensionName}/Info.plist`, pbxGroupKey)
     pbxProject.addSourceFile(
       `${extensionName}/${controllerName}.swift`,
@@ -28,7 +38,7 @@ const withXcodeTarget = (
     )
 
     for (const file of soundFiles) {
-      pbxProject.addSourceFile(
+      pbxProject.addResourceFile(
         `${extensionName}/${file}`,
         {target: target.uuid},
         pbxGroupKey,
@@ -54,17 +64,20 @@ const withXcodeTarget = (
           buildSettingsObj.SWIFT_EMIT_LOC_STRINGS = 'YES'
           buildSettingsObj.SWIFT_VERSION = '5.0'
           buildSettingsObj.TARGETED_DEVICE_FAMILY = `"1,2"`
-          buildSettingsObj.DEVELOPMENT_TEAM = 'B3LX46C5HS'
+          if (config.ios?.appleTeamId) {
+            buildSettingsObj.DEVELOPMENT_TEAM = config.ios.appleTeamId
+          }
         }
       }
     }
 
-    pbxProject.addTargetAttribute(
-      'DevelopmentTeam',
-      'B3LX46C5HS',
-      extensionName,
-    )
-    pbxProject.addTargetAttribute('DevelopmentTeam', 'B3LX46C5HS')
+    if (config.ios?.appleTeamId) {
+      pbxProject.addTargetAttribute(
+        'DevelopmentTeam',
+        config.ios.appleTeamId,
+        target,
+      )
+    }
 
     return config
   })
