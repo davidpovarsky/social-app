@@ -1,5 +1,110 @@
 # Torah Social · לקוח
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`recovery/torah-social-20261212-4e3ffb32`)
+
+- **מאגר:** `davidpovarsky/social-app` · **ענף:** `recovery/torah-social-20261212-4e3ffb32` · **בסיס מסונכרן:** `875b51cc317d` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `4,289` · **תיקיות קוד:** `469`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (recovery/torah-social-20261212-4e3ffb32)
+
+```text
+  .buckconfig
+  .bundle/  (1)
+  .claude/  (2)
+  .easignore
+  .editorconfig
+  .eloqnt/  (1)
+  .env.e2e
+  .env.example
+  .fingerprintignore
+  .github/  (50)
+  .gitignore
+  .husky/  (1)
+  .jscodeshift/  (3)
+  .nvmrc
+  .oxlintrc.json
+  .prettierignore
+  .ruby-version
+  .watchmanconfig
+  AGENTS.md
+  ASSETS.md
+  CLAUDE.md
+  CODE_ATLAS.md
+  Dockerfile
+  Dockerfile.bskylink
+  Dockerfile.bskyogcard
+  Dockerfile.embedr
+  Dockerfile.torah-runtime
+  EVIDENCE_ARCHIVE.md
+  Gemfile
+  LICENSE
+  NOTICE.md
+  PROJECT_BOARD.md
+  README.md
+  __e2e__/  (47)
+  __mocks__/  (7)
+  __tests__/  (12)
+  app.config.js
+  assets/  (745)
+  babel.config.js
+  bskyembed/  (46)
+  bskylink/  (62)
+  bskyogcard/  (39)
+  bskyweb/  (94)
+  code-signing/  (1)
+  crowdin.yml
+  dev-env/  (11)
+  docs/  (17)
+  eas.json
+  fingerprint.config.js
+  google-services.json.example
+  index.ts
+  index.web.ts
+  jest/  (2)
+  lexicons/  (344)
+  lexicons.json
+  licenses/  (1)
+  lingui.config.ts
+  lint-rules/  (7)
+  metro.config.ts
+  modules/  (189)
+  oxlint-suppressions.json
+  package.json
+  paseo.json
+  patches/  (60)
+  plugins/  (46)
+  pnpm-lock.yaml
+  pnpm-workspace.yaml
+  prettier.config.ts
+  public/  (1)
+  render.yaml
+  scripts/  (55)
+  src/  (2394)
+  svgo.config.mjs
+  tsconfig.check.android.json
+  tsconfig.check.ios.json
+  tsconfig.check.json
+  tsconfig.check.web.json
+  tsconfig.json
+```
+
+### התפלגות נתיבים (recovery/torah-social-20261212-4e3ffb32)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| מסכים וממשק | 1797 | `__mocks__/@gorhom/bottom-sheet.tsx` · `assets/icons/ui/Accessibility_Stroke2_Corner2_Rounded.svg` |
+| משאבים ונכסים | 1021 | `.buckconfig` · `.bundle/config` |
+| מימוש | 850 | `.eloqnt/config.ts` · `.jscodeshift/file/lingui-v5.js` |
+| בדיקות | 293 | `__tests__/lib/async/bundle.test.ts` · `__tests__/lib/email.test.ts` |
+| בנייה וכלים | 128 | `.github/ISSUE_TEMPLATE/bug_report.yml` · `.github/ISSUE_TEMPLATE/bug_report_fabric.yml` |
+| תיעוד | 93 | `AGENTS.md` · `ASSETS.md` |
+| מודלים וחוזים | 60 | `bskylink/src/db/schema.ts` · `bskyogcard/src/types/bsky/index.ts` |
+| שירותים וליבה | 47 | `Dockerfile.torah-runtime` · `bskylink/src/cache/safelinkClient.ts` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
