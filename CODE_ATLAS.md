@@ -1,5 +1,106 @@
 # Torah Social · לקוח
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`main`)
+
+- **מאגר:** `davidpovarsky/social-app` · **ענף:** `main` · **בסיס מסונכרן:** `02e6d2065b5b` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `3,259` · **תיקיות קוד:** `359`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (main)
+
+```text
+  .buckconfig
+  .bundle/  (1)
+  .claude/  (2)
+  .easignore
+  .editorconfig
+  .env.example
+  .github/  (35)
+  .gitignore
+  .husky/  (1)
+  .jscodeshift/  (3)
+  .nvmrc
+  .oxlintrc.json
+  .prettierignore
+  .ruby-version
+  .watchmanconfig
+  AGENTS.md
+  ASSETS.md
+  CLAUDE.md
+  CODE_ATLAS.md
+  Dockerfile
+  Dockerfile.bskylink
+  Dockerfile.bskyogcard
+  Dockerfile.embedr
+  EVIDENCE_ARCHIVE.md
+  Gemfile
+  LICENSE
+  Makefile
+  NOTICE.md
+  PROJECT_BOARD.md
+  README.md
+  __e2e__/  (25)
+  __mocks__/  (7)
+  __tests__/  (11)
+  app.config.js
+  assets/  (664)
+  babel.config.js
+  bskyembed/  (47)
+  bskylink/  (44)
+  bskyogcard/  (30)
+  bskyweb/  (78)
+  code-signing/  (1)
+  conductor.json
+  crowdin.yml
+  dev-env/  (10)
+  docs/  (15)
+  eas.json
+  google-services.json.example
+  index.ts
+  index.web.ts
+  jest/  (1)
+  lexicons/  (300)
+  lexicons.json
+  licenses/  (1)
+  lingui.config.ts
+  lint-rules/  (7)
+  metro.config.ts
+  modules/  (135)
+  oxlint-suppressions.json
+  package.json
+  patches/  (28)
+  plugins/  (29)
+  pnpm-lock.yaml
+  pnpm-workspace.yaml
+  prettier.config.ts
+  scripts/  (20)
+  src/  (1714)
+  svgo.config.mjs
+  tsconfig.check.android.json
+  tsconfig.check.ios.json
+  tsconfig.check.json
+  tsconfig.check.web.json
+  tsconfig.json
+  web/  (2)
+  webpack.config.js
+```
+
+### התפלגות נתיבים (main)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| מסכים וממשק | 1156 | `__mocks__/@gorhom/bottom-sheet.tsx` · `bskyembed/src/components/container.tsx` |
+| משאבים ונכסים | 1147 | `.buckconfig` · `.bundle/config` |
+| מימוש | 637 | `.jscodeshift/file/lingui-v5.js` · `.jscodeshift/repo/react-import.js` |
+| בדיקות | 88 | `__tests__/lib/async/bundle.test.ts` · `__tests__/lib/email.test.ts` |
+| בנייה וכלים | 82 | `.github/ISSUE_TEMPLATE/bug_report.yml` · `.github/ISSUE_TEMPLATE/bug_report_fabric.yml` |
+| תיעוד | 61 | `AGENTS.md` · `ASSETS.md` |
+| מודלים וחוזים | 53 | `bskyembed/src/types/bsky/index.ts` · `bskyembed/src/types/bsky/profile.ts` |
+| שירותים וליבה | 35 | `bskylink/src/cache/safelinkClient.ts` · `bskylink/src/db/migrations/provider.ts` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `main`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
