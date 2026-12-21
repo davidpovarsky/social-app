@@ -157,6 +157,8 @@ export function Outer({
               style={[web(a.fixed), a.inset_0, a.z_10]}
               accessibilityHint={undefined}
               accessibilityLabel={_(msg`Close active dialog`)}
+              // The Pressable creates the stacking context for the overlay.
+              style={a.z_10}
               onPointerDown={e => {
                 pressStartTarget.current = e.target
               }}
@@ -165,7 +167,6 @@ export function Outer({
                 style={[
                   web(a.fixed),
                   a.inset_0,
-                  a.z_10,
                   a.px_xl,
                   webOptions?.alignCenter ? a.justify_center : undefined,
                   a.align_center,

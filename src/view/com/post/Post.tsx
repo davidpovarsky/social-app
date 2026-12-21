@@ -39,16 +39,22 @@ import {app} from '#/lexicons'
 import {isSefariaEmbed} from '#/torah-social/sources/url'
 import * as bsky from '#/types/bsky'
 
+const POST_LEFT_PADDING = 10
+const AVATAR_LEFT_PADDING = 8
+export const POST_AVATAR_INSET = POST_LEFT_PADDING + AVATAR_LEFT_PADDING
+
 export function Post({
   post,
   showReplyLine,
   hideTopBorder,
+  hideTopic = false,
   style,
   onBeforePress,
 }: {
   post: app.bsky.feed.defs.PostView
   showReplyLine?: boolean
   hideTopBorder?: boolean
+  hideTopic?: boolean
   style?: StyleProp<ViewStyle>
   onBeforePress?: () => void
 }) {
@@ -87,6 +93,7 @@ export function Post({
           moderation={moderation}
           showReplyLine={showReplyLine}
           hideTopBorder={hideTopBorder}
+          hideTopic={hideTopic}
           style={style}
           onBeforePress={onBeforePress}
         />
@@ -103,6 +110,7 @@ function PostInner({
   moderation,
   showReplyLine,
   hideTopBorder,
+  hideTopic,
   style,
   onBeforePress: outerOnBeforePress,
 }: {
@@ -112,6 +120,7 @@ function PostInner({
   moderation: ModerationDecision
   showReplyLine?: boolean
   hideTopBorder?: boolean
+  hideTopic: boolean
   style?: StyleProp<ViewStyle>
   onBeforePress?: () => void
 }) {
@@ -210,6 +219,7 @@ function PostInner({
               moderation={moderation}
               timestamp={post.indexedAt}
               editedAt={post.editedAt}
+              topic={hideTopic ? undefined : record.topic?.value}
               postHref={itemHref}
               postUri={post.uri}
             />
@@ -295,7 +305,7 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     paddingRight: 15,
     paddingBottom: 5,
-    paddingLeft: 10,
+    paddingLeft: POST_LEFT_PADDING,
     cursor: 'pointer',
   },
   layout: {
@@ -303,7 +313,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   layoutAvi: {
-    paddingLeft: 8,
+    paddingLeft: AVATAR_LEFT_PADDING,
   },
   layoutContent: {
     flex: 1,

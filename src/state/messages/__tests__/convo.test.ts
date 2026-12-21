@@ -1,4 +1,4 @@
-import {type Client} from '@atproto/lex'
+import {type Client, XrpcFetchError, XrpcResponseError} from '@atproto/lex'
 import {type DidString, toDatetimeString} from '@atproto/syntax'
 import {afterEach, describe, expect, it, jest} from '@jest/globals'
 
@@ -100,6 +100,7 @@ function createFakeChatService({latest}: {latest: number}) {
     latest,
     historyHeld: false,
     newestHeld: false,
+    sendMessageError: undefined as Error | undefined,
     reactionHeld: false,
     reactionResult: undefined as chat.bsky.convo.defs.MessageView | undefined,
     reactionError: undefined as Error | undefined,
@@ -128,6 +129,11 @@ function createFakeChatService({latest}: {latest: number}) {
         }
         if (state.reactionError) throw state.reactionError
         return {message: state.reactionResult}
+      }
+      if (method === chat.bsky.convo.sendMessage) {
+        if (state.sendMessageError) throw state.sendMessageError
+        state.latest += 1
+        return message(state.latest)
       }
       throw new Error('unexpected method')
     },
@@ -202,6 +208,14 @@ function findMessage(convo: Convo, id: string) {
   }
 }
 
+function pendingMessage(convo: Convo) {
+  const state = convo.getSnapshot()
+  if (!('items' in state)) return
+  for (const item of state.items) {
+    if (item.type === 'pending-message') return item
+  }
+}
+
 function messageIds(convo: Convo) {
   const state = convo.getSnapshot()
   if (!('items' in state)) return []
@@ -242,6 +256,43 @@ describe(`#/state/messages/convo`, () => {
     it.todo(`sends messages in order`)
     it.todo(`failed message send fails all sending messages`)
     it.todo(`can retry all failed messages via retry ConvoItem`)
+
+    it(`can retry a message that failed because the device is offline`, async () => {
+      const {convo, service} = await createConvo()
+      service.state.sendMessageError = new XrpcFetchError(
+        chat.bsky.convo.sendMessage.main,
+        new TypeError('Network request failed'),
+      )
+
+      convo.sendMessage({text: 'hello'})
+      await flush()
+
+      const pending = pendingMessage(convo)
+      expect(pending?.failed).toBe(true)
+      expect(pending?.retry).toBeInstanceOf(Function)
+    })
+
+    it(`cannot retry a message the server rejected`, async () => {
+      const {convo, service} = await createConvo()
+      service.state.sendMessageError = new XrpcResponseError(
+        chat.bsky.convo.sendMessage.main,
+        new Response(null, {status: 400}),
+        {
+          encoding: 'application/json',
+          body: {
+            error: 'InvalidRequest',
+            message: 'recipient has disabled incoming messages',
+          },
+        },
+      )
+
+      convo.sendMessage({text: 'hello'})
+      await flush()
+
+      const pending = pendingMessage(convo)
+      expect(pending?.failed).toBe(true)
+      expect(pending?.retry).toBeUndefined()
+    })
     it.todo(
       `successfully sent messages are re-ordered, if needed, by events received from server`,
     )

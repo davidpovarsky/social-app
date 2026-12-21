@@ -4,8 +4,13 @@ import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 import {useMutation} from '@tanstack/react-query'
 
+import {isBlueskyModerationService} from '#/lib/constants'
 import {logger} from '#/logger'
-import {useAppviewClient} from '#/state/session'
+import {
+  useAppviewClient,
+  useFirstPartyProxyClient,
+  useThirdPartyProxyClient,
+} from '#/state/session'
 import {TORAH_ISOLATED_NETWORK} from '#/env'
 import {com} from '#/lexicons'
 import {getIsolatedReportService} from '#/torah-social/network'
@@ -17,7 +22,9 @@ type ReportInput = com.atproto.moderation.createReport.$InputBody
 
 export function useSubmitReportMutation() {
   const {_} = useLingui()
-  const client = useAppviewClient()
+  const appviewClient = useAppviewClient()
+  const firstPartyClient = useFirstPartyProxyClient()
+  const thirdPartyClient = useThirdPartyProxyClient()
 
   return useMutation({
     async mutationFn({
@@ -162,12 +169,15 @@ export function useSubmitReportMutation() {
         if (TORAH_ISOLATED_NETWORK) {
           // This endpoint is owned by the configured AppView. It does not
           // require a fabricated labeler profile or public DID discovery.
-          await client.call(com.atproto.moderation.createReport, report, {
+          await appviewClient.call(com.atproto.moderation.createReport, report, {
             service: getIsolatedReportService(),
             validateResponse: true,
             strictResponseProcessing: true,
           })
         } else if (labeler) {
+          const client = isBlueskyModerationService(labeler.creator.did)
+            ? firstPartyClient
+            : thirdPartyClient
           await client.call(com.atproto.moderation.createReport, report, {
             service: `${labeler.creator.did}#atproto_labeler`,
             validateResponse: false,

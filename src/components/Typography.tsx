@@ -3,14 +3,8 @@ import {UITextView} from '@bsky.app/react-native-uitextview'
 
 import {getInterfaceTextDirectionStyle} from '#/lib/strings/text-direction'
 import {TextDirectionContext} from '#/locale/textDirectionContext'
-import {logger} from '#/logger'
 import {atoms as a, type TextStyleProp, useAlf, useTheme, web} from '#/alf'
-import {
-  childHasEmoji,
-  normalizeTextStyles,
-  renderChildrenWithEmoji,
-  type TextProps,
-} from '#/alf/typography'
+import {normalizeTextStyles, type TextProps} from '#/alf/typography'
 import {IS_NATIVE} from '#/env'
 
 export type {TextProps}
@@ -56,15 +50,6 @@ export function Text({
       ? getInterfaceTextDirectionStyle(appDirection, s)
       : undefined
 
-  if (__DEV__) {
-    if (!emoji && childHasEmoji(children)) {
-      logger.warn(
-        // eslint-disable-next-line @typescript-eslint/restrict-template-expressions, @typescript-eslint/no-base-to-string
-        `Text: emoji detected but emoji not enabled: "${children}"\n\nPlease add <Text emoji />'`,
-      )
-    }
-  }
-
   const shared = {
     uiTextView: true,
     selectable,
@@ -75,11 +60,7 @@ export function Text({
     ...rest,
   }
 
-  const text = (
-    <UITextView {...shared}>
-      {renderChildrenWithEmoji(children, shared, emoji ?? false)}
-    </UITextView>
-  )
+  const text = <UITextView {...shared}>{children}</UITextView>
 
   return IS_NATIVE ? (
     <NativeTextAncestorContext value={true}>{text}</NativeTextAncestorContext>

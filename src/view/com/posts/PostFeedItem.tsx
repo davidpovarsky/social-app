@@ -428,6 +428,7 @@ let FeedItemInner = ({
               moderation={moderation}
               timestamp={post.indexedAt}
               editedAt={post.editedAt}
+              topic={record.topic?.value}
               postHref={href}
               postUri={post.uri}
               onOpenAuthor={onOpenAuthor}
