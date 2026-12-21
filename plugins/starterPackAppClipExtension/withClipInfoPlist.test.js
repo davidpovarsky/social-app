@@ -85,6 +85,17 @@ describe('App Clip orientations', () => {
     )
     expect(clip).not.toHaveProperty('UIBackgroundModes')
     expect(clip.UILaunchScreen).toEqual({})
+    expect(clip.UIApplicationSceneManifest).toEqual({
+      UIApplicationSupportsMultipleScenes: false,
+      UISceneConfigurations: {
+        UIWindowSceneSessionRoleApplication: [
+          {
+            UISceneConfigurationName: 'Default Configuration',
+            UISceneDelegateClassName: '$(PRODUCT_MODULE_NAME).SceneDelegate',
+          },
+        ],
+      },
+    })
     expect(clip.NSAppClip).toEqual({
       NSAppClipRequestEphemeralUserNotification: false,
       NSAppClipRequestLocationConfirmation: false,
@@ -120,6 +131,12 @@ describe('App Clip orientations', () => {
       slug: 'bluesky',
       version: '1.0.0',
       ...options,
+      ios: {
+        ...options.ios,
+        entitlements: {
+          'com.apple.security.application-groups': ['group.example.testapp'],
+        },
+      },
     })
 
     for (const key of [

@@ -248,8 +248,10 @@ function LightboxGallery({
           scrollEnabled={isAltExpanded}
           contentContainerStyle={[a.px_4xl, a.py_2xl]}>
           <Pressable
+            accessibilityRole="button"
             accessibilityLabel={l`Expand alt text`}
             accessibilityHint={l`If alt text is long, toggles alt text expanded state`}
+            aria-expanded={isAltExpanded}
             onPress={() => {
               setAltExpanded(!isAltExpanded)
             }}>
@@ -317,14 +319,11 @@ function LightboxGallery({
             <Menu.Item
               label={l`Download image`}
               onPress={() => {
-                saveImageToMediaLibrary({uri: img.uri}).then(
-                  () => {
-                    Toast.show(l`Image saved`)
-                  },
-                  () => {
-                    Toast.show(l`Failed to save image`, {type: 'error'})
-                  },
-                )
+                // On web this only starts a browser download, so success
+                // can't be confirmed here.
+                saveImageToMediaLibrary({uri: img.uri}).catch(() => {
+                  Toast.show(l`Failed to save image`, {type: 'error'})
+                })
               }}>
               <Menu.ItemText>
                 <Trans>Download image</Trans>
@@ -416,6 +415,8 @@ function LightboxGalleryItem({
         <Image
           source={{uri: source}}
           alt={alt}
+          accessibilityLabel={alt ?? ''}
+          accessibilityHint={undefined}
           style={[a.w_full, a.h_full, zoomInWhenReady]}
           onLoad={handleLoad}
           contentFit="contain"

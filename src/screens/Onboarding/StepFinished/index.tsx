@@ -10,12 +10,6 @@ import {Trans} from '@lingui/react/macro'
 import {useQueryClient} from '@tanstack/react-query'
 
 import {uploadBlob} from '#/lib/api'
-import {
-  BSKY_APP_ACCOUNT_DID,
-  DISCOVER_SAVED_FEED,
-  TIMELINE_SAVED_FEED,
-  VIDEO_SAVED_FEED,
-} from '#/lib/constants'
 import {useRequestNotificationsPermission} from '#/lib/notifications/notifications'
 import {logger} from '#/logger'
 import {useSetHasCheckedForStarterPack} from '#/state/preferences/used-starter-packs'
@@ -43,8 +37,9 @@ import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import {ArrowRight_Stroke2_Corner0_Rounded as ArrowRight} from '#/components/icons/Arrow'
 import {Loader} from '#/components/Loader'
 import {useAnalytics} from '#/analytics'
-import {IS_WEB} from '#/env'
+import {IS_WEB, TORAH_ISOLATED_NETWORK} from '#/env'
 import {app} from '#/lexicons'
+import {getOnboardingDefaults} from '#/torah-social/onboarding'
 import * as bsky from '#/types/bsky'
 import {ValuePropositionPager} from './ValuePropositionPager'
 
@@ -98,10 +93,10 @@ export function StepFinished() {
      * Hoisted above the `try`: React Compiler cannot lower these inside one, and
      * `listItems` is already settled by the earlier try/catch.
      */
-    const followDids = [
-      BSKY_APP_ACCOUNT_DID,
-      ...(listItems?.map(i => i.subject.did) ?? []),
-    ]
+    const {followDids, feeds: defaultFeeds} = getOnboardingDefaults({
+      isolatedNetwork: TORAH_ISOLATED_NETWORK,
+      starterPackDids: listItems?.map(i => i.subject.did),
+    })
     const starterPackRef = starterPack
       ? {uri: starterPack.uri, cid: starterPack.cid}
       : undefined
@@ -111,26 +106,22 @@ export function StepFinished() {
       const {selectedInterests} = interestsStepResults
 
       await Promise.all([
-        bulkWriteFollows(pdsClient, appviewClient, followDids, starterPackRef),
+        followDids.length > 0
+          ? bulkWriteFollows(
+              pdsClient,
+              appviewClient,
+              followDids,
+              starterPackRef,
+            )
+          : Promise.resolve(),
         (async () => {
           // Interests need to get saved first, then we can write the feeds to prefs
           await pdsClient.call(setInterestsPref, {tags: selectedInterests})
 
           // Default feeds that every user should have pinned when landing in the app
-          const feedsToSave: app.bsky.actor.defs.SavedFeed[] = [
-            {
-              ...DISCOVER_SAVED_FEED,
-              id: TID.nextStr(),
-            },
-            {
-              ...TIMELINE_SAVED_FEED,
-              id: TID.nextStr(),
-            },
-            {
-              ...VIDEO_SAVED_FEED,
-              id: TID.nextStr(),
-            },
-          ]
+          const feedsToSave: app.bsky.actor.defs.SavedFeed[] = defaultFeeds.map(
+            feed => ({...feed, id: TID.nextStr()}),
+          )
 
           // Any Starter Pack feeds will be pinned _after_ the defaults
           if (starterPack && starterPack.feeds?.length) {

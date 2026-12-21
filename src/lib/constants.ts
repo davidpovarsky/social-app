@@ -7,6 +7,7 @@ import {
   CHAT_PROXY_DID,
   IS_DEV,
   MOD_PROXY_DID,
+  TORAH_ISOLATED_NETWORK,
   TORAH_PDS_HOST,
 } from '#/env'
 import {type app} from '#/lexicons'
@@ -106,6 +107,7 @@ export const PROD_FEEDS = [
   `feedgen|${PROD_DEFAULT_FEED('thevids')}`,
   `feedgen|${PROD_DEFAULT_FEED('atmosphere-activity')}`,
   `feedgen|${PROD_DEFAULT_FEED('atmosphere-articles')}`,
+  `feedgen|${PROD_DEFAULT_FEED('atmosphere-publications')}`,
   `feedgen|${PROD_DEFAULT_FEED('atmosphere-galleries')}`,
 ]
 
@@ -281,7 +283,12 @@ export const BLUESKY_PROXY_HEADER = {
  * `EXPO_PUBLIC_CHAT_PROXY_DID`) rather than a hard-coded constant, so the
  * target can be retargeted per environment.
  */
-export const CHAT_PROXY_SERVICE: Service = `${CHAT_PROXY_DID}#bsky_chat`
+// Equal operator-configured DIDs identify chat cohosted by the private AppView.
+// A separate chat service keeps normal DID discovery and its transport guards.
+export const CHAT_PROXY_SERVICE: Service =
+  TORAH_ISOLATED_NETWORK && CHAT_PROXY_DID === BLUESKY_PROXY_DID
+    ? `${BLUESKY_PROXY_DID}#bsky_appview`
+    : `${CHAT_PROXY_DID}#bsky_chat`
 
 /**
  * Moderation service, in the `did#service_id` form a lex client's per-call
@@ -293,7 +300,16 @@ export const CHAT_PROXY_SERVICE: Service = `${CHAT_PROXY_DID}#bsky_chat`
  * that labeler's creator did instead, so this is a per-call option rather than a
  * client-level one like {@link CHAT_PROXY_SERVICE}.
  */
-export const MOD_PROXY_SERVICE: Service = `${MOD_PROXY_DID || api.moderation.did}#atproto_labeler`
+export const MOD_PROXY_SERVICE: Service =
+  TORAH_ISOLATED_NETWORK &&
+  (!MOD_PROXY_DID || MOD_PROXY_DID === BLUESKY_PROXY_DID)
+    ? `${BLUESKY_PROXY_DID}#bsky_appview`
+    : `${MOD_PROXY_DID || api.moderation.did}#atproto_labeler`
+
+/** Keep the independent network's moderation authority on its own service. */
+export const MODERATION_AUTHORITY_DID = TORAH_ISOLATED_NETWORK
+  ? MOD_PROXY_DID || BLUESKY_PROXY_DID
+  : api.moderation.did
 
 /**
  * The notification service's proxy target, in the `did#service_id` form a lex

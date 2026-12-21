@@ -27,7 +27,11 @@ export function DetectedTorahSources({
 }) {
   const t = useTheme()
   const isRTL = useIsRTL()
-  const [items, setItems] = useState<DetectedTorahSource[]>([])
+  const [detection, setDetection] = useState<{
+    text: string
+    items: DetectedTorahSource[]
+  }>()
+  const items = !disabled && detection?.text === text ? detection.items : []
   const [expanded, setExpanded] = useState(false)
   const pendingInserts = useRef(new Set<string>())
 
@@ -36,7 +40,7 @@ export function DetectedTorahSources({
     pendingInserts.current.clear()
     setExpanded(false)
     if (disabled || text.trim().length < 4) {
-      setItems([])
+      setDetection(undefined)
       return
     }
 
@@ -46,8 +50,9 @@ export function DetectedTorahSources({
         .then(results => {
           if (!abort.signal.aborted) {
             const seen = new Set<string>()
-            setItems(
-              results
+            setDetection({
+              text,
+              items: results
                 .filter(item => {
                   const ref = item.ref.trim().toLowerCase()
                   if (seen.has(ref)) return false
@@ -55,7 +60,7 @@ export function DetectedTorahSources({
                   return true
                 })
                 .slice(0, 3),
-            )
+            })
           }
         })
         .catch(err => {
@@ -64,7 +69,7 @@ export function DetectedTorahSources({
               // eslint-disable-next-line no-console
               console.warn('[DetectedTorahSources] detection error:', err)
             }
-            setItems([])
+            setDetection(undefined)
           }
         })
     }, 700)
@@ -104,7 +109,7 @@ export function DetectedTorahSources({
               a.border,
               t.atoms.border_contrast_low,
               {
-                backgroundColor: t.name === 'dark' ? '#181714' : '#faf9f6',
+                backgroundColor: t.name !== 'light' ? '#181714' : '#faf9f6',
                 borderRightWidth: isRTL ? 3 : 1,
                 borderLeftWidth: isRTL ? 1 : 3,
                 borderRightColor: isRTL

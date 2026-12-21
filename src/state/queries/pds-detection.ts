@@ -1,14 +1,17 @@
 import {useState} from 'react'
 import {type DidDocument, getPdsEndpoint} from '@atproto/common-web'
-import {type HandleString} from '@atproto/syntax'
+import {type AtIdentifierString, type HandleString} from '@atproto/syntax'
 import {useQuery, useQueryClient} from '@tanstack/react-query'
 
 import {DEFAULT_SERVICE} from '#/lib/constants'
 import {useDebouncedValue} from '#/lib/hooks/useDebouncedValue'
+import {createServiceClient} from '#/lib/lexClient'
 import {isNetworkError} from '#/lib/strings/errors'
+import {isXrpcError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'
 import {STALE} from '#/state/queries'
 import {getPublicAppviewClient} from '#/state/session/clients'
+import {TORAH_ISOLATED_NETWORK} from '#/env'
 import {com} from '#/lexicons'
 
 const RQKEY_ROOT = 'pds-detection'
@@ -142,20 +145,48 @@ async function resolveDidDoc(
  * identifier itself cannot be resolved (unknown handle, broken identity,
  * unsupported DID method).
  *
- * Rethrows only on genuine network errors, so a "not found" during typing
- * stays quiet.
+ * Outside the isolated network, only genuine network errors are rethrown.
+ * Isolated discovery accepts the configured PDS's verified local repository
+ * and propagates identity/protocol failures; only RepoNotFound stays quiet.
  */
 export async function resolvePdsForIdentifier(
   identifier: string,
 ): Promise<{did: string; pdsUrl: string | null} | null> {
   const norm = normalizeIdentifier(identifier)
-  /*
-   * Resolution runs without a session, so this uses the public appview client
-   * rather than a session-scoped one. It matches the unauthenticated,
-   * unproxied public agent this previously constructed by hand.
-   */
-  const client = getPublicAppviewClient()
   try {
+    if (TORAH_ISOLATED_NETWORK) {
+      // The independent network has one configured account host. Its actual
+      // local-repository description includes the DID document, so account
+      // discovery never needs to disclose the identifier to a public directory.
+      // Do not follow a different PDS endpoint supplied by that document.
+      const data = await withResolveTimeout(signal =>
+        createServiceClient(DEFAULT_SERVICE).call(
+          com.atproto.repo.describeRepo,
+          {repo: norm as AtIdentifierString},
+          {signal},
+        ),
+      )
+      const doc = data.didDoc as DidDocument
+      const pds = getPdsEndpoint(doc)
+      if (
+        doc.id !== data.did ||
+        !data.handleIsCorrect ||
+        (norm.startsWith('did:') ? data.did !== norm : data.handle !== norm) ||
+        !pds ||
+        new URL(pds).href !== new URL(DEFAULT_SERVICE).href
+      ) {
+        throw new Error(
+          'Could not verify the account on the configured Torah Social server',
+        )
+      }
+      return {did: data.did, pdsUrl: DEFAULT_SERVICE}
+    }
+    /*
+     * Resolution runs without a session, so this uses the public appview client
+     * rather than a session-scoped one. It matches the unauthenticated,
+     * unproxied public agent this previously constructed by hand.
+     */
+    const client = getPublicAppviewClient()
     let did: string
     if (norm.startsWith('did:')) {
       did = norm
@@ -191,6 +222,13 @@ export async function resolvePdsForIdentifier(
       error: String(err),
       isNetworkError: isNetworkError(err),
     })
+    if (TORAH_ISOLATED_NETWORK) {
+      // Only a confirmed absent local repository is an unknown account.
+      // A malformed identity, unavailable service or protocol failure must
+      // reach the sign-in error path before any password submission.
+      if (isXrpcError(err) && err.error === 'RepoNotFound') return null
+      throw err
+    }
     if (isNetworkError(err)) throw err
     return null
   }
@@ -215,10 +253,9 @@ export type HostingProviderState =
    */
   | {status: 'unresolved'}
   /**
-   * Resolution failed for a network/transient reason (offline, plc.directory
-   * 5xx). Distinct from `unresolved` because it is not evidence the handle is
-   * invalid, so the UI must not suggest a typo. Pressing "Sign in" surfaces the
-   * connectivity error via `resolveService` re-throwing.
+   * A network failure or isolated identity/protocol failure is not evidence
+   * of a typo. Pressing "Sign in" surfaces the failure through resolveService
+   * before the password is sent.
    */
   | {status: 'error'}
   /** The user manually selected a provider. */
@@ -291,7 +328,10 @@ export function useHostingProvider({
     state = {status: 'detecting'}
   } else if (query.isPending || query.isFetching) {
     state = {status: 'detecting'}
-  } else if (query.isError && isNetworkError(query.error)) {
+  } else if (
+    query.isError &&
+    (TORAH_ISOLATED_NETWORK || isNetworkError(query.error))
+  ) {
     /*
      * A network/transient failure is not evidence the handle is invalid, so
      * report 'error' instead of 'unresolved' to avoid a misleading typo hint.
@@ -320,11 +360,10 @@ export function useHostingProvider({
         return {service: defaultService, did: null}
       }
       /*
-       * `resolvePdsForIdentifier` only throws on genuine network errors;
-       * anything unresolvable (unknown handle, broken identity) resolves to
-       * `null`, which we treat as the default service. Network errors are left
-       * to propagate so the caller can fail the login rather than silently
-       * submit the password to the wrong server.
+       * Unknown accounts resolve to null and keep the default service. Network
+       * errors and isolated identity/protocol failures propagate so the caller
+       * can stop before submitting the password. The normal upstream discovery
+       * fallback remains unchanged outside isolated mode.
        */
       const resolved = await queryClient.ensureQueryData({
         queryKey: RQKEY(norm),

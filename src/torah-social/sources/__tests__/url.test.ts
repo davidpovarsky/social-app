@@ -60,6 +60,30 @@ describe('Torah Social — Sefaria URL & Ref Normalization', () => {
         ),
       ).toBe(true)
     })
+
+    it('compares encoded chapter and verse forms as the same source', () => {
+      expect(
+        areSefariaUrisEqual(
+          'https://www.sefaria.org/Genesis.1.1',
+          'https://sefaria.org.il/Genesis_1%3A1?lang=he',
+        ),
+      ).toBe(true)
+    })
+
+    it('keeps other hosts and distinct verses separate', () => {
+      expect(
+        areSefariaUrisEqual(
+          'https://example.com/Genesis.1.1',
+          'https://www.sefaria.org/Genesis.1.1',
+        ),
+      ).toBe(false)
+      expect(
+        areSefariaUrisEqual(
+          'https://www.sefaria.org/Genesis.1.1',
+          'https://www.sefaria.org/Genesis.1.10',
+        ),
+      ).toBe(false)
+    })
   })
 
   describe('normalizeSefariaRef & areSefariaRefsEqual', () => {
@@ -76,6 +100,23 @@ describe('Torah Social — Sefaria URL & Ref Normalization', () => {
       expect(
         areSefariaRefsEqual('Rosh_Hashanah_22b', 'Rosh_Hashanah.22b'),
       ).toBe(true)
+    })
+
+    it('normalizes encoded chapter and verse refs and display direction marks', () => {
+      expect(areSefariaRefsEqual('Genesis%201%3A1', 'Genesis.1.1')).toBe(true)
+      expect(areSefariaRefsEqual('\u2068בראשית א:א\u2069', 'בראשית א.א')).toBe(
+        true,
+      )
+    })
+
+    it('retains malformed percent sequences rather than throwing or dropping text', () => {
+      expect(normalizeSefariaRef('Genesis%ZZ 1:1')).toBe('genesis%zz 1 1')
+      expect(normalizeSefariaRef('Genesis% 1:1')).toBe('genesis% 1 1')
+    })
+
+    it('does not treat empty references as equal', () => {
+      expect(areSefariaRefsEqual(' ', '\t')).toBe(false)
+      expect(areSefariaRefsEqual('\u2068\u2069', ' ')).toBe(false)
     })
   })
 

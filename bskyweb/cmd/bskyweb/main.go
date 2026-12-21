@@ -39,6 +39,11 @@ func run(args []string) {
 					Value:   defaultWebOrigin,
 					EnvVars: []string{"BSKY_WEB_ORIGIN"},
 				},
+				&cli.StringFlag{
+					Name:    "events-api-host",
+					Usage:   "Analytics API host; empty disables server events",
+					EnvVars: []string{"EVENTS_API_HOST"},
+				},
 				&cli.BoolFlag{
 					Name:    "feature-gate-bootstrap",
 					Usage:   "Embed a cached feature-gate fallback in app HTML",

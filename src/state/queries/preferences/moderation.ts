@@ -8,8 +8,10 @@ import {usePreferencesQuery} from './index'
 
 export function useMyLabelersQuery({
   excludeNonConfigurableLabelers = false,
+  enabled = true,
 }: {
   excludeNonConfigurableLabelers?: boolean
+  enabled?: boolean
 } = {}) {
   const prefs = usePreferencesQuery()
   let dids = Array.from(
@@ -22,7 +24,7 @@ export function useMyLabelersQuery({
   if (excludeNonConfigurableLabelers) {
     dids = dids.filter(did => !isNonConfigurableModerationAuthority(did))
   }
-  const labelers = useLabelersDetailedInfoQuery({dids})
+  const labelers = useLabelersDetailedInfoQuery({dids, enabled})
   const isLoading = prefs.isLoading || labelers.isLoading
   const error = prefs.error || labelers.error
   return useMemo(() => {

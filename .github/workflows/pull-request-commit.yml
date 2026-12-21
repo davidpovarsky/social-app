@@ -318,7 +318,10 @@ jobs:
     name: Publish PR OTA to denis
     needs: fingerprint-native
     runs-on: ubuntu-latest
+    # Upstream OTA publishing belongs only to Bluesky's deployment infrastructure.
+    # Torah Social uses its own reviewed release channels.
     if: >-
+      github.repository == 'bluesky-social/social-app' &&
       github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.user.type != 'Bot' &&
@@ -374,7 +377,7 @@ jobs:
           pnpm export
 
       - name: ☁️ Configure AWS credentials (denis, PR-scoped)
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: arn:aws:iam::007404326489:role/denis-ci-publish-pr
           aws-region: us-east-2

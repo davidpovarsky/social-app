@@ -2,6 +2,7 @@ const {withInfoPlist} = require('expo/config-plugins')
 const plist = require('@expo/plist')
 const path = require('path')
 const fs = require('fs')
+const {APP_GROUP_INFO_KEY, getSharedAppGroup} = require('../sharedAppGroup')
 
 const withExtensionInfoPlist = (config, {extensionName}) => {
   return withInfoPlist(config, config => {
@@ -20,6 +21,7 @@ const withExtensionInfoPlist = (config, {extensionName}) => {
     const extPlist = plist.default.parse(fs.readFileSync(plistPath).toString())
 
     extPlist.MainAppScheme = config.scheme
+    extPlist[APP_GROUP_INFO_KEY] = getSharedAppGroup(config)
     extPlist.CFBundleName = '$(PRODUCT_NAME)'
     extPlist.CFBundleDisplayName = 'Bluesky Notifications'
     extPlist.CFBundleIdentifier = '$(PRODUCT_BUNDLE_IDENTIFIER)'

@@ -19,7 +19,8 @@ export function TorahQuoteBlock({
 }) {
   const t = useTheme()
   const readerControl = Dialog.useDialogControl()
-  const displayRef = refName || refFromSefariaUri(uri) || 'מקור תורני'
+  const sourceRef = refFromSefariaUri(uri)
+  const displayRef = refName || sourceRef || 'מקור תורני'
   const cleanUri = cleanSefariaUri(uri)
 
   return (
@@ -37,7 +38,7 @@ export function TorahQuoteBlock({
           t.atoms.border_contrast_low,
           styles.card,
           {
-            backgroundColor: t.name === 'dark' ? '#1E1B15' : '#FCF9F2',
+            backgroundColor: t.name !== 'light' ? '#1E1B15' : '#FCF9F2',
             borderRightWidth: 4,
             borderRightColor: '#C4973B',
             opacity: pressed ? 0.85 : 1,
@@ -121,7 +122,10 @@ export function TorahQuoteBlock({
         </View>
       </Pressable>
 
-      <SourceReaderDialog control={readerControl} sourceRef={uri} />
+      <SourceReaderDialog
+        control={readerControl}
+        sourceRef={sourceRef || uri}
+      />
     </>
   )
 }

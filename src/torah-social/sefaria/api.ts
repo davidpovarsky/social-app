@@ -539,6 +539,36 @@ export async function getText(
   )
 }
 
+function sourceFromText(
+  normalized: ValidatedRef,
+  text: SefariaTextResponse | undefined,
+): TorahSource {
+  const version = selectPrimaryVersion(text?.versions)
+  const preview = flattenText(version?.text).slice(0, 2).join(' ').trim()
+
+  return {
+    ref: normalized.ref,
+    heRef: text?.heRef || normalized.heRef,
+    uri: sefariaRefUrl(normalized.ref),
+    category: normalized.category,
+    preview: preview || undefined,
+    versionTitle: version?.versionTitle,
+    license: version?.license,
+    imageUrl: getTorahSourceImageUrl(normalized.ref),
+  }
+}
+
+/** Loads required reader text once and keeps its source metadata consistent. */
+export async function getSourceReaderContent(
+  input: string,
+  signal?: AbortSignal,
+): Promise<{source: TorahSource; text: SefariaTextResponse}> {
+  const normalized = await validateRef(input, signal)
+  const text = await getText(normalized.ref, signal)
+  throwIfAborted(signal)
+  return {source: sourceFromText(normalized, text), text}
+}
+
 export async function resolveTorahSource(
   input: string,
   signal?: AbortSignal,
@@ -555,20 +585,7 @@ export async function resolveTorahSource(
   }
 
   throwIfAborted(signal)
-  const version = selectPrimaryVersion(text?.versions)
-  const preview = flattenText(version?.text).slice(0, 2).join(' ').trim()
-  const imageUrl = getTorahSourceImageUrl(normalized.ref)
-
-  return {
-    ref: normalized.ref,
-    heRef: text?.heRef || normalized.heRef,
-    uri: sefariaRefUrl(normalized.ref),
-    category: normalized.category,
-    preview: preview || undefined,
-    versionTitle: version?.versionTitle,
-    license: version?.license,
-    imageUrl,
-  }
+  return sourceFromText(normalized, text)
 }
 
 export {SEFARIA_ORIGIN}

@@ -8,7 +8,6 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 
-import {MOD_PROXY_SERVICE} from '#/lib/constants'
 import {isNetworkError} from '#/lib/strings/errors'
 import {matchXrpcError} from '#/lib/xrpc-error'
 import {logger} from '#/logger'
@@ -17,6 +16,7 @@ import {createQueryKey} from '#/state/queries/util'
 import {useAppviewClient, useSession} from '#/state/session'
 import * as Toast from '#/components/Toast'
 import {tools} from '#/lexicons'
+import {getModerationInboxService} from '#/torah-social/network'
 
 const QUERY_KEY_ROOT = 'moderation-inbox'
 
@@ -42,7 +42,7 @@ export function useModerationInboxReportsQuery(filter: ReportsFilter) {
       await client.call(
         tools.ozone.inbox.listReports,
         {filter, limit: 100, cursor: pageParam},
-        {service: MOD_PROXY_SERVICE},
+        {service: getModerationInboxService()},
       ),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: lastPage => lastPage.cursor,
@@ -76,7 +76,7 @@ export function useModerationInboxReportQuery({
       return await client.call(
         tools.ozone.inbox.getReport,
         {id},
-        {service: `${moderationService}#atproto_labeler`},
+        {service: getModerationInboxService(moderationService)},
       )
     },
     staleTime: STALE.MINUTES.ONE,
@@ -101,7 +101,7 @@ export function useModerationInboxActionedSubjectsQuery(
       await client.call(
         tools.ozone.inbox.listActionedSubjects,
         {filter, limit: 30, cursor: pageParam},
-        {service: MOD_PROXY_SERVICE},
+        {service: getModerationInboxService()},
       ),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: lastPage => lastPage.cursor,
@@ -121,7 +121,7 @@ export function useModerationInboxAccountStatusQuery() {
       await client.call(
         tools.ozone.inbox.getAccountStatus,
         {},
-        {service: MOD_PROXY_SERVICE},
+        {service: getModerationInboxService()},
       ),
     staleTime: STALE.MINUTES.ONE,
     enabled: hasSession && !!did,
@@ -153,7 +153,7 @@ export function useModerationInboxSubjectQuery({
       return await client.call(
         tools.ozone.inbox.getActionedSubject,
         {subject, limit: 50, cursor: pageParam},
-        {service: `${moderationService}#atproto_labeler`},
+        {service: getModerationInboxService(moderationService)},
       )
     },
     initialPageParam: undefined as string | undefined,
@@ -173,7 +173,7 @@ export function useAppealModerationInboxSubjectMutation(
       input: tools.ozone.inbox.appealActionedSubject.$InputBody,
     ) =>
       await client.call(tools.ozone.inbox.appealActionedSubject, input, {
-        service: `${moderationService}#atproto_labeler`,
+        service: getModerationInboxService(moderationService),
       }),
     onError: error => {
       if (
@@ -248,7 +248,7 @@ export function useModerationInboxUnreadCountQuery() {
       await client.call(
         tools.ozone.inbox.getUnreadCount,
         {},
-        {service: MOD_PROXY_SERVICE},
+        {service: getModerationInboxService()},
       ),
     staleTime: STALE.SECONDS.THIRTY,
     enabled: hasSession && !!did,
@@ -269,7 +269,7 @@ export function useModerationInboxNotificationPreferencesQuery() {
       await client.call(
         tools.ozone.inbox.getNotificationPreferences,
         {},
-        {service: MOD_PROXY_SERVICE},
+        {service: getModerationInboxService()},
       ),
     staleTime: STALE.MINUTES.ONE,
     enabled: hasSession && !!did,
@@ -293,7 +293,7 @@ export function useUpdateModerationInboxNotificationPreferencesMutation() {
       await client.call(
         tools.ozone.inbox.putNotificationPreferences,
         preferences,
-        {service: MOD_PROXY_SERVICE},
+        {service: getModerationInboxService()},
       ),
     onMutate: async () => {
       await queryClient.cancelQueries({queryKey})
@@ -329,7 +329,7 @@ export function useUpdateModerationInboxSeenMutation({
   return useMutation({
     mutationFn: async (input: tools.ozone.inbox.updateSeen.$InputBody) =>
       await client.call(tools.ozone.inbox.updateSeen, input, {
-        service: MOD_PROXY_SERVICE,
+        service: getModerationInboxService(),
       }),
     onSuccess: async () => {
       await queryClient.invalidateQueries({queryKey})

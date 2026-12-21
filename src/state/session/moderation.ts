@@ -2,12 +2,14 @@ import {type Client} from '@atproto/lex'
 import {type DidString} from '@atproto/syntax'
 import {api} from '@bsky/sdk'
 
-import {IS_TEST_USER} from '#/lib/constants'
+import {IS_TEST_USER, MODERATION_AUTHORITY_DID} from '#/lib/constants'
+import {TORAH_ISOLATED_NETWORK} from '#/env'
 import {com} from '#/lexicons'
 import {account as accountStorage} from '#/storage'
 import {
   configureAdditionalModerationAuthorities,
   configureGlobalAppLabelers,
+  isNonConfigurableModerationAuthority,
 } from './additional-moderation-authorities'
 import {type SessionAccount} from './types'
 
@@ -53,14 +55,20 @@ export function applyLabelersToClient(
   subscribedDids: string[],
 ) {
   client.setLabelers(
-    subscribedDids.filter(did => did !== api.moderation.did) as DidString[],
+    subscribedDids.filter(
+      did =>
+        did !== MODERATION_AUTHORITY_DID &&
+        (!TORAH_ISOLATED_NETWORK ||
+          (did !== api.moderation.did &&
+            !isNonConfigurableModerationAuthority(did))),
+    ) as DidString[],
   )
 }
 
 export function configureModerationForGuest() {
   // This global mutation is *only* OK because this code is only relevant for testing.
   // Don't add any other global behavior here!
-  switchToBskyAppLabeler()
+  switchToNetworkAppLabeler()
   configureAdditionalModerationAuthorities()
 }
 
@@ -75,8 +83,8 @@ export function configureModerationForAccount(
 ) {
   // This global mutation is *only* OK because this code is only relevant for testing.
   // Don't add any other global behavior here!
-  switchToBskyAppLabeler()
-  if (IS_TEST_USER(account.handle)) {
+  switchToNetworkAppLabeler()
+  if (!TORAH_ISOLATED_NETWORK && IS_TEST_USER(account.handle)) {
     // Test accounts may briefly use the production authority while this resolves.
     void trySwitchToTestAppLabeler(bundle.appviewClient)
   }
@@ -94,8 +102,8 @@ export function configureModerationForAccount(
   configureAdditionalModerationAuthorities()
 }
 
-function switchToBskyAppLabeler() {
-  configureGlobalAppLabelers([api.moderation.did])
+function switchToNetworkAppLabeler() {
+  configureGlobalAppLabelers([MODERATION_AUTHORITY_DID])
 }
 
 /** Resolve and install the test environment's moderation authority. */

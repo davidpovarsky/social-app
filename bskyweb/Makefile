@@ -28,7 +28,7 @@ coverage-html: ## Generate test coverage report and open in browser
 .PHONY: lint
 lint: ## Verify code style and run static checks
 	go vet ./...
-	test -z $(gofmt -l ./...)
+	gofmt_output="$$(gofmt -l .)" && test -z "$$gofmt_output"
 
 .PHONY: fmt
 fmt: ## Run syntax re-formatting (modify in place)
