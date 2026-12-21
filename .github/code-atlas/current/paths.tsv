@@ -7,7 +7,7 @@ path	size	category
 .editorconfig	27	משאבים ונכסים
 .eloqnt/config.ts	1201	מימוש
 .env.e2e	20	משאבים ונכסים
-.env.example	1338	משאבים ונכסים
+.env.example	1246	משאבים ונכסים
 .fingerprintignore	69	משאבים ונכסים
 .github/ISSUE_TEMPLATE/bug_report.yml	2676	בנייה וכלים
 .github/ISSUE_TEMPLATE/bug_report_fabric.yml	3265	בנייה וכלים
@@ -16,9 +16,10 @@ path	size	category
 .github/actions/eas-local-build/action.yml	2910	בנייה וכלים
 .github/actions/setup-denis/action.yml	1640	בנייה וכלים
 .github/actions/setup-expo-project/action.yml	1475	בנייה וכלים
-.github/actions/write-env/action.yml	2404	בנייה וכלים
+.github/actions/write-env/action.yml	2178	בנייה וכלים
 .github/claude-review-prompt.md	11097	בנייה וכלים
 .github/dependabot.yml	2079	בנייה וכלים
+.github/pull_request_template.md	597	בנייה וכלים
 .github/scripts/cleanup-nightly-e2e.sh	1618	בנייה וכלים
 .github/scripts/frame-slack-screenshots.mjs	1610	בנייה וכלים
 .github/scripts/frame-slack-screenshots.test.mjs	1750	בנייה וכלים
@@ -36,9 +37,9 @@ path	size	category
 .github/workflows/build-and-push-embedr-aws.yaml	2156	בנייה וכלים
 .github/workflows/build-and-push-link-aws.yaml	2119	בנייה וכלים
 .github/workflows/build-and-push-ogcard-aws.yaml	2127	בנייה וכלים
-.github/workflows/build-submit-android.yml	16233	בנייה וכלים
-.github/workflows/build-submit-ios.yml	14806	בנייה וכלים
-.github/workflows/bundle-deploy-eas-update.yml	19387	בנייה וכלים
+.github/workflows/build-submit-android.yml	16126	בנייה וכלים
+.github/workflows/build-submit-ios.yml	14699	בנייה וכלים
+.github/workflows/bundle-deploy-eas-update.yml	19215	בנייה וכלים
 .github/workflows/claude-mention.yml	973	בנייה וכלים
 .github/workflows/claude-review.yml	2512	בנייה וכלים
 .github/workflows/evidence-hygiene-guard.yml	3799	בנייה וכלים
@@ -50,7 +51,7 @@ path	size	category
 .github/workflows/nightly-update-source-languages.yaml	2022	בנייה וכלים
 .github/workflows/prepare-cactus-release.yml	2853	בנייה וכלים
 .github/workflows/publish-web-statics.yml	4494	בנייה וכלים
-.github/workflows/pull-request-commit.yml	19394	בנייה וכלים
+.github/workflows/pull-request-commit.yml	19334	בנייה וכלים
 .github/workflows/sync-internal.yaml	2022	בנייה וכלים
 .github/workflows/torah-social-foundation.yml	18324	בנייה וכלים
 .github/workflows/torah-social-ipa-fast.yml	8169	בנייה וכלים
@@ -69,10 +70,10 @@ path	size	category
 .prettierignore	409	משאבים ונכסים
 .ruby-version	6	משאבים ונכסים
 .watchmanconfig	2	משאבים ונכסים
-AGENTS.md	26244	תיעוד
+AGENTS.md	27201	תיעוד
 ASSETS.md	16222	תיעוד
 CLAUDE.md	2902	תיעוד
-CODE_ATLAS.md	12310	תיעוד
+CODE_ATLAS.md	15587	תיעוד
 Dockerfile	5467	משאבים ונכסים
 Dockerfile.bskylink	1325	משאבים ונכסים
 Dockerfile.bskyogcard	1379	משאבים ונכסים
@@ -99,7 +100,7 @@ __e2e__/flows/onboarding.yml	1622	בנייה וכלים
 __e2e__/flows/post-report-flow.yml	505	בנייה וכלים
 __e2e__/flows/profile-screen-edit.yml	2674	בנייה וכלים
 __e2e__/flows/profile-screen.yml	870	בנייה וכלים
-__e2e__/flows/report-dialog/account.default.yml	586	בנייה וכלים
+__e2e__/flows/report-dialog/account.default.yml	621	בנייה וכלים
 __e2e__/flows/report-dialog/post.default.yml	555	בנייה וכלים
 __e2e__/flows/report-dialog/post.edit-reason.yml	1032	בנייה וכלים
 __e2e__/flows/report-dialog/post.reason-other.yml	747	בנייה וכלים
@@ -150,7 +151,7 @@ __tests__/lib/strings/handles.test.ts	1523	בדיקות
 __tests__/lib/strings/mention-manip.test.ts	3290	בדיקות
 __tests__/lib/strings/url-helpers-torah.test.ts	3055	בדיקות
 __tests__/lib/strings/url-helpers.test.ts	9022	בדיקות
-app.config.js	22651	מימוש
+app.config.js	23171	מימוש
 assets/app-icons/README.md	1065	תיעוד
 assets/app-icons/android_icon_core_aurora.png	801482	משאבים ונכסים
 assets/app-icons/android_icon_core_bonfire.png	730829	משאבים ונכסים
@@ -794,6 +795,7 @@ assets/icons/ui/Play_Stroke2_Corner0_Rounded.svg	274	מסכים וממשק
 assets/icons/ui/Play_Stroke2_Corner2_Rounded.svg	374	מסכים וממשק
 assets/icons/ui/PlusLarge_Stroke2_Corner0_Rounded.svg	237	מסכים וממשק
 assets/icons/ui/PlusSmall_Stroke2_Corner0_Rounded.svg	237	מסכים וממשק
+assets/icons/ui/Poll_Stroke2_Corner2_Rounded.svg	499	מסכים וממשק
 assets/icons/ui/QrCode_Stroke2_Corner0_Rounded.svg	579	מסכים וממשק
 assets/icons/ui/RaisingHand4Finger_Stroke2_Corner0_Rounded.svg	585	מסכים וממשק
 assets/icons/ui/RaisingHand4Finger_Stroke2_Corner2_Rounded.svg	637	מסכים וממשק
@@ -888,11 +890,11 @@ assets/kawaii.png	118701	משאבים ונכסים
 assets/kawaii_smol.png	6715	משאבים ונכסים
 assets/logo.png	10126	משאבים ונכסים
 assets/nano-icons/nanoicons/icons-brands.glyphmap.json	708	משאבים ונכסים
-assets/nano-icons/nanoicons/icons-brands.ttf	3676	משאבים ונכסים
+assets/nano-icons/nanoicons/icons-brands.ttf	3708	משאבים ונכסים
 assets/nano-icons/nanoicons/icons-community.glyphmap.json	2162	משאבים ונכסים
-assets/nano-icons/nanoicons/icons-community.ttf	24080	משאבים ונכסים
-assets/nano-icons/nanoicons/icons-ui.glyphmap.json	17015	משאבים ונכסים
-assets/nano-icons/nanoicons/icons-ui.ttf	62140	משאבים ונכסים
+assets/nano-icons/nanoicons/icons-community.ttf	23964	משאבים ונכסים
+assets/nano-icons/nanoicons/icons-ui.glyphmap.json	17070	משאבים ונכסים
+assets/nano-icons/nanoicons/icons-ui.ttf	60288	משאבים ונכסים
 assets/splash/android-splash-logo-white.png	5344	משאבים ונכסים
 assets/splash/splash-dark.png	620828	משאבים ונכסים
 assets/splash/splash.png	576352	משאבים ונכסים
@@ -912,7 +914,7 @@ bskyembed/assets/starterPack.svg	877	משאבים ונכסים
 bskyembed/eslint.config.mjs	1661	מימוש
 bskyembed/index.html	802	משאבים ונכסים
 bskyembed/package.json	1840	בנייה וכלים
-bskyembed/pnpm-lock.yaml	204544	בנייה וכלים
+bskyembed/pnpm-lock.yaml	207169	בנייה וכלים
 bskyembed/pnpm-workspace.yaml	150	בנייה וכלים
 bskyembed/post.html	799	משאבים ונכסים
 bskyembed/postcss.config.mjs	80	מימוש
@@ -1006,10 +1008,10 @@ bskylink/tests/infra/docker-compose.yaml	656	בדיקות
 bskylink/tests/infra/with-test-db.sh	194	בדיקות
 bskylink/tsconfig.json	516	משאבים ונכסים
 bskyogcard/README.md	4059	תיעוד
-bskyogcard/package.json	1120	בנייה וכלים
+bskyogcard/package.json	1142	בנייה וכלים
 bskyogcard/patches/satori@0.40.0.patch	10544949	משאבים ונכסים
 bskyogcard/patches/satori@0.40.0.patch.md	1568	תיעוד
-bskyogcard/pnpm-lock.yaml	65526	בנייה וכלים
+bskyogcard/pnpm-lock.yaml	65745	בנייה וכלים
 bskyogcard/pnpm-workspace.yaml	511	בנייה וכלים
 bskyogcard/scripts/install-fonts.ts	1511	מימוש
 bskyogcard/src/assets/fonts/Inter-Bold.ttf	420428	משאבים ונכסים
@@ -1018,19 +1020,20 @@ bskyogcard/src/assets/fonts/Inter-SemiBold.ttf	419744	משאבים ונכסים
 bskyogcard/src/assets/fonts/OFL-NOTO.txt	4588	תיעוד
 bskyogcard/src/assets/fonts/README.md	1517	תיעוד
 bskyogcard/src/bin.ts	1487	מימוש
+bskyogcard/src/chat.ts	1389	מימוש
 bskyogcard/src/cluster.ts	4617	מימוש
 bskyogcard/src/components/AvatarBubbles.tsx	3010	מסכים וממשק
 bskyogcard/src/components/Butterfly.tsx	846	מסכים וממשק
 bskyogcard/src/components/ChatInvite.tsx	20871	מסכים וממשק
 bskyogcard/src/components/Img.tsx	646	מסכים וממשק
 bskyogcard/src/components/StarterPack.tsx	4983	מסכים וממשק
-bskyogcard/src/config.ts	1094	מימוש
-bskyogcard/src/context.ts	1999	מימוש
+bskyogcard/src/config.ts	1301	מימוש
+bskyogcard/src/context.ts	1835	מימוש
 bskyogcard/src/index.ts	3726	מימוש
 bskyogcard/src/logger.ts	170	מימוש
 bskyogcard/src/metrics.ts	4906	מימוש
 bskyogcard/src/routes/avatar-bubbles.tsx	2092	מימוש
-bskyogcard/src/routes/chat-invite.tsx	2444	מימוש
+bskyogcard/src/routes/chat-invite.tsx	2341	מימוש
 bskyogcard/src/routes/health.ts	333	מימוש
 bskyogcard/src/routes/index.ts	621	מימוש
 bskyogcard/src/routes/starter-pack.tsx	3800	מימוש
@@ -1050,6 +1053,8 @@ bskyweb/README.embed.md	1940	תיעוד
 bskyweb/README.md	7262	תיעוד
 bskyweb/cmd/bskyweb/.gitignore	9	משאבים ונכסים
 bskyweb/cmd/bskyweb/appqr_test.go	6248	בדיקות
+bskyweb/cmd/bskyweb/chat.go	1848	מימוש
+bskyweb/cmd/bskyweb/chat_test.go	1936	בדיקות
 bskyweb/cmd/bskyweb/embedmeta.go	960	מימוש
 bskyweb/cmd/bskyweb/embedmeta_test.go	2222	בדיקות
 bskyweb/cmd/bskyweb/events.go	4511	מימוש
@@ -1066,7 +1071,7 @@ bskyweb/cmd/bskyweb/jsonld_shared_test.go	18798	בדיקות
 bskyweb/cmd/bskyweb/jsonld_test.go	65364	בדיקות
 bskyweb/cmd/bskyweb/labels.go	1535	מימוש
 bskyweb/cmd/bskyweb/labels_test.go	3552	בדיקות
-bskyweb/cmd/bskyweb/main.go	5354	מימוש
+bskyweb/cmd/bskyweb/main.go	5552	מימוש
 bskyweb/cmd/bskyweb/profile_test.go	2615	בדיקות
 bskyweb/cmd/bskyweb/remotefs.go	5116	מימוש
 bskyweb/cmd/bskyweb/remotefs_test.go	10693	בדיקות
@@ -1074,7 +1079,7 @@ bskyweb/cmd/bskyweb/render_test.go	12480	בדיקות
 bskyweb/cmd/bskyweb/renderer.go	1760	מימוש
 bskyweb/cmd/bskyweb/robots_test.go	1104	בדיקות
 bskyweb/cmd/bskyweb/rss.go	3760	מימוש
-bskyweb/cmd/bskyweb/server.go	41194	מימוש
+bskyweb/cmd/bskyweb/server.go	40937	מימוש
 bskyweb/cmd/bskyweb/testdata/atproto_embed_post.json	2000	משאבים ונכסים
 bskyweb/cmd/bskyweb/web_origin.go	1519	מימוש
 bskyweb/cmd/bskyweb/web_origin_test.go	9387	בדיקות
@@ -1102,8 +1107,8 @@ bskyweb/embedr-templates/oembed.html	34	משאבים ונכסים
 bskyweb/embedr-templates/postEmbed.html	29	משאבים ונכסים
 bskyweb/example.dev.env	60	משאבים ונכסים
 bskyweb/example.env	66	משאבים ונכסים
-bskyweb/go.mod	6126	בנייה וכלים
-bskyweb/go.sum	36252	משאבים ונכסים
+bskyweb/go.mod	6163	בנייה וכלים
+bskyweb/go.sum	36427	משאבים ונכסים
 bskyweb/static.go	323	מימוש
 bskyweb/static/.well-known/apple-app-site-association	304	משאבים ונכסים
 bskyweb/static/.well-known/assetlinks.json	808	משאבים ונכסים
@@ -1151,7 +1156,7 @@ dev-env/pnpm-lock.yaml	213901	בנייה וכלים
 dev-env/pnpm-workspace.yaml	182	בנייה וכלים
 dev-env/test-pds.ts	11384	מימוש
 dev-env/tsconfig.json	389	משאבים ונכסים
-docs/build.md	12512	תיעוד
+docs/build.md	12197	תיעוד
 docs/deploy-ota.md	6093	תיעוד
 docs/img/app-build-number.png	27910	משאבים ונכסים
 docs/img/branch-selection.png	38628	משאבים ונכסים
@@ -1175,8 +1180,8 @@ index.ts	616	מימוש
 index.web.ts	167	מימוש
 jest/jestSetup.js	4256	מימוש
 jest/resolver.js	694	מימוש
-lexicons.json	81415	משאבים ונכסים
-lexicons/README.md	3409	תיעוד
+lexicons.json	81675	משאבים ונכסים
+lexicons/README.md	3857	תיעוד
 lexicons/app/bsky/actor/contentVisibilityDeclaration.json	679	משאבים ונכסים
 lexicons/app/bsky/actor/defs.json	27711	משאבים ונכסים
 lexicons/app/bsky/actor/getPreferences.json	793	משאבים ונכסים
@@ -1207,7 +1212,7 @@ lexicons/app/bsky/contact/sendNotification.json	1027	משאבים ונכסים
 lexicons/app/bsky/contact/startPhoneVerification.json	1122	משאבים ונכסים
 lexicons/app/bsky/contact/verifyPhone.json	1679	משאבים ונכסים
 lexicons/app/bsky/draft/createDraft.json	1187	משאבים ונכסים
-lexicons/app/bsky/draft/defs.json	7403	משאבים ונכסים
+lexicons/app/bsky/draft/defs.json	7569	משאבים ונכסים
 lexicons/app/bsky/draft/deleteDraft.json	545	משאבים ונכסים
 lexicons/app/bsky/draft/getDrafts.json	1017	משאבים ונכסים
 lexicons/app/bsky/draft/updateDraft.json	791	משאבים ונכסים
@@ -1239,11 +1244,12 @@ lexicons/app/bsky/feed/getRepostedBy.json	1643	משאבים ונכסים
 lexicons/app/bsky/feed/getSuggestedFeeds.json	1049	משאבים ונכסים
 lexicons/app/bsky/feed/getTimeline.json	1962	משאבים ונכסים
 lexicons/app/bsky/feed/like.json	732	משאבים ונכסים
-lexicons/app/bsky/feed/post.json	3880	משאבים ונכסים
+lexicons/app/bsky/feed/post.json	4377	משאבים ונכסים
 lexicons/app/bsky/feed/postgate.json	1651	משאבים ונכסים
 lexicons/app/bsky/feed/repost.json	737	משאבים ונכסים
 lexicons/app/bsky/feed/searchPosts.json	4263	משאבים ונכסים
-lexicons/app/bsky/feed/searchPostsV2.json	8300	משאבים ונכסים
+lexicons/app/bsky/feed/searchPostsV2.json	8624	משאבים ונכסים
+lexicons/app/bsky/feed/searchTopics.json	1878	משאבים ונכסים
 lexicons/app/bsky/feed/sendInteractions.json	969	משאבים ונכסים
 lexicons/app/bsky/feed/threadgate.json	2301	משאבים ונכסים
 lexicons/app/bsky/graph/block.json	746	משאבים ונכסים
@@ -1298,8 +1304,7 @@ lexicons/app/bsky/notification/updateSeen.json	597	משאבים ונכסים
 lexicons/app/bsky/richtext/facet.json	2431	משאבים ונכסים
 lexicons/app/bsky/unspecced/defs.json	6662	משאבים ונכסים
 lexicons/app/bsky/unspecced/getAgeAssuranceState.json	503	משאבים ונכסים
-lexicons/app/bsky/unspecced/getAtmosphereApps.json	2173	משאבים ונכסים
-lexicons/app/bsky/unspecced/getAtmosphereExploreTab.json	8126	משאבים ונכסים
+lexicons/app/bsky/unspecced/getAtmosphereApps.json	2455	משאבים ונכסים
 lexicons/app/bsky/unspecced/getAtmosphereRecommendations.json	2763	משאבים ונכסים
 lexicons/app/bsky/unspecced/getAtmosphereRecommendedActivity.json	2382	משאבים ונכסים
 lexicons/app/bsky/unspecced/getAtmosphereRecordViews.json	2989	מסכים וממשק
@@ -1539,12 +1544,12 @@ modules/BlueskyClip/SceneDelegate.swift	1232	מימוש
 modules/BlueskyClip/ViewController.swift	4593	מסכים וממשק
 modules/BlueskyNSE/BlueskyNSE.entitlements	307	בנייה וכלים
 modules/BlueskyNSE/Info.plist	1244	בנייה וכלים
-modules/BlueskyNSE/NotificationService.swift	9993	שירותים וליבה
+modules/BlueskyNSE/NotificationService.swift	11609	שירותים וליבה
 modules/BlueskyNSE/README.md	5796	תיעוד
 modules/Share-with-Bluesky/Info.plist	1553	בנייה וכלים
 modules/Share-with-Bluesky/README.md	4957	תיעוד
 modules/Share-with-Bluesky/Share-with-Bluesky.entitlements	307	בנייה וכלים
-modules/Share-with-Bluesky/ShareViewController.swift	6998	מסכים וממשק
+modules/Share-with-Bluesky/ShareViewController.swift	7163	מסכים וממשק
 modules/TrendingTopicsWidget/android/res/drawable/trending_topics_widget_preview_background.xml	256	מסכים וממשק
 modules/TrendingTopicsWidget/android/res/drawable/trending_topics_widget_preview_description_bar.xml	260	מסכים וממשק
 modules/TrendingTopicsWidget/android/res/drawable/trending_topics_widget_preview_title_bar.xml	254	מסכים וממשק
@@ -1580,12 +1585,12 @@ modules/bottom-sheet/src/BottomSheetNativeComponent.tsx	7562	מסכים וממש
 modules/bottom-sheet/src/BottomSheetNativeComponent.web.tsx	396	מסכים וממשק
 modules/bottom-sheet/src/BottomSheetPortal.tsx	1067	מסכים וממשק
 modules/bottom-sheet/src/lib/Portal.tsx	1787	מסכים וממשק
-modules/expo-background-notification-handler/README.md	6871	תיעוד
-modules/expo-background-notification-handler/android/build.gradle	365	משאבים ונכסים
-modules/expo-background-notification-handler/android/src/main/AndroidManifest.xml	23	משאבים ונכסים
-modules/expo-background-notification-handler/android/src/main/java/expo/modules/backgroundnotificationhandler/BackgroundNotificationHandler.kt	2167	מימוש
-modules/expo-background-notification-handler/android/src/main/java/expo/modules/backgroundnotificationhandler/BackgroundNotificationHandlerInterface.kt	205	מימוש
-modules/expo-background-notification-handler/android/src/main/java/expo/modules/backgroundnotificationhandler/ExpoBackgroundNotificationHandlerModule.kt	2572	מימוש
+modules/expo-background-notification-handler/README.md	8045	תיעוד
+modules/expo-background-notification-handler/android/build.gradle	723	משאבים ונכסים
+modules/expo-background-notification-handler/android/src/main/AndroidManifest.xml	557	משאבים ונכסים
+modules/expo-background-notification-handler/android/src/main/java/expo/modules/backgroundnotificationhandler/BlueskyFirebaseMessagingDelegate.kt	2934	מימוש
+modules/expo-background-notification-handler/android/src/main/java/expo/modules/backgroundnotificationhandler/BlueskyFirebaseMessagingService.kt	720	שירותים וליבה
+modules/expo-background-notification-handler/android/src/main/java/expo/modules/backgroundnotificationhandler/ExpoBackgroundNotificationHandlerModule.kt	2366	מימוש
 modules/expo-background-notification-handler/android/src/main/java/expo/modules/backgroundnotificationhandler/NotificationPrefs.kt	3120	מימוש
 modules/expo-background-notification-handler/expo-module.config.json	235	משאבים ונכסים
 modules/expo-background-notification-handler/index.ts	137	מימוש
@@ -1641,9 +1646,10 @@ modules/expo-bluesky-swiss-army/android/src/main/java/expo/modules/blueskyswissa
 modules/expo-bluesky-swiss-army/android/src/main/java/expo/modules/blueskyswissarmy/visibilityview/VisibilityViewManager.kt	2118	מסכים וממשק
 modules/expo-bluesky-swiss-army/android/src/main/java/expo/modules/blueskyswissarmy/widgetinfo/ExpoBlueskyWidgetInfoModule.kt	833	מימוש
 modules/expo-bluesky-swiss-army/android/src/main/res/xml/instagram_story_paths.xml	341	משאבים ונכסים
-modules/expo-bluesky-swiss-army/expo-module.config.json	1057	משאבים ונכסים
+modules/expo-bluesky-swiss-army/expo-module.config.json	1127	משאבים ונכסים
 modules/expo-bluesky-swiss-army/index.ts	570	מימוש
 modules/expo-bluesky-swiss-army/ios/AppLink/ExpoBlueskyAppLinkModule.swift	630	מימוש
+modules/expo-bluesky-swiss-army/ios/EmojiFallback/EmojiFallbackAppDelegateSubscriber.swift	4118	מימוש
 modules/expo-bluesky-swiss-army/ios/ExpoBlueskySwissArmy.podspec	701	משאבים ונכסים
 modules/expo-bluesky-swiss-army/ios/InstagramStory/ExpoBlueskyInstagramStoryModule.swift	3310	מימוש
 modules/expo-bluesky-swiss-army/ios/NotificationSettings/ExpoBlueskyNotificationSettingsModule.swift	1457	מימוש
@@ -1710,8 +1716,9 @@ modules/react-native-scroll-forwarder/android/src/main/AndroidManifest.xml	72	מ
 modules/react-native-scroll-forwarder/android/src/main/java/app/bsky/scrollforwarder/ScrollForwarderPackage.kt	674	מימוש
 modules/react-native-scroll-forwarder/android/src/main/java/app/bsky/scrollforwarder/ScrollForwarderView.kt	8810	מסכים וממשק
 modules/react-native-scroll-forwarder/android/src/main/java/app/bsky/scrollforwarder/ScrollForwarderViewManager.kt	1405	מסכים וממשק
+modules/react-native-scroll-forwarder/ios/Package.swift	2110	בנייה וכלים
 modules/react-native-scroll-forwarder/ios/ScrollForwarderView.h	313	מסכים וממשק
-modules/react-native-scroll-forwarder/ios/ScrollForwarderView.mm	12455	מסכים וממשק
+modules/react-native-scroll-forwarder/ios/ScrollForwarderView.mm	12461	מסכים וממשק
 modules/react-native-scroll-forwarder/package.json	727	בנייה וכלים
 modules/react-native-scroll-forwarder/src/ScrollForwarderView.android.tsx	398	מסכים וממשק
 modules/react-native-scroll-forwarder/src/ScrollForwarderView.ios.tsx	315	מסכים וממשק
@@ -1719,21 +1726,25 @@ modules/react-native-scroll-forwarder/src/ScrollForwarderView.tsx	154	מסכים
 modules/react-native-scroll-forwarder/src/ScrollForwarderViewNativeComponent.ts	379	מסכים וממשק
 modules/react-native-scroll-forwarder/src/index.tsx	111	מימוש
 modules/react-native-scroll-forwarder/src/index.web.tsx	58	מימוש
-oxlint-suppressions.json	31195	משאבים ונכסים
-package.json	17608	בנייה וכלים
+oxlint-suppressions.json	30727	משאבים ונכסים
+package.json	17597	בנייה וכלים
 paseo.json	257	משאבים ונכסים
 patches/@expo__cli@58.1.19.patch	1462	משאבים ונכסים
 patches/@expo__cli@58.1.19.patch.md	1095	תיעוד
+patches/@expo__metro-config@58.0.21.patch	15794	משאבים ונכסים
+patches/@expo__metro-config@58.0.21.patch.md	2169	תיעוד
 patches/@expo__ui@58.0.27.patch	1506	משאבים ונכסים
 patches/@formatjs__bigdecimal@0.2.5.patch	1851	משאבים ונכסים
-patches/@sentry__expo-upload-sourcemaps@8.26.0.patch	474	משאבים ונכסים
-patches/@sentry__expo-upload-sourcemaps@8.26.0.patch.md	371	תיעוד
+patches/@react-native__normalize-colors@0.88.1.patch	776	משאבים ונכסים
+patches/@react-native__normalize-colors@0.88.1.patch.md	728	תיעוד
+patches/@sentry__expo-upload-sourcemaps@8.39.0.patch	523	משאבים ונכסים
+patches/@sentry__expo-upload-sourcemaps@8.39.0.patch.md	653	תיעוד
 patches/expo-image@58.0.18.patch	2325	משאבים ונכסים
 patches/expo-image@58.0.18.patch.md	822	תיעוד
-patches/expo-modules-core@58.0.30.patch	3090	משאבים ונכסים
-patches/expo-modules-core@58.0.30.patch.md	1464	תיעוד
-patches/expo-notifications@58.1.8.patch	9697	משאבים ונכסים
-patches/expo-notifications@58.1.8.patch.md	1294	תיעוד
+patches/expo-modules-core@58.0.30.patch	2250	משאבים ונכסים
+patches/expo-modules-core@58.0.30.patch.md	829	תיעוד
+patches/expo-sharing@58.0.22.patch	836	משאבים ונכסים
+patches/expo-sharing@58.0.22.patch.md	861	תיעוד
 patches/expo-updates@58.0.21.patch	1136	משאבים ונכסים
 patches/expo-updates@58.0.21.patch.md	590	תיעוד
 patches/expo-widgets@58.0.27.patch	4140	משאבים ונכסים
@@ -1743,16 +1754,14 @@ patches/metro-runtime@0.87.1.patch	640	שירותים וליבה
 patches/metro-runtime@0.87.1.patch.md	889	תיעוד
 patches/metro@0.87.1.patch	1145	משאבים ונכסים
 patches/metro@0.87.1.patch.md	1129	תיעוד
-patches/react-native-nano-icons@1.0.1.patch	1209	משאבים ונכסים
-patches/react-native-nano-icons@1.0.1.patch.md	1082	תיעוד
+patches/react-native-nano-icons@1.1.0.patch	1209	משאבים ונכסים
+patches/react-native-nano-icons@1.1.0.patch.md	1082	תיעוד
 patches/react-native-pager-view@9.0.11.patch	7320	מסכים וממשק
 patches/react-native-pager-view@9.0.11.patch.md	5771	תיעוד
-patches/react-native-reanimated@4.7.1.patch	5254	משאבים ונכסים
-patches/react-native-reanimated@4.7.1.patch.md	2047	תיעוד
-patches/react-native-screens@4.30.1.patch	8288	מסכים וממשק
-patches/react-native-screens@4.30.1.patch.md	5229	תיעוד
-patches/react-native-svg@15.16.0.patch	3821	משאבים ונכסים
-patches/react-native-svg@15.16.0.patch.md	2514	תיעוד
+patches/react-native-screens@4.31.0.patch	8288	מסכים וממשק
+patches/react-native-screens@4.31.0.patch.md	5175	תיעוד
+patches/react-native-svg@15.16.2.patch	3821	משאבים ונכסים
+patches/react-native-svg@15.16.2.patch.md	2059	תיעוד
 patches/react-native/README.md	1191	תיעוד
 patches/react-native/hairline-border-contents-center.patch	1471	משאבים ונכסים
 patches/react-native/hairline-border-contents-center.patch.md	1165	תיעוד
@@ -1764,6 +1773,10 @@ patches/react-native/pr-58364-f20f857241.patch	1162	משאבים ונכסים
 patches/react-native/pr-58364-f20f857241.patch.md	953	תיעוד
 patches/react-native/pr-59101-9a34be432c.patch	1720	משאבים ונכסים
 patches/react-native/pr-59101-9a34be432c.patch.md	2582	תיעוד
+patches/react-native/pr-59153-a08b8ca1db.patch	2905	משאבים ונכסים
+patches/react-native/pr-59153-a08b8ca1db.patch.md	1083	תיעוד
+patches/react-native/pr-59206-5c7e438278.patch	6640	משאבים ונכסים
+patches/react-native/pr-59206-5c7e438278.patch.md	1426	תיעוד
 patches/react-native/pr-59286-0f17f27010.patch	2577	משאבים ונכסים
 patches/react-native/pr-59286-0f17f27010.patch.md	1963	תיעוד
 patches/react-native/pr-59776-45152f1f85.patch	942	משאבים ונכסים
@@ -1774,13 +1787,17 @@ patches/react-native/refresh-control-defer-props.patch	7529	משאבים ונכ�
 patches/react-native/refresh-control-defer-props.patch.md	3797	תיעוד
 patches/react-native/scheduler-delegate-invalidation.patch	4270	משאבים ונכסים
 patches/react-native/scheduler-delegate-invalidation.patch.md	2023	תיעוד
-patches/react-native/scrollview-disable-recycling.patch	607	מסכים וממשק
-patches/react-native/scrollview-disable-recycling.patch.md	714	תיעוד
+patches/react-native/scrollview-momentum-end-on-touch-down.patch	7498	מסכים וממשק
+patches/react-native/scrollview-momentum-end-on-touch-down.patch.md	2951	תיעוד
+patches/react-native/scrollview-recycle-reset-indicator-insets.patch	958	מסכים וממשק
+patches/react-native/scrollview-recycle-reset-indicator-insets.patch.md	1632	תיעוד
 patches/react-native/text-input-reveal-caret.patch	2641	משאבים ונכסים
 patches/react-native/text-input-reveal-caret.patch.md	254	תיעוד
+patches/react-native/text-truncation-skip-noop-color-edit.patch	3418	משאבים ונכסים
+patches/react-native/text-truncation-skip-noop-color-edit.patch.md	1399	תיעוד
 patches/react-native/view-group-clipping-null-child.patch	1554	מסכים וממשק
 patches/react-native/view-group-clipping-null-child.patch.md	1721	תיעוד
-patches/react-native@0.88.1.patch	44206	משאבים ונכסים
+patches/react-native@0.88.1.patch	63451	משאבים ונכסים
 patches/react-native@0.88.1.patch.md	305	תיעוד
 plugins/extensionProjectGraph.test.js	14357	בדיקות
 plugins/extensionSigning.test.js	4516	בדיקות
@@ -1828,8 +1845,8 @@ plugins/withIOSWindowingControlStyle.js	1746	מימוש
 plugins/withNativeLayoutDirection.js	3329	מימוש
 plugins/withNativeLayoutDirection.test.js	4623	בדיקות
 plugins/withTrendingWidget.js	3776	מימוש
-pnpm-lock.yaml	840423	בנייה וכלים
-pnpm-workspace.yaml	3334	בנייה וכלים
+pnpm-lock.yaml	837553	בנייה וכלים
+pnpm-workspace.yaml	4717	בנייה וכלים
 prettier.config.ts	222	מימוש
 public/index.html	6417	משאבים ונכסים
 render.yaml	582	בנייה וכלים
@@ -1890,7 +1907,7 @@ scripts/validate-project-board.sh	500	מימוש
 scripts/verify-unsigned-ipa.py	15888	מימוש
 src/App.tsx	11664	מימוש
 src/App.web.tsx	10800	מימוש
-src/Navigation.tsx	44062	מימוש
+src/Navigation.tsx	44078	מימוש
 src/Splash.android.tsx	334	מימוש
 src/Splash.tsx	7344	מימוש
 src/Splash.web.tsx	2876	מימוש
@@ -1907,7 +1924,7 @@ src/ageAssurance/logger.ts	98	מימוש
 src/ageAssurance/state.test.ts	2234	בדיקות
 src/ageAssurance/state.ts	7268	מימוש
 src/ageAssurance/types.ts	2621	מודלים וחוזים
-src/ageAssurance/useBeginAgeAssurance.ts	2925	מימוש
+src/ageAssurance/useBeginAgeAssurance.ts	2950	מימוש
 src/ageAssurance/useComputeAgeAssuranceRegionAccess.ts	1153	מימוש
 src/ageAssurance/useVerificationFlow.ts	6507	מימוש
 src/ageAssurance/util.test.ts	1373	בדיקות
@@ -1920,9 +1937,10 @@ src/alf/breakpoints.test.tsx	5136	מימוש
 src/alf/breakpoints.ts	1338	מימוש
 src/alf/fonts.ts	3224	מימוש
 src/alf/index.tsx	3521	מימוש
+src/alf/material.ts	3227	מימוש
 src/alf/themes.ts	1148	מימוש
 src/alf/tokens.ts	1324	מימוש
-src/alf/typography.tsx	2885	מימוש
+src/alf/typography.tsx	1834	מימוש
 src/alf/util/colorGeneration.test.ts	3477	בדיקות
 src/alf/util/colorGeneration.ts	4508	מימוש
 src/alf/util/dimensions.ts	593	מימוש
@@ -1943,9 +1961,9 @@ src/analytics/features/bootstrap/index.ts	287	מימוש
 src/analytics/features/bootstrap/index.web.ts	1617	מימוש
 src/analytics/features/client.test.ts	6243	בדיקות
 src/analytics/features/client.ts	2505	שירותים וליבה
-src/analytics/features/index.ts	10454	מימוש
+src/analytics/features/index.ts	10721	מימוש
 src/analytics/features/isolation.test.ts	3343	בדיקות
-src/analytics/features/types.ts	1577	מודלים וחוזים
+src/analytics/features/types.ts	1602	מודלים וחוזים
 src/analytics/identifiers/device.test.ts	769	בדיקות
 src/analytics/identifiers/device.ts	664	מימוש
 src/analytics/identifiers/index.ts	95	מימוש
@@ -1960,7 +1978,7 @@ src/analytics/metadata.ts	2339	מימוש
 src/analytics/metrics/client.test.ts	10805	בדיקות
 src/analytics/metrics/client.ts	4704	שירותים וליבה
 src/analytics/metrics/index.ts	270	מימוש
-src/analytics/metrics/types.ts	66243	מודלים וחוזים
+src/analytics/metrics/types.ts	66680	מודלים וחוזים
 src/analytics/metrics/utils.ts	181	מימוש
 src/analytics/misc/refParams.ts	2103	מימוש
 src/analytics/useSessionActivity/README.md	7996	תיעוד
@@ -1973,23 +1991,27 @@ src/components/AccountList.tsx	6474	מסכים וממשק
 src/components/Admonition.tsx	3398	מסכים וממשק
 src/components/AltBadgeWithDialog.tsx	2311	מסכים וממשק
 src/components/AppLanguageDropdown.tsx	2775	מסכים וממשק
-src/components/Autocomplete/Autocomplete.tsx	2227	מסכים וממשק
+src/components/Autocomplete/Autocomplete.tsx	2356	מסכים וממשק
 src/components/Autocomplete/AutocompleteItemEmoji.tsx	768	מסכים וממשק
 src/components/Autocomplete/AutocompleteItemProfile.tsx	1192	מסכים וממשק
 src/components/Autocomplete/AutocompleteItemSearch.tsx	1217	מסכים וממשק
+src/components/Autocomplete/AutocompleteItemTopic.tsx	2463	מסכים וממשק
 src/components/Autocomplete/index.tsx	194	מסכים וממשק
-src/components/Autocomplete/types.ts	916	מסכים וממשק
+src/components/Autocomplete/types.ts	1135	מסכים וממשק
 src/components/Autocomplete/useAutocomplete/index.ts	3572	מסכים וממשק
 src/components/Autocomplete/useAutocomplete/useEmojiSearch.ts	1105	מסכים וממשק
+src/components/Autocomplete/useTopicAutocomplete.test.tsx	3495	מסכים וממשק
+src/components/Autocomplete/useTopicAutocomplete.ts	2094	מסכים וממשק
 src/components/Autocomplete/util.ts	277	מסכים וממשק
 src/components/AvatarBubbles.tsx	5448	מסכים וממשק
-src/components/AvatarStack.tsx	2714	מסכים וממשק
+src/components/AvatarStack.tsx	2843	מסכים וממשק
 src/components/BetaBadge.tsx	2832	מסכים וממשק
 src/components/BetaTag.tsx	524	מסכים וממשק
 src/components/BotAccountAlert.tsx	2498	מסכים וממשק
 src/components/BotBadge.tsx	2185	מסכים וממשק
 src/components/Button.tsx	26429	מסכים וממשק
 src/components/Composer/index.tsx	12024	מסכים וממשק
+src/components/ComposerPromptMediaActions.tsx	4705	מסכים וממשק
 src/components/ContextMenu/Backdrop.ios.tsx	2028	מסכים וממשק
 src/components/ContextMenu/Backdrop.tsx	1174	מסכים וממשק
 src/components/ContextMenu/context.tsx	1206	מסכים וממשק
@@ -2001,7 +2023,7 @@ src/components/Dialog/context.test.tsx	2466	מסכים וממשק
 src/components/Dialog/context.ts	2172	מסכים וממשק
 src/components/Dialog/dismissal.web.test.tsx	4635	מסכים וממשק
 src/components/Dialog/index.tsx	19711	מסכים וממשק
-src/components/Dialog/index.web.tsx	11360	מסכים וממשק
+src/components/Dialog/index.web.tsx	11440	מסכים וממשק
 src/components/Dialog/shared.tsx	1682	מסכים וממשק
 src/components/Dialog/sheet-wrapper.ts	702	מסכים וממשק
 src/components/Dialog/sourceViewTag.test.ts	2603	בדיקות
@@ -2010,7 +2032,7 @@ src/components/Dialog/types.ts	4297	מסכים וממשק
 src/components/Dialog/unmount.test.tsx	3227	מסכים וממשק
 src/components/Dialog/utils.ts	440	מסכים וממשק
 src/components/Divider.tsx	270	מסכים וממשק
-src/components/DraggableList/index.tsx	16389	מסכים וממשק
+src/components/DraggableList/index.tsx	18203	מסכים וממשק
 src/components/DraggableList/index.web.tsx	5447	מסכים וממשק
 src/components/EmojiPicker/index.tsx	1153	מסכים וממשק
 src/components/EmojiPicker/index.web.tsx	4054	מסכים וממשק
@@ -2020,7 +2042,7 @@ src/components/EmojiPicker/types.ts	1881	מסכים וממשק
 src/components/Error.tsx	3332	מסכים וממשק
 src/components/FeedCard.tsx	10730	מסכים וממשק
 src/components/FeedCardSkeleton.tsx	2130	מסכים וממשק
-src/components/FeedInterstitials.tsx	22026	מסכים וממשק
+src/components/FeedInterstitials.tsx	22668	מסכים וממשק
 src/components/Fill.tsx	258	מסכים וממשק
 src/components/FocusScope/index.tsx	3912	מסכים וממשק
 src/components/FocusScope/index.web.tsx	453	מסכים וממשק
@@ -2028,7 +2050,7 @@ src/components/FullWindowOverlay.ios.tsx	55	מסכים וממשק
 src/components/FullWindowOverlay.tsx	52	מסכים וממשק
 src/components/Gallery/Bleed.tsx	1484	מסכים וממשק
 src/components/Gallery/PageDots.tsx	3506	מסכים וממשק
-src/components/Gallery/README.md	12666	תיעוד
+src/components/Gallery/README.md	12947	תיעוד
 src/components/Gallery/Storybook.tsx	25918	מסכים וממשק
 src/components/Gallery/__tests__/Gallery.test.tsx	45320	בדיקות
 src/components/Gallery/__tests__/fakeDom.ts	4586	בדיקות
@@ -2039,7 +2061,7 @@ src/components/Gallery/__tests__/utils.test.ts	4824	בדיקות
 src/components/Gallery/const.ts	202	מסכים וממשק
 src/components/Gallery/context.ts	787	מסכים וממשק
 src/components/Gallery/domUtils.ts	862	מסכים וממשק
-src/components/Gallery/index.tsx	19441	מסכים וממשק
+src/components/Gallery/index.tsx	19889	מסכים וממשק
 src/components/Gallery/tween.ts	1101	מסכים וממשק
 src/components/Gallery/types.ts	1361	מסכים וממשק
 src/components/Gallery/useKeyboardHandlers.ts	159	מסכים וממשק
@@ -2052,9 +2074,17 @@ src/components/Gallery/utils.ts	2835	מסכים וממשק
 src/components/GlassView.tsx	1315	מסכים וממשק
 src/components/GradientFill.tsx	927	מסכים וממשק
 src/components/Grid.tsx	1082	מסכים וממשק
-src/components/HoverTooltip/index.tsx	217	מסכים וממשק
-src/components/HoverTooltip/index.web.tsx	2077	מסכים וממשק
+src/components/HoverTooltip/index.tsx	216	מסכים וממשק
+src/components/HoverTooltip/index.web.tsx	2321	מסכים וממשק
 src/components/IconCircle.tsx	870	מסכים וממשק
+src/components/InlineMenu/context.ts	1197	מסכים וממשק
+src/components/InlineMenu/index.test.tsx	9828	מסכים וממשק
+src/components/InlineMenu/index.tsx	7811	מסכים וממשק
+src/components/InlineMenu/index.web.tsx	1344	מסכים וממשק
+src/components/InlineMenu/native/index.android.tsx	7955	מסכים וממשק
+src/components/InlineMenu/native/index.tsx	3558	מסכים וממשק
+src/components/InlineMenu/sections.tsx	2307	מסכים וממשק
+src/components/InlineMenu/types.ts	2513	מסכים וממשק
 src/components/InterestTabs.tsx	12147	מסכים וממשק
 src/components/InternationalPhoneCodeSelect.tsx	3403	מסכים וממשק
 src/components/KeepAwake.tsx	791	מסכים וממשק
@@ -2100,7 +2130,7 @@ src/components/MediaInsetBorder.tsx	1713	מסכים וממשק
 src/components/MediaPreview.tsx	7342	מסכים וממשק
 src/components/Menu/context.tsx	744	מסכים וממשק
 src/components/Menu/index.tsx	9251	מסכים וממשק
-src/components/Menu/index.web.tsx	10210	מסכים וממשק
+src/components/Menu/index.web.tsx	10993	מסכים וממשק
 src/components/Menu/sourceViewTag.test.ts	2895	בדיקות
 src/components/Menu/sourceViewTag.ts	548	מסכים וממשק
 src/components/Menu/surface.test.tsx	3340	מסכים וממשק
@@ -2129,8 +2159,7 @@ src/components/Post/Embed/AtCard/attie.test.ts	729	בדיקות
 src/components/Post/Embed/AtCard/attie.ts	689	מסכים וממשק
 src/components/Post/Embed/AtCard/index.tsx	5804	מסכים וממשק
 src/components/Post/Embed/AtCard/providers.ts	481	מסכים וממשק
-src/components/Post/Embed/AtmosphereEmbed.test.tsx	12298	מסכים וממשק
-src/components/Post/Embed/AtmosphereEmbed.tsx	3480	מסכים וממשק
+src/components/Post/Embed/AtmosphereEmbed.test.tsx	12287	מסכים וממשק
 src/components/Post/Embed/ChatInviteEmbed.tsx	1323	מסכים וממשק
 src/components/Post/Embed/ExternalEmbed/ExternalGif.tsx	4363	מסכים וממשק
 src/components/Post/Embed/ExternalEmbed/ExternalPlayer.tsx	8444	מסכים וממשק
@@ -2154,12 +2183,12 @@ src/components/Post/Embed/StandardSiteEmbed/utils.ts	1066	מסכים וממשק
 src/components/Post/Embed/VideoEmbed/ActiveVideoWebContext.tsx	3188	מסכים וממשק
 src/components/Post/Embed/VideoEmbed/GifPresentationControls.tsx	2527	מסכים וממשק
 src/components/Post/Embed/VideoEmbed/VideoEmbedInner/TimeIndicator.tsx	1469	מסכים וממשק
-src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx	8290	מסכים וממשק
+src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx	9628	מסכים וממשק
 src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.web.tsx	111	מסכים וממשק
 src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerWeb.native.tsx	329	מסכים וממשק
-src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerWeb.shared.ts	1232	מסכים וממשק
-src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerWeb.test.tsx	3830	מסכים וממשק
-src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerWeb.tsx	16164	מסכים וממשק
+src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerWeb.shared.ts	1666	מסכים וממשק
+src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerWeb.test.tsx	4591	מסכים וממשק
+src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerWeb.tsx	16892	מסכים וממשק
 src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoFallback.tsx	1545	מסכים וממשק
 src/components/Post/Embed/VideoEmbed/VideoEmbedInner/bandwidth-estimate.ts	220	מסכים וממשק
 src/components/Post/Embed/VideoEmbed/VideoEmbedInner/loadHls.test.ts	2093	בדיקות
@@ -2172,13 +2201,15 @@ src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VideoControls.
 src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VolumeControl.tsx	3403	מסכים וממשק
 src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/utils.tsx	6570	מסכים וממשק
 src/components/Post/Embed/VideoEmbed/VideoVolumeContext.tsx	1203	מסכים וממשק
-src/components/Post/Embed/VideoEmbed/index.tsx	8267	מסכים וממשק
-src/components/Post/Embed/VideoEmbed/index.web.tsx	14272	מסכים וממשק
-src/components/Post/Embed/index.tsx	15100	מסכים וממשק
+src/components/Post/Embed/VideoEmbed/index.tsx	9958	מסכים וממשק
+src/components/Post/Embed/VideoEmbed/index.web.tsx	15509	מסכים וממשק
+src/components/Post/Embed/index.tsx	15146	מסכים וממשק
 src/components/Post/Embed/types.ts	888	מסכים וממשק
 src/components/Post/KnownLikers.tsx	3869	מסכים וממשק
-src/components/Post/PostRepliedTo.tsx	1961	מסכים וממשק
+src/components/Post/PostRepliedTo.tsx	1595	מסכים וממשק
+src/components/Post/PostTopic.tsx	2176	מסכים וממשק
 src/components/Post/ShowMoreTextButton.tsx	1556	מסכים וממשק
+src/components/Post/TopicPostList.tsx	2722	מסכים וממשק
 src/components/Post/Translated/index.tsx	13039	מסכים וממשק
 src/components/PostControls/BookmarkButton.tsx	4427	מסכים וממשק
 src/components/PostControls/DiscoverDebug.tsx	1350	מסכים וממשק
@@ -2211,7 +2242,7 @@ src/components/ProgressGuide/List.tsx	6669	מסכים וממשק
 src/components/ProgressGuide/Task.tsx	1405	מסכים וממשק
 src/components/ProgressGuide/Toast.tsx	4609	מסכים וממשק
 src/components/Prompt.tsx	6354	מסכים וממשק
-src/components/RichText.tsx	7158	מסכים וממשק
+src/components/RichText.tsx	7508	מסכים וממשק
 src/components/RichTextTag.tsx	6871	מסכים וממשק
 src/components/ScreenTransition.tsx	953	מסכים וממשק
 src/components/SearchError.tsx	1154	מסכים וממשק
@@ -2221,7 +2252,7 @@ src/components/Select/types.ts	4868	מסכים וממשק
 src/components/SendErrorReportDialog.tsx	3223	מסכים וממשק
 src/components/ShareDialog/README.md	2296	תיעוד
 src/components/ShareDialog/RecentChats.tsx	9703	מסכים וממשק
-src/components/ShareDialog/SharePlatformIcon.tsx	8553	מסכים וממשק
+src/components/ShareDialog/SharePlatformIcon.tsx	8684	מסכים וממשק
 src/components/ShareDialog/ShareRow.tsx	11356	מסכים וממשק
 src/components/ShareDialog/ShareSheet.tsx	14161	מסכים וממשק
 src/components/ShareDialog/catalog.test.ts	2034	בדיקות
@@ -2261,16 +2292,17 @@ src/components/Tooltip/index.test.tsx	5516	מסכים וממשק
 src/components/Tooltip/index.tsx	15011	מסכים וממשק
 src/components/Tooltip/index.web.tsx	3892	מסכים וממשק
 src/components/TrendingTopics.tsx	5347	מסכים וממשק
-src/components/Typography.tsx	4070	מסכים וממשק
+src/components/Typography.tsx	3594	מסכים וממשק
 src/components/VideoPostCard.tsx	16274	מסכים וממשק
 src/components/WelcomeModal.tsx	8326	מסכים וממשק
 src/components/WhoCanReply.tsx	11502	מסכים וממשק
+src/components/__tests__/FeedInterstitials.test.tsx	7393	בדיקות
 src/components/__tests__/native-text-direction.test.tsx	6895	בדיקות
 src/components/activity-notifications/SubscribeProfileButton.tsx	3304	מסכים וממשק
 src/components/activity-notifications/SubscribeProfileDialog.tsx	9241	מסכים וממשק
 src/components/ageAssurance/AgeAssuranceAccountCard.tsx	9679	מסכים וממשק
 src/components/ageAssurance/AgeAssuranceAdmonition.tsx	3287	מסכים וממשק
-src/components/ageAssurance/AgeAssuranceAppealDialog.tsx	4241	מסכים וממשק
+src/components/ageAssurance/AgeAssuranceAppealDialog.tsx	4257	מסכים וממשק
 src/components/ageAssurance/AgeAssuranceBadge.tsx	1106	מסכים וממשק
 src/components/ageAssurance/AgeAssuranceDismissibleFeedBanner.tsx	3648	מסכים וממשק
 src/components/ageAssurance/AgeAssuranceDismissibleNotice.tsx	2139	מסכים וממשק
@@ -2281,47 +2313,64 @@ src/components/ageAssurance/AgeRestrictedScreen.tsx	3076	מסכים וממשק
 src/components/ageAssurance/const.ts	1607	מסכים וממשק
 src/components/ageAssurance/useAgeAssuranceCopy.ts	1203	מסכים וממשק
 src/components/anim/AnimatedCheck.tsx	2367	מסכים וממשק
-src/components/atmosphere/AppName.tsx	1984	מסכים וממשק
+src/components/atmosphere/ActionButton.tsx	8720	מסכים וממשק
+src/components/atmosphere/AppName.tsx	2548	מסכים וממשק
 src/components/atmosphere/AppThemeProvider.tsx	728	מסכים וממשק
-src/components/atmosphere/AtmosphereBackground.tsx	5314	מסכים וממשק
-src/components/atmosphere/AtmosphereCardMenu.tsx	15127	מסכים וממשק
-src/components/atmosphere/AtmosphereShareMenu.tsx	3584	מסכים וממשק
-src/components/atmosphere/Dialogs/AboutAtmosphereDialog.tsx	4745	מסכים וממשק
-src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx	8411	מסכים וממשק
-src/components/atmosphere/Dialogs/Storybook.tsx	2834	מסכים וממשק
-src/components/atmosphere/Gallery/GalleryCountPills.tsx	3158	מסכים וממשק
-src/components/atmosphere/Likes/KnownLikers.tsx	1432	מסכים וממשק
-src/components/atmosphere/Likes/LikeButton.tsx	7672	מסכים וממשק
-src/components/atmosphere/Likes/__tests__/useAtmosphereLike.test.tsx	5410	בדיקות
-src/components/atmosphere/Likes/useAtmosphereLike.ts	9274	מסכים וממשק
-src/components/atmosphere/ListItem.tsx	1627	מסכים וממשק
+src/components/atmosphere/AtmosphereBackground.tsx	2137	מסכים וממשק
+src/components/atmosphere/AtmosphereCardMenu.tsx	13824	מסכים וממשק
+src/components/atmosphere/AtmospherePostEmbed.tsx	3365	מסכים וממשק
+src/components/atmosphere/AtmosphereShareMenu.tsx	5772	מסכים וממשק
+src/components/atmosphere/CardBackgroundTint.tsx	1085	מסכים וממשק
+src/components/atmosphere/FacePile/Storybook.tsx	2124	מסכים וממשק
+src/components/atmosphere/FacePile/__tests__/FacePile.test.tsx	1502	בדיקות
+src/components/atmosphere/FacePile/index.tsx	3030	מסכים וממשק
+src/components/atmosphere/LikeButton/__tests__/useAtmosphereLike.test.tsx	5590	בדיקות
+src/components/atmosphere/LikeButton/index.tsx	7856	מסכים וממשק
+src/components/atmosphere/LikeButton/useAtmosphereLike.ts	10030	מסכים וממשק
 src/components/atmosphere/PhotoCard/Blur.tsx	222	מסכים וממשק
 src/components/atmosphere/PhotoCard/Blur.web.tsx	1211	מסכים וממשק
-src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx	5202	מסכים וממשק
-src/components/atmosphere/PhotoCard/Storybook.tsx	2681	מסכים וממשק
-src/components/atmosphere/PhotoCard/__tests__/PhotoCard.test.tsx	4824	בדיקות
-src/components/atmosphere/PhotoCard/fixtures.ts	2322	מסכים וממשק
-src/components/atmosphere/PhotoCard/index.tsx	11886	מסכים וממשק
-src/components/atmosphere/StandardSite/Document.tsx	15038	מסכים וממשק
-src/components/atmosphere/StandardSite/DocumentListItem.tsx	6378	מסכים וממשק
-src/components/atmosphere/StandardSite/PublicationCard.tsx	11573	מסכים וממשק
-src/components/atmosphere/StandardSite/PublicationCardListItem.tsx	4491	מסכים וממשק
-src/components/atmosphere/StandardSite/PublicationIcon.tsx	1510	מסכים וממשק
-src/components/atmosphere/StandardSite/StandardSiteMetaRow.tsx	2610	מסכים וממשק
-src/components/atmosphere/StandardSite/StandardSiteThemeProvider.tsx	1894	מסכים וממשק
-src/components/atmosphere/StandardSite/Storybook.tsx	9436	מסכים וממשק
-src/components/atmosphere/StandardSite/__tests__/Document.test.tsx	6777	בדיקות
-src/components/atmosphere/StandardSite/__tests__/PublicationCard.test.tsx	6309	בדיקות
-src/components/atmosphere/StandardSite/__tests__/utils.test.ts	5288	בדיקות
-src/components/atmosphere/StandardSite/index.ts	156	מסכים וממשק
-src/components/atmosphere/StandardSite/types.ts	399	מסכים וממשק
-src/components/atmosphere/StandardSite/utils.ts	3003	מסכים וממשק
-src/components/atmosphere/__tests__/AtmosphereCardMenu.test.tsx	23263	בדיקות
-src/components/atmosphere/content.ts	1817	מסכים וממשק
-src/components/atmosphere/moderation.ts	836	מסכים וממשק
+src/components/atmosphere/PhotoCard/Storybook.tsx	2799	מסכים וממשק
+src/components/atmosphere/PhotoCard/__tests__/PhotoCard.test.tsx	4046	בדיקות
+src/components/atmosphere/PhotoCard/index.tsx	10580	מסכים וממשק
+src/components/atmosphere/__tests__/AtmosphereCardMenu.test.tsx	24422	בדיקות
+src/components/atmosphere/__tests__/content.test.ts	1899	בדיקות
+src/components/atmosphere/__tests__/feedFeedback.test.ts	2334	בדיקות
+src/components/atmosphere/apps/AppBanner.tsx	1193	מסכים וממשק
+src/components/atmosphere/apps/AppCardParts.tsx	2933	מסכים וממשק
+src/components/atmosphere/apps/AppDialog.tsx	4878	מסכים וממשק
+src/components/atmosphere/apps/AppFeaturedCard.tsx	10233	מסכים וממשק
+src/components/atmosphere/apps/AppListCard.tsx	5805	מסכים וממשק
+src/components/atmosphere/apps/Storybook.tsx	9370	מסכים וממשק
+src/components/atmosphere/apps/__tests__/AppDialog.test.tsx	5641	בדיקות
+src/components/atmosphere/apps/__tests__/AppFeaturedCard.test.tsx	6836	בדיקות
+src/components/atmosphere/apps/categories.ts	632	מסכים וממשק
+src/components/atmosphere/apps/utils.ts	839	מסכים וממשק
+src/components/atmosphere/content.ts	3238	מסכים וממשק
+src/components/atmosphere/dialogs/AboutAtmosphereDialog.tsx	4714	מסכים וממשק
+src/components/atmosphere/dialogs/AtmosphereFirstActionWelcomeDialog.tsx	12696	מסכים וממשק
+src/components/atmosphere/dialogs/BlogPostButton.tsx	1311	מסכים וממשק
+src/components/atmosphere/dialogs/Storybook.tsx	3207	מסכים וממשק
+src/components/atmosphere/feedFeedback.tsx	1514	מסכים וממשק
+src/components/atmosphere/fixtures.ts	2311	מסכים וממשק
+src/components/atmosphere/metrics/__tests__/content.test.ts	1684	בדיקות
+src/components/atmosphere/metrics/__tests__/context.test.tsx	6615	בדיקות
+src/components/atmosphere/metrics/content.ts	1142	מסכים וממשק
+src/components/atmosphere/metrics/context.tsx	7556	מסכים וממשק
+src/components/atmosphere/metrics/types.ts	4925	מסכים וממשק
+src/components/atmosphere/moderation.ts	1501	מסכים וממשק
 src/components/atmosphere/providers.ts	1248	מסכים וממשק
-src/components/atmosphere/useAtmosphereShareMenu.tsx	3852	מסכים וממשק
-src/components/atmosphere/useCardAuthorPress.ts	601	מסכים וממשק
+src/components/atmosphere/standardSite/Document.tsx	12724	מסכים וממשק
+src/components/atmosphere/standardSite/PublicationCard.tsx	17489	מסכים וממשק
+src/components/atmosphere/standardSite/PublicationIcon.tsx	2473	מסכים וממשק
+src/components/atmosphere/standardSite/Storybook.tsx	11827	מסכים וממשק
+src/components/atmosphere/standardSite/__tests__/Document.test.tsx	8524	בדיקות
+src/components/atmosphere/standardSite/__tests__/PublicationCard.test.tsx	5805	בדיקות
+src/components/atmosphere/standardSite/__tests__/PublicationIcon.test.tsx	2006	בדיקות
+src/components/atmosphere/standardSite/__tests__/utils.test.ts	4828	בדיקות
+src/components/atmosphere/standardSite/types.ts	399	מסכים וממשק
+src/components/atmosphere/standardSite/usePublicationSubscribeMenuItem.ts	1617	מסכים וממשק
+src/components/atmosphere/standardSite/utils.ts	3766	מסכים וממשק
+src/components/atmosphere/useCardHover.ts	708	מסכים וממשק
 src/components/contacts/FindContactsBannerNUX.tsx	3622	מסכים וממשק
 src/components/contacts/FindContactsFlow.tsx	1415	מסכים וממשק
 src/components/contacts/FindContactsFlow.web.tsx	310	מסכים וממשק
@@ -2367,7 +2416,7 @@ src/components/dialogs/NewskieDialog/index.tsx	4914	מסכים וממשק
 src/components/dialogs/NewskieDialog/utils.test.ts	2259	בדיקות
 src/components/dialogs/NewskieDialog/utils.ts	1310	מסכים וממשק
 src/components/dialogs/NotificationSettingsDialog.tsx	3553	מסכים וממשק
-src/components/dialogs/PostInteractionSettingsDialog.tsx	22800	מסכים וממשק
+src/components/dialogs/PostInteractionSettingsDialog.tsx	23156	מסכים וממשק
 src/components/dialogs/SearchablePeopleList.tsx	19510	מסכים וממשק
 src/components/dialogs/ServerInput.tsx	7997	מסכים וממשק
 src/components/dialogs/Signin.tsx	3365	מסכים וממשק
@@ -2380,7 +2429,7 @@ src/components/dialogs/lists/UserAddRemoveListsDialog.tsx	9250	מסכים וממ
 src/components/dialogs/nuxs/ActivitySubscriptions.tsx	5296	מסכים וממשק
 src/components/dialogs/nuxs/BookmarksAnnouncement.tsx	5749	מסכים וממשק
 src/components/dialogs/nuxs/DraftsAnnouncement.tsx	4897	מסכים וממשק
-src/components/dialogs/nuxs/EditPostsAnnouncement.tsx	3282	מסכים וממשק
+src/components/dialogs/nuxs/EditPostsAnnouncement.tsx	3212	מסכים וממשק
 src/components/dialogs/nuxs/FindContactsAnnouncement.tsx	4189	מסכים וממשק
 src/components/dialogs/nuxs/GroupChatsAnnouncement.tsx	7748	מסכים וממשק
 src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx	6626	מסכים וממשק
@@ -2449,10 +2498,10 @@ src/components/feeds/RepliesFeedLimited.tsx	1259	מסכים וממשק
 src/components/forms/AutosizedTextarea.tsx	6303	מסכים וממשק
 src/components/forms/DateField/index.android.tsx	2931	מסכים וממשק
 src/components/forms/DateField/index.shared.tsx	2770	מסכים וממשק
-src/components/forms/DateField/index.tsx	5131	מסכים וממשק
+src/components/forms/DateField/index.tsx	4842	מסכים וממשק
 src/components/forms/DateField/index.web.tsx	2634	מסכים וממשק
 src/components/forms/DateField/types.ts	818	מסכים וממשק
-src/components/forms/DateField/utils.ts	654	מסכים וממשק
+src/components/forms/DateField/utils.ts	972	מסכים וממשק
 src/components/forms/HostingProvider.tsx	3845	מסכים וממשק
 src/components/forms/PasswordField.test.tsx	8073	מסכים וממשק
 src/components/forms/PasswordField.tsx	2585	מסכים וממשק
@@ -2608,6 +2657,7 @@ src/components/icons/PinLocation.tsx	370	מסכים וממשק
 src/components/icons/Pizza.tsx	830	מסכים וממשק
 src/components/icons/Play.tsx	1272	מסכים וממשק
 src/components/icons/Plus.tsx	613	מסכים וממשק
+src/components/icons/Poll.tsx	614	מסכים וממשק
 src/components/icons/QrCode.tsx	695	מסכים וממשק
 src/components/icons/Quote.tsx	694	מסכים וממשק
 src/components/icons/RaisingHand.tsx	435	מסכים וממשק
@@ -2630,7 +2680,7 @@ src/components/icons/SquareBehindSquare4.tsx	763	מסכים וממשק
 src/components/icons/Star.tsx	1084	מסכים וממשק
 src/components/icons/StarterPack.tsx	684	מסכים וממשק
 src/components/icons/StreamingLive.tsx	660	מסכים וממשק
-src/components/icons/TEMPLATE.tsx	7119	מסכים וממשק
+src/components/icons/TEMPLATE.tsx	7287	מסכים וממשק
 src/components/icons/TextSize.tsx	409	מסכים וממשק
 src/components/icons/Ticket.tsx	680	מסכים וממשק
 src/components/icons/Times.tsx	379	מסכים וממשק
@@ -2719,7 +2769,7 @@ src/components/icons/community/X.tsx	352	מסכים וממשק
 src/components/icons/community/Zeffy.tsx	2543	מסכים וממשק
 src/components/icons/glyphMaps.ts	832	מסכים וממשק
 src/components/icons/nano.test.tsx	2427	מסכים וממשק
-src/components/icons/nano.tsx	8879	מסכים וממשק
+src/components/icons/nano.tsx	8103	מסכים וממשק
 src/components/icons/nano.web.tsx	574	מסכים וממשק
 src/components/images/AutoSizedImage.tsx	8451	מסכים וממשק
 src/components/images/Gallery/__tests__/Gallery.test.tsx	23962	בדיקות
@@ -2735,7 +2785,7 @@ src/components/intents/IntentDialogs.tsx	3056	מסכים וממשק
 src/components/intents/VerifyEmailIntentDialog.tsx	4598	מסכים וממשק
 src/components/interstitials/FeedTrendingTopics.tsx	9517	מסכים וממשק
 src/components/interstitials/TrendingVideos.tsx	6722	מסכים וממשק
-src/components/moderation/AppealForm.tsx	5513	מסכים וממשק
+src/components/moderation/AppealForm.tsx	5532	מסכים וממשק
 src/components/moderation/BlockDialog.tsx	15567	מסכים וממשק
 src/components/moderation/ContentHider.tsx	7568	מסכים וממשק
 src/components/moderation/Hider.tsx	2225	מסכים וממשק
@@ -2747,8 +2797,8 @@ src/components/moderation/PostAlerts.tsx	4912	מסכים וממשק
 src/components/moderation/PostHider.tsx	4554	מסכים וממשק
 src/components/moderation/ProfileHeaderAlerts.tsx	1146	מסכים וממשק
 src/components/moderation/ReportDialog/ReportDialogMetadataContext.tsx	767	מסכים וממשק
-src/components/moderation/ReportDialog/action.test.tsx	3098	מסכים וממשק
-src/components/moderation/ReportDialog/action.ts	6453	מסכים וממשק
+src/components/moderation/ReportDialog/action.test.tsx	4361	מסכים וממשק
+src/components/moderation/ReportDialog/action.ts	6830	מסכים וממשק
 src/components/moderation/ReportDialog/const.ts	8129	מסכים וממשק
 src/components/moderation/ReportDialog/copy.test.ts	954	בדיקות
 src/components/moderation/ReportDialog/copy.ts	3079	מסכים וממשק
@@ -2771,7 +2821,7 @@ src/components/verification/VerificationsDialog.tsx	8716	מסכים וממשק
 src/components/verification/VerifierDialog.tsx	4593	מסכים וממשק
 src/components/verification/index.ts	3165	מסכים וממשק
 src/components/video/PlayButtonIcon.tsx	860	מסכים וממשק
-src/env/common.ts	6335	מימוש
+src/env/common.ts	6167	מימוש
 src/env/index.ts	2464	מימוש
 src/env/index.web.ts	1950	מימוש
 src/features/appQrCard/index.tsx	11185	מימוש
@@ -2784,23 +2834,24 @@ src/features/editPost/EditPostMenuItem.tsx	1934	מימוש
 src/features/editPost/Hourglass.tsx	2326	מימוש
 src/features/editPost/unconfirmedEdits.ts	689	מימוש
 src/features/editPost/useEditPostMutation.ts	4299	מימוש
-src/features/editPost/useEditPostState.ts	2574	מימוש
+src/features/editPost/useEditPostState.ts	2401	מימוש
 src/features/editPost/util.test.ts	6701	בדיקות
 src/features/editPost/util.ts	7599	מימוש
-src/features/feedFeedback/index.test.tsx	9787	מימוש
-src/features/feedFeedback/index.tsx	14061	מימוש
+src/features/feedFeedback/index.test.tsx	11411	מימוש
+src/features/feedFeedback/index.tsx	17535	מימוש
 src/features/feedFeedback/postSource.test.ts	3583	בדיקות
 src/features/feedFeedback/postSource.ts	3842	מימוש
+src/features/feedFeedback/videoWatch.test.tsx	11015	מימוש
 src/features/followingV2/eligibility.test.ts	1860	בדיקות
 src/features/followingV2/eligibility.ts	2636	מימוש
-src/features/followingV2/home/FeedPage.tsx	6464	מימוש
+src/features/followingV2/home/FeedPage.tsx	7084	מימוש
 src/features/followingV2/home/GapRow.tsx	3079	מימוש
-src/features/followingV2/home/Home.tsx	10786	מימוש
+src/features/followingV2/home/Home.tsx	11309	מימוש
 src/features/followingV2/home/PostFeed.tsx	47769	מימוש
 src/features/followingV2/home/PrependPill.tsx	2577	מימוש
 src/features/followingV2/home/anchorCorrection.test.ts	4941	בדיקות
 src/features/followingV2/home/anchorCorrection.ts	4724	מימוש
-src/features/followingV2/home/api/custom.ts	5980	שירותים וליבה
+src/features/followingV2/home/api/custom.ts	6005	שירותים וליבה
 src/features/followingV2/home/api/following.ts	1135	שירותים וליבה
 src/features/followingV2/home/api/home.test.ts	4581	בדיקות
 src/features/followingV2/home/api/home.ts	3468	שירותים וליבה
@@ -2865,7 +2916,7 @@ src/features/liveEvents/preferences.ts	5120	מימוש
 src/features/liveEvents/types.ts	540	מודלים וחוזים
 src/features/liveNow/components/EditLiveDialog.tsx	7588	מסכים וממשק
 src/features/liveNow/components/GoLiveDialog.tsx	8903	מסכים וממשק
-src/features/liveNow/components/GoLiveDisabledDialog.tsx	4236	מסכים וממשק
+src/features/liveNow/components/GoLiveDisabledDialog.tsx	4252	מסכים וממשק
 src/features/liveNow/components/LinkPreview.tsx	2899	מסכים וממשק
 src/features/liveNow/components/LiveIndicator.tsx	1349	מסכים וממשק
 src/features/liveNow/components/LiveStatusDialog.tsx	10537	מסכים וממשק
@@ -2873,16 +2924,29 @@ src/features/liveNow/index.tsx	12198	מימוש
 src/features/liveNow/isAllowedLiveNowHost.test.ts	878	בדיקות
 src/features/liveNow/isStatusStillActive.test.ts	1205	בדיקות
 src/features/liveNow/utils.ts	3335	מימוש
-src/features/nuxs/components/Dot.tsx	751	מסכים וממשק
+src/features/nuxs/components/Dot.tsx	797	מסכים וממשק
 src/features/nuxs/components/Gradient.tsx	720	מסכים וממשק
-src/features/polls/PollCard.tsx	9843	מימוש
-src/features/polls/Storybook.tsx	6370	מימוש
-src/features/polls/types.ts	603	מודלים וחוזים
+src/features/polls/EndDatePicker/index.android.tsx	2121	מימוש
+src/features/polls/EndDatePicker/index.tsx	832	מימוש
+src/features/polls/EndDatePicker/index.web.tsx	2536	מימוש
+src/features/polls/EndDatePicker/types.ts	299	מודלים וחוזים
+src/features/polls/PollButton.tsx	924	מימוש
+src/features/polls/PollCard.tsx	11704	מימוש
+src/features/polls/PollColorBar.tsx	3515	מימוש
+src/features/polls/PollDurationDialog.tsx	5797	מימוש
+src/features/polls/PollEditor.tsx	18056	מימוש
+src/features/polls/Storybook.tsx	7533	מימוש
+src/features/polls/state.test.ts	1433	בדיקות
+src/features/polls/state.ts	2976	מימוש
+src/features/polls/themes.test.ts	654	בדיקות
+src/features/polls/themes.ts	4396	מימוש
+src/features/polls/types.ts	684	מודלים וחוזים
+src/features/polls/useHasPollEndPassed.ts	921	מימוש
 src/features/polls/util.test.ts	616	בדיקות
 src/features/polls/util.ts	831	מימוש
 src/features/postImage/PostImageScreen.tsx	17588	מסכים וממשק
 src/features/postImage/Storybook.tsx	10154	מימוש
-src/features/postImage/capture.ts	1191	מימוש
+src/features/postImage/capture.ts	1029	מימוש
 src/features/postImage/capture.web.ts	408	מימוש
 src/features/postImage/components/StoryImage.tsx	39733	מסכים וממשק
 src/features/postImage/const.ts	854	מימוש
@@ -2953,7 +3017,7 @@ src/lib/api/feed-manip.ts	16701	שירותים וליבה
 src/lib/api/feed/__tests__/utils.test.ts	4906	בדיקות
 src/lib/api/feed/author.ts	3088	שירותים וליבה
 src/lib/api/feed/custom.test.ts	3990	בדיקות
-src/lib/api/feed/custom.ts	5966	שירותים וליבה
+src/lib/api/feed/custom.ts	5991	שירותים וליבה
 src/lib/api/feed/demo.ts	483	שירותים וליבה
 src/lib/api/feed/following.ts	1055	שירותים וליבה
 src/lib/api/feed/home.isolation.test.ts	4632	בדיקות
@@ -2966,7 +3030,7 @@ src/lib/api/feed/posts.test.ts	1555	בדיקות
 src/lib/api/feed/posts.ts	1764	שירותים וליבה
 src/lib/api/feed/types.ts	659	מודלים וחוזים
 src/lib/api/feed/utils.ts	2314	שירותים וליבה
-src/lib/api/index.ts	14828	שירותים וליבה
+src/lib/api/index.ts	14912	שירותים וליבה
 src/lib/api/resolve.external.test.ts	8029	בדיקות
 src/lib/api/resolve.ts	9809	שירותים וליבה
 src/lib/api/upload-blob.ts	3366	שירותים וליבה
@@ -2991,7 +3055,7 @@ src/lib/batchedUpdates.web.ts	68	מימוש
 src/lib/broadcast/index.ts	60	מימוש
 src/lib/broadcast/index.web.ts	117	מימוש
 src/lib/broadcast/stub.ts	350	מימוש
-src/lib/constants.ts	11021	מימוש
+src/lib/constants.ts	11616	מימוש
 src/lib/custom-animations/AccordionAnimation.tsx	1649	מימוש
 src/lib/custom-animations/CountWheel.tsx	3646	מימוש
 src/lib/custom-animations/CountWheel.web.tsx	2428	מימוש
@@ -3039,7 +3103,7 @@ src/lib/hooks/useNavigationTabState.ts	1477	מימוש
 src/lib/hooks/useNavigationTabState.web.ts	774	מימוש
 src/lib/hooks/useNonReactiveCallback.ts	1019	מימוש
 src/lib/hooks/useNonReactiveObject.ts	700	מימוש
-src/lib/hooks/useNotificationHandler.ts	19957	מימוש
+src/lib/hooks/useNotificationHandler.ts	16561	מימוש
 src/lib/hooks/useOTAUpdates.test.ts	14521	בדיקות
 src/lib/hooks/useOTAUpdates.ts	16520	מימוש
 src/lib/hooks/useOTAUpdates.web.ts	518	מימוש
@@ -3096,17 +3160,20 @@ src/lib/media/types.ts	160	מודלים וחוזים
 src/lib/media/uriSize.ts	240	מימוש
 src/lib/media/uriSize.web.ts	159	מימוש
 src/lib/media/util.ts	1935	מימוש
-src/lib/media/video/__tests__/analytics.test.ts	4371	בדיקות
+src/lib/media/video/__tests__/analytics.test.ts	10093	בדיקות
 src/lib/media/video/__tests__/cleanup.test.ts	690	בדיקות
+src/lib/media/video/__tests__/feedFeedback.test.ts	7770	בדיקות
 src/lib/media/video/__tests__/formatTime.test.ts	394	בדיקות
 src/lib/media/video/__tests__/playbackTelemetry.test.ts	3528	בדיקות
 src/lib/media/video/__tests__/upload.shared.test.ts	2143	בדיקות
-src/lib/media/video/analytics.ts	3759	מימוש
+src/lib/media/video/analytics.ts	7532	מימוש
 src/lib/media/video/cleanup.ts	1646	מימוש
 src/lib/media/video/compress.ts	3499	מימוש
 src/lib/media/video/compress.web.ts	10833	מימוש
 src/lib/media/video/constants.ts	593	מימוש
 src/lib/media/video/errors.ts	298	מימוש
+src/lib/media/video/feedFeedback.md	5922	תיעוד
+src/lib/media/video/feedFeedback.ts	9762	מימוש
 src/lib/media/video/formatTime.ts	343	מימוש
 src/lib/media/video/mediabunny.ts	632	מימוש
 src/lib/media/video/mediabunnySubset.ts	601	מימוש
@@ -3145,10 +3212,12 @@ src/lib/network-error.ts	2098	מימוש
 src/lib/network-health.test.ts	3909	בדיקות
 src/lib/network-health.ts	1078	מימוש
 src/lib/notifications/__tests__/moderation.test.ts	2907	בדיקות
+src/lib/notifications/__tests__/registration.test.ts	6139	בדיקות
 src/lib/notifications/__tests__/service.test.ts	2244	בדיקות
+src/lib/notifications/channels.ts	5683	מימוש
 src/lib/notifications/moderation.ts	2425	מימוש
 src/lib/notifications/notifications.e2e.ts	583	מימוש
-src/lib/notifications/notifications.ts	11359	מימוש
+src/lib/notifications/notifications.ts	12925	מימוש
 src/lib/notifications/service.ts	860	שירותים וליבה
 src/lib/notifications/util.ts	99	מימוש
 src/lib/numbers.ts	112	מימוש
@@ -3167,7 +3236,7 @@ src/lib/request-cancellation.ts	1323	מימוש
 src/lib/routes/helpers.test.ts	3265	בדיקות
 src/lib/routes/helpers.ts	4311	מימוש
 src/lib/routes/linking.ts	4733	מימוש
-src/lib/routes/links.ts	1674	מימוש
+src/lib/routes/links.ts	1777	מימוש
 src/lib/routes/navigation/actions.ts	316	מימוש
 src/lib/routes/navigation/index.ts	256	מימוש
 src/lib/routes/navigation/index.web.ts	250	מימוש
@@ -3177,7 +3246,8 @@ src/lib/routes/profile-tabs.test.ts	1242	בדיקות
 src/lib/routes/profile-tabs.ts	471	מימוש
 src/lib/routes/router.ts	2236	מימוש
 src/lib/routes/tab-to-nav-item.ts	457	מימוש
-src/lib/routes/types.ts	6900	מודלים וחוזים
+src/lib/routes/topics.test.ts	1324	בדיקות
+src/lib/routes/types.ts	6905	מודלים וחוזים
 src/lib/sharing.test.ts	2698	בדיקות
 src/lib/sharing.ts	2571	מימוש
 src/lib/strings/__tests__/bidi.test.ts	912	בדיקות
@@ -3206,6 +3276,7 @@ src/lib/strings/starter-pack.ts	2993	מימוש
 src/lib/strings/text-direction.native.ts	2046	מימוש
 src/lib/strings/text-direction.web.ts	875	מימוש
 src/lib/strings/time.ts	1910	מימוש
+src/lib/strings/topics.ts	98	מימוש
 src/lib/strings/url-helpers.ts	12938	מימוש
 src/lib/styles.ts	2873	מימוש
 src/lib/themes.ts	7879	מימוש
@@ -3243,7 +3314,7 @@ src/locale/locales/de/messages.po	713701	משאבים ונכסים
 src/locale/locales/el/messages.po	668000	משאבים ונכסים
 src/locale/locales/en-CA/messages.po	575889	משאבים ונכסים
 src/locale/locales/en-GB/messages.po	680686	משאבים ונכסים
-src/locale/locales/en/messages.po	645243	משאבים ונכסים
+src/locale/locales/en/messages.po	650462	משאבים ונכסים
 src/locale/locales/eo/messages.po	715827	משאבים ונכסים
 src/locale/locales/es/messages.po	700095	משאבים ונכסים
 src/locale/locales/eu/messages.po	722963	משאבים ונכסים
@@ -3296,7 +3367,7 @@ src/logger/sentry/lib/index.ts	862	מימוש
 src/logger/sentry/lib/index.web.ts	1257	מימוש
 src/logger/sentry/network-errors.test.ts	5214	בדיקות
 src/logger/sentry/network-errors.ts	2709	מימוש
-src/logger/sentry/setup/index.ts	1793	מימוש
+src/logger/sentry/setup/index.ts	2004	מימוש
 src/logger/sentry/setup/index.web.ts	2017	מימוש
 src/logger/sentry/user.test.ts	1309	בדיקות
 src/logger/sentry/user.ts	424	מימוש
@@ -3310,80 +3381,70 @@ src/platform/misc.android-check.d.ts	613	מימוש
 src/platform/misc.web-check.d.ts	4917	מימוש
 src/platform/polyfills.ts	39	מימוש
 src/platform/polyfills.web.ts	496	מימוש
-src/routes.ts	4049	מימוש
-src/screens/Atmosphere/ActivityList/__tests__/ActivityList.test.ts	2427	בדיקות
-src/screens/Atmosphere/ActivityList/index.tsx	5393	מסכים וממשק
-src/screens/Atmosphere/ActivityList/useActivityListQuery.ts	5044	מסכים וממשק
-src/screens/Atmosphere/ActivityTab/LiveNowRow.tsx	10495	מסכים וממשק
-src/screens/Atmosphere/ActivityTab/RecommendedEyebrow.tsx	4268	מסכים וממשק
-src/screens/Atmosphere/ActivityTab/__tests__/LiveNowRow.test.tsx	4853	בדיקות
-src/screens/Atmosphere/ActivityTab/__tests__/RecommendedEyebrow.test.tsx	3431	בדיקות
-src/screens/Atmosphere/ActivityTab/__tests__/mix.test.ts	6275	בדיקות
-src/screens/Atmosphere/ActivityTab/__tests__/useActivityFeedQuery.test.tsx	3460	בדיקות
-src/screens/Atmosphere/ActivityTab/__tests__/useRecommendationFeedback.test.ts	3224	בדיקות
-src/screens/Atmosphere/ActivityTab/index.tsx	9394	מסכים וממשק
-src/screens/Atmosphere/ActivityTab/interstitials/FeaturedAppsInterstitial.tsx	9158	מסכים וממשק
-src/screens/Atmosphere/ActivityTab/interstitials/Interstitial.tsx	4415	מסכים וממשק
-src/screens/Atmosphere/ActivityTab/interstitials/RecommendedPublicationsInterstitial.tsx	5904	מסכים וממשק
-src/screens/Atmosphere/ActivityTab/interstitials/__tests__/FeaturedAppsInterstitial.test.tsx	7813	בדיקות
-src/screens/Atmosphere/ActivityTab/interstitials/__tests__/RecommendedPublicationsInterstitial.test.tsx	5436	בדיקות
-src/screens/Atmosphere/ActivityTab/interstitials/__tests__/useRecommendedPublicationsQuery.test.tsx	6567	בדיקות
-src/screens/Atmosphere/ActivityTab/interstitials/useRecommendedPublicationsQuery.ts	4176	מסכים וממשק
-src/screens/Atmosphere/ActivityTab/mix.ts	6842	מסכים וממשק
-src/screens/Atmosphere/ActivityTab/useActivityFeedQuery.ts	9454	מסכים וממשק
-src/screens/Atmosphere/ActivityTab/useRecommendationFeedback.ts	2906	מסכים וממשק
-src/screens/Atmosphere/AppsTab.tsx	5588	מסכים וממשק
-src/screens/Atmosphere/CardVariationsStorybook.tsx	30094	מסכים וממשק
-src/screens/Atmosphere/__tests__/AppsTab.test.tsx	11536	בדיקות
-src/screens/Atmosphere/__tests__/feedback.test.ts	2324	בדיקות
-src/screens/Atmosphere/__tests__/fixtures/exploreResponse.ts	2798	בדיקות
-src/screens/Atmosphere/activity/__tests__/ActivityRow.test.tsx	16793	בדיקות
-src/screens/Atmosphere/activity/__tests__/fixtures.ts	7340	בדיקות
-src/screens/Atmosphere/activity/__tests__/rows.test.ts	12659	בדיקות
-src/screens/Atmosphere/activity/components/ActivityContentHider.tsx	2147	מסכים וממשק
-src/screens/Atmosphere/activity/components/ActivityGroupList.tsx	8261	מסכים וממשק
-src/screens/Atmosphere/activity/components/ActivityHeader.tsx	4705	מסכים וממשק
-src/screens/Atmosphere/activity/components/ActivityRow.tsx	4214	מסכים וממשק
-src/screens/Atmosphere/activity/components/ActivitySentence.tsx	6623	מסכים וממשק
-src/screens/Atmosphere/activity/components/CardStats.tsx	1959	מסכים וממשק
-src/screens/Atmosphere/activity/components/LivestreamCard.tsx	6893	מסכים וממשק
-src/screens/Atmosphere/activity/links.ts	780	מסכים וממשק
-src/screens/Atmosphere/activity/moderation.ts	1331	מסכים וממשק
-src/screens/Atmosphere/activity/rows.ts	12263	מסכים וממשק
-src/screens/Atmosphere/components/AppCard/AppBanner.tsx	1210	מסכים וממשק
-src/screens/Atmosphere/components/AppCard/AppCardCompact.tsx	2545	מסכים וממשק
-src/screens/Atmosphere/components/AppCard/AppCardParts.tsx	3731	מסכים וממשק
-src/screens/Atmosphere/components/AppCard/AppDialog.tsx	4782	מסכים וממשק
-src/screens/Atmosphere/components/AppCard/AppKnownFollowers.tsx	1595	מסכים וממשק
-src/screens/Atmosphere/components/AppCard/Storybook.tsx	9620	מסכים וממשק
-src/screens/Atmosphere/components/AppCard/__tests__/AppCard.test.tsx	5992	בדיקות
-src/screens/Atmosphere/components/AppCard/__tests__/AppDialog.test.tsx	5668	בדיקות
-src/screens/Atmosphere/components/AppCard/appCategories.ts	632	מסכים וממשק
-src/screens/Atmosphere/components/AppCard/index.tsx	3332	מסכים וממשק
-src/screens/Atmosphere/data/__tests__/exploreData.test.ts	19945	בדיקות
-src/screens/Atmosphere/data/__tests__/mapProfiles.test.ts	5395	בדיקות
-src/screens/Atmosphere/data/__tests__/useAtmosphereAppsQuery.test.tsx	6196	בדיקות
-src/screens/Atmosphere/data/__tests__/useAtmosphereExploreQuery.test.tsx	14067	בדיקות
-src/screens/Atmosphere/data/exploreData.ts	2974	מסכים וממשק
-src/screens/Atmosphere/data/mapProfiles.ts	4547	מסכים וממשק
-src/screens/Atmosphere/data/pageCache.ts	1332	מסכים וממשק
-src/screens/Atmosphere/data/useAtmosphereAppsQuery.ts	1082	מסכים וממשק
-src/screens/Atmosphere/data/useAtmosphereExploreQuery.ts	2293	מסכים וממשק
-src/screens/Atmosphere/feedback.tsx	1652	מסכים וממשק
-src/screens/Atmosphere/index.test.tsx	11566	מסכים וממשק
-src/screens/Atmosphere/index.tsx	6659	מסכים וממשק
-src/screens/Atmosphere/metrics/__tests__/content.test.ts	1668	בדיקות
-src/screens/Atmosphere/metrics/__tests__/context.test.tsx	6668	בדיקות
-src/screens/Atmosphere/metrics/__tests__/listImpressions.test.tsx	4414	בדיקות
-src/screens/Atmosphere/metrics/__tests__/paginationMetrics.test.tsx	8344	בדיקות
-src/screens/Atmosphere/metrics/__tests__/useLoadMetrics.test.tsx	5583	בדיקות
-src/screens/Atmosphere/metrics/__tests__/useTabMetrics.test.ts	3660	בדיקות
-src/screens/Atmosphere/metrics/apps.ts	872	מסכים וממשק
-src/screens/Atmosphere/metrics/content.ts	1367	מסכים וממשק
-src/screens/Atmosphere/metrics/context.tsx	7420	מסכים וממשק
-src/screens/Atmosphere/metrics/types.ts	4180	מסכים וממשק
-src/screens/Atmosphere/metrics/useLoadMetrics.ts	2178	מסכים וממשק
-src/screens/Atmosphere/metrics/useTabMetrics.ts	3623	מסכים וממשק
+src/routes.ts	4776	מימוש
+src/screens/Atmosphere/ActivityList/__tests__/ActivityList.test.ts	2493	בדיקות
+src/screens/Atmosphere/ActivityList/__tests__/listImpressions.test.tsx	4515	בדיקות
+src/screens/Atmosphere/ActivityList/__tests__/paginationMetrics.test.tsx	7472	בדיקות
+src/screens/Atmosphere/ActivityList/index.tsx	5516	מסכים וממשק
+src/screens/Atmosphere/ActivityList/useActivityListQuery.ts	5177	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/__tests__/ActivityGroupList.test.tsx	7899	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/ActivityRow.test.tsx	13216	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/FeaturedAppsInterstitial.test.tsx	7772	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/LiveNowRow.test.tsx	5005	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/RecommendedEyebrow.test.tsx	3371	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/RecommendedPublicationsInterstitial.test.tsx	5692	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/fixtures.ts	7382	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/groupLayout.test.ts	6874	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/mapProfiles.test.ts	3345	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/metrics.test.ts	2900	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/mix.test.ts	7869	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/rows.test.ts	12832	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/sortGroupItems.test.ts	3252	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/useActivityFeedQuery.test.tsx	4016	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/useRecommendationFeedback.test.ts	3300	בדיקות
+src/screens/Atmosphere/ActivityTab/__tests__/useRecommendedPublicationsQuery.test.tsx	6605	בדיקות
+src/screens/Atmosphere/ActivityTab/components/ActivityContentCard.tsx	2156	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/components/ActivityContentHider.tsx	2147	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/components/ActivityGroupList.tsx	1849	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/components/ActivityHeader.tsx	6227	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/components/ActivityRow.tsx	3173	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/components/ActivitySentence.tsx	5785	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/components/Eyebrow.tsx	1631	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/components/FeaturedAppsInterstitial.tsx	7527	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/components/FeedHint.tsx	2063	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/components/Interstitial.tsx	3163	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/components/LiveNowRow.tsx	10589	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/components/MoreRow.tsx	7140	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/components/RecommendedEyebrow.tsx	4244	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/components/RecommendedPublicationsInterstitial.tsx	6317	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/components/SectionHeader.tsx	1384	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/const.ts	249	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/data/groupLayout.ts	6401	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/data/links.ts	873	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/data/mapProfiles.ts	3719	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/data/metrics.ts	1756	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/data/mix.ts	7692	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/data/pageCache.ts	1332	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/data/rows.ts	13530	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/data/sortGroupItems.ts	3261	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/data/useActivityFeedQuery.ts	9862	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/data/useRecommendationFeedback.ts	2952	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/data/useRecommendedPublicationsQuery.ts	4182	מסכים וממשק
+src/screens/Atmosphere/ActivityTab/index.tsx	10764	מסכים וממשק
+src/screens/Atmosphere/AppsTab/AppListHeader.tsx	414	מסכים וממשק
+src/screens/Atmosphere/AppsTab/AppsForYou.tsx	3801	מסכים וממשק
+src/screens/Atmosphere/AppsTab/__tests__/AppsTab.test.tsx	11900	בדיקות
+src/screens/Atmosphere/AppsTab/__tests__/useAtmosphereAppsQuery.test.tsx	5282	בדיקות
+src/screens/Atmosphere/AppsTab/featuredApps.ts	799	מסכים וממשק
+src/screens/Atmosphere/AppsTab/index.tsx	6926	מסכים וממשק
+src/screens/Atmosphere/AppsTab/sortApps.ts	493	מסכים וממשק
+src/screens/Atmosphere/AppsTab/useAtmosphereAppsQuery.ts	2206	מסכים וממשק
+src/screens/Atmosphere/index.test.tsx	11714	מסכים וממשק
+src/screens/Atmosphere/index.tsx	7014	מסכים וממשק
+src/screens/Atmosphere/metrics/__tests__/useLoadMetrics.test.tsx	5612	בדיקות
+src/screens/Atmosphere/metrics/__tests__/useTabMetrics.test.ts	2972	בדיקות
+src/screens/Atmosphere/metrics/useLoadMetrics.ts	2208	מסכים וממשק
+src/screens/Atmosphere/metrics/useTabMetrics.ts	2874	מסכים וממשק
 src/screens/Bookmarks.tsx	8901	מסכים וממשק
 src/screens/CustomFeed/CustomFeedLikedBy.tsx	1007	מסכים וממשק
 src/screens/CustomFeed/components/CustomFeedHeader.tsx	22337	מסכים וממשק
@@ -3398,19 +3459,19 @@ src/screens/Home/NoFeedsPinned.tsx	3718	מסכים וממשק
 src/screens/List/ListHiddenScreen.tsx	7458	מסכים וממשק
 src/screens/Log.tsx	4576	מסכים וממשק
 src/screens/Login/ChooseAccountForm.tsx	3111	מסכים וממשק
-src/screens/Login/ForgotPasswordForm.tsx	5576	מסכים וממשק
+src/screens/Login/ForgotPasswordForm.tsx	5578	מסכים וממשק
 src/screens/Login/FormContainer.tsx	700	מסכים וממשק
-src/screens/Login/LoginForm.tsx	21716	מסכים וממשק
+src/screens/Login/LoginForm.tsx	21978	מסכים וממשק
 src/screens/Login/PasswordUpdatedForm.tsx	1217	מסכים וממשק
-src/screens/Login/SetNewPasswordForm.tsx	4970	מסכים וממשק
+src/screens/Login/SetNewPasswordForm.tsx	4972	מסכים וממשק
 src/screens/Login/components/AuthLayout/Header/index.tsx	3569	מסכים וממשק
 src/screens/Login/components/AuthLayout/Header/index.web.tsx	558	מסכים וממשק
 src/screens/Login/components/AuthLayout/context.ts	133	מסכים וממשק
 src/screens/Login/components/AuthLayout/index.tsx	35	מסכים וממשק
 src/screens/Login/components/ConfirmHostingProviderDialog.tsx	5233	מסכים וממשק
 src/screens/Login/components/HostingProviderDialog.tsx	8633	מסכים וממשק
-src/screens/Login/index.tsx	7569	מסכים וממשק
-src/screens/Messages/ChatList.tsx	23476	מסכים וממשק
+src/screens/Login/index.tsx	7392	מסכים וממשק
+src/screens/Messages/ChatList.tsx	23455	מסכים וממשק
 src/screens/Messages/Conversation.tsx	9881	מסכים וממשק
 src/screens/Messages/ConversationSettings/AddMembersLink.tsx	4474	מסכים וממשק
 src/screens/Messages/ConversationSettings/Member.tsx	6562	מסכים וממשק
@@ -3423,8 +3484,8 @@ src/screens/Messages/ConversationSettings/prompts.tsx	4572	מסכים וממשק
 src/screens/Messages/Inbox.tsx	10895	מסכים וממשק
 src/screens/Messages/JoinRequest.tsx	10589	מסכים וממשק
 src/screens/Messages/JoinRequests.tsx	14499	מסכים וממשק
-src/screens/Messages/Settings.tsx	13938	מסכים וממשק
-src/screens/Messages/components/ChatDisabled.tsx	5197	מסכים וממשק
+src/screens/Messages/Settings.tsx	15370	מסכים וממשק
+src/screens/Messages/components/ChatDisabled.tsx	5213	מסכים וממשק
 src/screens/Messages/components/ChatEnded.tsx	2626	מסכים וממשק
 src/screens/Messages/components/ChatFooter.tsx	1637	מסכים וממשק
 src/screens/Messages/components/ChatListItem.tsx	21939	מסכים וממשק
@@ -3473,16 +3534,16 @@ src/screens/ModerationInbox/components/ReportSubjectPreview/BskyRecordSnapshotPr
 src/screens/ModerationInbox/components/ReportSubjectPreview/ChatSubjectPreview.tsx	970	מסכים וממשק
 src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx	3364	מסכים וממשק
 src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx	3527	מסכים וממשק
-src/screens/ModerationInbox/components/ReportSubjectPreview/PostSubjectPreview.test.tsx	9519	מסכים וממשק
-src/screens/ModerationInbox/components/ReportSubjectPreview/PostSubjectPreview.tsx	6345	מסכים וממשק
+src/screens/ModerationInbox/components/ReportSubjectPreview/PostSubjectPreview.test.tsx	10588	מסכים וממשק
+src/screens/ModerationInbox/components/ReportSubjectPreview/PostSubjectPreview.tsx	7353	מסכים וממשק
 src/screens/ModerationInbox/components/ReportSubjectPreview/PreviewContent.tsx	2144	מסכים וממשק
 src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx	4628	מסכים וממשק
 src/screens/ModerationInbox/components/ReportSubjectPreview/StatusSubjectPreview.tsx	3009	מסכים וממשק
 src/screens/ModerationInbox/components/ReportSubjectPreview/atmosphereRecord.ts	1420	מסכים וממשק
 src/screens/ModerationInbox/components/ReportSubjectPreview/bskyRecordSnapshot.ts	2317	מסכים וממשק
 src/screens/ModerationInbox/components/ReportSubjectPreview/index.tsx	6365	מסכים וממשק
-src/screens/ModerationInbox/components/ReportSubjectPreview/postCidMatch.test.ts	3617	בדיקות
-src/screens/ModerationInbox/components/ReportSubjectPreview/postCidMatch.ts	1454	מסכים וממשק
+src/screens/ModerationInbox/components/ReportSubjectPreview/postCidMatch.test.ts	4581	בדיקות
+src/screens/ModerationInbox/components/ReportSubjectPreview/postCidMatch.ts	2034	מסכים וממשק
 src/screens/ModerationInbox/components/ReportSubjectPreview/restrictedLinks.test.tsx	3795	מסכים וממשק
 src/screens/ModerationInbox/components/ReportedSubjectStatus.tsx	947	מסכים וממשק
 src/screens/ModerationInbox/components/SubjectPreview.tsx	1606	מסכים וממשק
@@ -3507,7 +3568,7 @@ src/screens/Notifications/__tests__/avatarRow.test.ts	3558	בדיקות
 src/screens/Notifications/__tests__/refreshPillMetrics.test.ts	7169	בדיקות
 src/screens/Notifications/__tests__/returnToScreen.test.ts	10168	בדיקות
 src/screens/Notifications/__tests__/tabTaps.test.ts	1098	בדיקות
-src/screens/Notifications/__tests__/unread.test.ts	7823	בדיקות
+src/screens/Notifications/__tests__/unread.test.ts	8164	בדיקות
 src/screens/Notifications/__tests__/useWindowScrollPerPage.test.ts	3171	בדיקות
 src/screens/Notifications/components/ActivityEmptyMessage.tsx	2171	מסכים וממשק
 src/screens/Notifications/components/NotificationItem/Item/Avatar.tsx	6823	מסכים וממשק
@@ -3542,7 +3603,7 @@ src/screens/Notifications/refreshPillMetrics.ts	5647	מסכים וממשק
 src/screens/Notifications/returnToScreen.ts	6078	מסכים וממשק
 src/screens/Notifications/rowBorders.ts	293	מסכים וממשק
 src/screens/Notifications/tabTaps.ts	957	מסכים וממשק
-src/screens/Notifications/unread.ts	5499	מסכים וממשק
+src/screens/Notifications/unread.ts	5578	מסכים וממשק
 src/screens/Onboarding/Layout.tsx	9867	מסכים וממשק
 src/screens/Onboarding/StepFindContacts/index.tsx	1995	מסכים וממשק
 src/screens/Onboarding/StepFindContacts/index.web.tsx	254	מסכים וממשק
@@ -3567,20 +3628,21 @@ src/screens/Onboarding/StepSuggestedStarterpacks/index.tsx	4159	מסכים ומ�
 src/screens/Onboarding/index.tsx	3879	מסכים וממשק
 src/screens/Onboarding/state.ts	6268	מסכים וממשק
 src/screens/Onboarding/util.ts	1899	מסכים וממשק
-src/screens/Post/PostEditHistory.tsx	11395	מסכים וממשק
+src/screens/Post/PostEditHistory.tsx	10764	מסכים וממשק
 src/screens/Post/PostLikedBy.tsx	1457	מסכים וממשק
 src/screens/Post/PostQuotes.tsx	3612	מסכים וממשק
 src/screens/Post/PostRepostedBy.tsx	1557	מסכים וממשק
 src/screens/PostThread/components/GrowthHack.tsx	2029	מסכים וממשק
-src/screens/PostThread/components/HeaderDropdown.tsx	3288	מסכים וממשק
+src/screens/PostThread/components/HeaderDropdown.tsx	2792	מסכים וממשק
 src/screens/PostThread/components/LikesStat.tsx	1574	מסכים וממשק
-src/screens/PostThread/components/PostViewCount.tsx	5451	מסכים וממשק
+src/screens/PostThread/components/PostTopicCard.tsx	2523	מסכים וממשק
+src/screens/PostThread/components/PostViewCount.tsx	6422	מסכים וממשק
 src/screens/PostThread/components/ThreadComposePrompt.tsx	3197	מסכים וממשק
 src/screens/PostThread/components/ThreadError.tsx	2512	מסכים וממשק
-src/screens/PostThread/components/ThreadItemAnchor.tsx	25385	מסכים וממשק
+src/screens/PostThread/components/ThreadItemAnchor.tsx	26833	מסכים וממשק
 src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx	5441	מסכים וממשק
 src/screens/PostThread/components/ThreadItemAnchorNoUnauthenticated.tsx	1096	מסכים וממשק
-src/screens/PostThread/components/ThreadItemPost.tsx	14889	מסכים וממשק
+src/screens/PostThread/components/ThreadItemPost.tsx	14952	מסכים וממשק
 src/screens/PostThread/components/ThreadItemPostNoUnauthenticated.tsx	2169	מסכים וממשק
 src/screens/PostThread/components/ThreadItemPostNumber.tsx	4302	מסכים וממשק
 src/screens/PostThread/components/ThreadItemPostTombstone.tsx	1632	מסכים וממשק
@@ -3588,9 +3650,9 @@ src/screens/PostThread/components/ThreadItemReadMore.tsx	3065	מסכים וממ�
 src/screens/PostThread/components/ThreadItemReadMoreUp.tsx	2476	מסכים וממשק
 src/screens/PostThread/components/ThreadItemReplyComposer.tsx	581	מסכים וממשק
 src/screens/PostThread/components/ThreadItemShowOtherReplies.tsx	1686	מסכים וממשק
-src/screens/PostThread/components/ThreadItemTreePost.tsx	15957	מסכים וממשק
+src/screens/PostThread/components/ThreadItemTreePost.tsx	16020	מסכים וממשק
 src/screens/PostThread/const.ts	218	מסכים וממשק
-src/screens/PostThread/index.tsx	25575	מסכים וממשק
+src/screens/PostThread/index.tsx	25815	מסכים וממשק
 src/screens/Profile/ErrorState.tsx	2241	מסכים וממשק
 src/screens/Profile/Header/DisplayName.tsx	1532	מסכים וממשק
 src/screens/Profile/Header/EditProfileDialog.tsx	18266	מסכים וממשק
@@ -3645,11 +3707,11 @@ src/screens/Search/components/AdvancedSearchDialog/__tests__/utils.test.ts	11974
 src/screens/Search/components/AdvancedSearchDialog/hooks.tsx	1424	מסכים וממשק
 src/screens/Search/components/AdvancedSearchDialog/index.tsx	14589	מסכים וממשק
 src/screens/Search/components/AdvancedSearchDialog/utils.ts	12593	מסכים וממשק
-src/screens/Search/components/AutocompleteResults.tsx	3281	מסכים וממשק
+src/screens/Search/components/AutocompleteResults.tsx	4950	מסכים וממשק
 src/screens/Search/components/DetectedLanguagesAdmonition.tsx	3522	מסכים וממשק
 src/screens/Search/components/ModuleHeader.tsx	4477	מסכים וממשק
 src/screens/Search/components/SearchAutocompleteInput/index.native.tsx	612	מסכים וממשק
-src/screens/Search/components/SearchAutocompleteInput/index.tsx	3828	מסכים וממשק
+src/screens/Search/components/SearchAutocompleteInput/index.tsx	3983	מסכים וממשק
 src/screens/Search/components/SearchAutocompleteInput/shared.ts	689	מסכים וממשק
 src/screens/Search/components/SearchHistory.tsx	8978	מסכים וממשק
 src/screens/Search/components/SearchLanguageDropdown.tsx	3938	מסכים וממשק
@@ -3735,21 +3797,22 @@ src/screens/StarterPack/Wizard/StepDetails.tsx	3290	מסכים וממשק
 src/screens/StarterPack/Wizard/StepFeeds.tsx	5181	מסכים וממשק
 src/screens/StarterPack/Wizard/StepProfiles.tsx	3849	מסכים וממשק
 src/screens/StarterPack/Wizard/index.tsx	20013	מסכים וממשק
-src/screens/Takendown.tsx	9112	מסכים וממשק
+src/screens/Takendown.tsx	9137	מסכים וממשק
 src/screens/TakendownNavigator.test.tsx	4777	מסכים וממשק
 src/screens/TakendownNavigator.tsx	2777	מסכים וממשק
-src/screens/Topic.tsx	5604	מסכים וממשק
+src/screens/TopicFeed.tsx	12783	מסכים וממשק
 src/screens/VideoFeed/components/Header.tsx	4696	מסכים וממשק
 src/screens/VideoFeed/components/Scrubber.tsx	6560	מסכים וממשק
-src/screens/VideoFeed/index.tsx	40000	מסכים וממשק
+src/screens/VideoFeed/index.tsx	42122	מסכים וממשק
 src/screens/VideoFeed/index.web.tsx	46	מסכים וממשק
 src/screens/VideoFeed/types.ts	552	מסכים וממשק
 src/state/__mocks__/birthdate.ts	59	מימוש
 src/state/a11y.tsx	1995	מימוש
 src/state/appConfig.tsx	2282	מימוש
 src/state/birthdate.ts	3045	מימוש
-src/state/cache/post-shadow.ts	7898	מימוש
-src/state/cache/profile-shadow.ts	15356	מימוש
+src/state/cache/__tests__/shadow-subscription.test.tsx	7601	בדיקות
+src/state/cache/post-shadow.ts	8199	מימוש
+src/state/cache/profile-shadow.ts	14812	מימוש
 src/state/cache/thread-mutes.tsx	2729	מימוש
 src/state/cache/types.ts	262	מודלים וחוזים
 src/state/dialogs/index.tsx	3663	מימוש
@@ -3760,8 +3823,8 @@ src/state/global-gesture-events/index.tsx	2061	מימוש
 src/state/global-gesture-events/index.web.tsx	278	מימוש
 src/state/home-badge.tsx	770	מימוש
 src/state/messages/__tests__/capabilities.test.tsx	5617	בדיקות
-src/state/messages/__tests__/convo.test.ts	15997	בדיקות
-src/state/messages/convo/agent.ts	55445	מימוש
+src/state/messages/__tests__/convo.test.ts	17653	בדיקות
+src/state/messages/convo/agent.ts	55537	מימוש
 src/state/messages/convo/const.ts	369	מימוש
 src/state/messages/convo/index.tsx	6305	מימוש
 src/state/messages/convo/types.ts	6078	מודלים וחוזים
@@ -3821,7 +3884,7 @@ src/state/queries/find-contacts.ts	3378	מימוש
 src/state/queries/handle-availability.ts	4854	מימוש
 src/state/queries/handle.ts	2461	מימוש
 src/state/queries/index.ts	399	מימוש
-src/state/queries/join-links.ts	9037	מימוש
+src/state/queries/join-links.ts	9077	מימוש
 src/state/queries/known-followers.ts	1722	מימוש
 src/state/queries/labeler.ts	5237	מימוש
 src/state/queries/like.ts	715	מימוש
@@ -3859,11 +3922,11 @@ src/state/queries/messages/restrictChatSettings.ts	3054	מימוש
 src/state/queries/messages/update-all-read.ts	5141	מימוש
 src/state/queries/messages/utils/convo-cache.ts	2392	מימוש
 src/state/queries/messages/withdraw-join-group-chat.ts	1348	מימוש
-src/state/queries/moderation-inbox.ts	10197	מימוש
+src/state/queries/moderation-inbox.ts	10359	מימוש
 src/state/queries/my-blocked-accounts.ts	1426	מימוש
 src/state/queries/my-lists.ts	2679	מימוש
 src/state/queries/my-muted-accounts.ts	1414	מימוש
-src/state/queries/notifications/__tests__/util.test.ts	3631	בדיקות
+src/state/queries/notifications/__tests__/util.test.ts	3697	בדיקות
 src/state/queries/notifications/grouped/__fixtures__/index.ts	30591	מימוש
 src/state/queries/notifications/grouped/__tests__/cursor.test.ts	1380	בדיקות
 src/state/queries/notifications/grouped/__tests__/group-actors.test.ts	8951	בדיקות
@@ -3873,16 +3936,16 @@ src/state/queries/notifications/grouped/__tests__/moderate.test.ts	8514	בדיק
 src/state/queries/notifications/grouped/cursor.ts	933	מימוש
 src/state/queries/notifications/grouped/group-actors.ts	4235	מימוש
 src/state/queries/notifications/grouped/hydrate.ts	12472	מימוש
-src/state/queries/notifications/grouped/index.ts	13696	מימוש
+src/state/queries/notifications/grouped/index.ts	13719	מימוש
 src/state/queries/notifications/grouped/membership.ts	1788	מימוש
 src/state/queries/notifications/grouped/moderate.ts	5504	מימוש
 src/state/queries/notifications/grouped/types.ts	5632	מודלים וחוזים
 src/state/queries/notifications/settings.ts	5640	מימוש
 src/state/queries/notifications/types.ts	1139	מודלים וחוזים
 src/state/queries/notifications/unread.tsx	6077	מימוש
-src/state/queries/notifications/util.ts	3265	מימוש
+src/state/queries/notifications/util.ts	3353	מימוש
 src/state/queries/nuxs/__mocks__/index.ts	437	מימוש
-src/state/queries/nuxs/definitions.ts	3418	מימוש
+src/state/queries/nuxs/definitions.ts	3748	מימוש
 src/state/queries/nuxs/index.ts	2833	מימוש
 src/state/queries/nuxs/types.ts	264	מודלים וחוזים
 src/state/queries/nuxs/util.ts	1036	מימוש
@@ -3912,7 +3975,8 @@ src/state/queries/resolve-link.ts	1968	מימוש
 src/state/queries/resolve-short-link.ts	724	מימוש
 src/state/queries/resolve-uri.ts	2313	מימוש
 src/state/queries/search-posts-params.ts	9717	מימוש
-src/state/queries/search-posts-v2.ts	6229	מימוש
+src/state/queries/search-posts-v2.ts	6382	מימוש
+src/state/queries/search-topics.ts	1029	מימוש
 src/state/queries/service-config.ts	1314	שירותים וליבה
 src/state/queries/service.ts	2300	שירותים וליבה
 src/state/queries/shorten-link.ts	728	מימוש
@@ -3947,7 +4011,7 @@ src/state/queries/verification/useUpdateProfileVerificationCache.ts	1253	מימ�
 src/state/queries/verification/useVerificationCreateMutation.tsx	1754	מימוש
 src/state/queries/verification/useVerificationsRemoveMutation.tsx	1823	מימוש
 src/state/service-config.tsx	2090	שירותים וליבה
-src/state/session/__tests__/clients-test.ts	13656	בדיקות
+src/state/session/__tests__/clients-test.ts	16688	בדיקות
 src/state/session/__tests__/expiry-rescue-test.ts	3384	בדיקות
 src/state/session/__tests__/isolated-routing-test.ts	1995	בדיקות
 src/state/session/__tests__/mock-fetch.ts	3890	בדיקות
@@ -3955,28 +4019,28 @@ src/state/session/__tests__/moderation-isolation-test.ts	2071	בדיקות
 src/state/session/__tests__/moderation-test.ts	1278	בדיקות
 src/state/session/__tests__/provider-abort-test.tsx	5196	בדיקות
 src/state/session/__tests__/provider-clear-query-cache-test.tsx	2973	בדיקות
-src/state/session/__tests__/provider-clients-test.tsx	5905	בדיקות
-src/state/session/__tests__/provider-refresh-session-test.tsx	6413	בדיקות
+src/state/session/__tests__/provider-clients-test.tsx	9455	בדיקות
+src/state/session/__tests__/provider-refresh-session-test.tsx	6610	בדיקות
 src/state/session/__tests__/provider-session-events-test.tsx	18379	בדיקות
 src/state/session/__tests__/session-core-test.ts	36024	בדיקות
 src/state/session/__tests__/session-test.ts	55442	בדיקות
 src/state/session/additional-moderation-authorities.ts	3863	מימוש
-src/state/session/clients.ts	6398	שירותים וליבה
+src/state/session/clients.ts	7932	שירותים וליבה
 src/state/session/create-account.ts	7383	מימוש
 src/state/session/diagnostics.ts	4332	מימוש
 src/state/session/expiry-rescue.ts	846	מימוש
-src/state/session/index.tsx	28248	מימוש
-src/state/session/logging.ts	5457	מימוש
+src/state/session/index.tsx	31218	מימוש
+src/state/session/logging.ts	5433	מימוש
 src/state/session/moderation.ts	4287	מימוש
 src/state/session/network.test.ts	3688	בדיקות
 src/state/session/network.ts	957	מימוש
 src/state/session/reducer.ts	7951	מימוש
-src/state/session/session-core.ts	14911	מימוש
+src/state/session/session-core.ts	15337	מימוש
 src/state/session/session-data.ts	2743	מימוש
 src/state/session/types.ts	2268	מודלים וחוזים
 src/state/session/util.ts	2150	מימוש
 src/state/shell/color-mode.tsx	2029	מימוש
-src/state/shell/composer/index.tsx	6269	מימוש
+src/state/shell/composer/index.tsx	6304	מימוש
 src/state/shell/drawer-open.tsx	1143	מימוש
 src/state/shell/drawer-swipe-disabled.tsx	807	מימוש
 src/state/shell/index.tsx	1308	מימוש
@@ -4006,7 +4070,7 @@ src/storage/hooks/demo-mode.ts	198	מימוש
 src/storage/hooks/dev-mode.ts	648	מימוש
 src/storage/hooks/threadgate-nudged.ts	357	מימוש
 src/storage/index.ts	4116	מימוש
-src/storage/schema.ts	4659	מודלים וחוזים
+src/storage/schema.ts	4689	מודלים וחוזים
 src/style.css	7777	משאבים ונכסים
 src/torah-social/QA-source-UX.md	1770	תיעוד
 src/torah-social/README.md	3287	תיעוד
@@ -4065,20 +4129,20 @@ src/view/com/auth/NativeSplashScreen.tsx	6482	מסכים וממשק
 src/view/com/auth/SplashScreen.tsx	72	מסכים וממשק
 src/view/com/auth/SplashScreen.web.tsx	5466	מסכים וממשק
 src/view/com/composer/AltTextCounterWrapper.tsx	749	מסכים וממשק
-src/view/com/composer/Composer.tsx	85080	מסכים וממשק
+src/view/com/composer/Composer.tsx	92249	מסכים וממשק
 src/view/com/composer/ComposerReplyTo.tsx	9843	מסכים וממשק
-src/view/com/composer/ExternalEmbed.tsx	7159	מסכים וממשק
+src/view/com/composer/ExternalEmbed.tsx	7307	מסכים וממשק
 src/view/com/composer/ExternalEmbedRemoveBtn.tsx	803	מסכים וממשק
 src/view/com/composer/GifAltText.tsx	8345	מסכים וממשק
 src/view/com/composer/SelectMediaButton.tsx	14976	מסכים וממשק
 src/view/com/composer/char-progress/CharProgress.tsx	1597	מסכים וממשק
 src/view/com/composer/drafts/DraftItem.tsx	10820	מסכים וממשק
-src/view/com/composer/drafts/DraftsButton.tsx	3852	מסכים וממשק
+src/view/com/composer/drafts/DraftsButton.tsx	4112	מסכים וממשק
 src/view/com/composer/drafts/DraftsListDialog.test.tsx	5634	מסכים וממשק
 src/view/com/composer/drafts/DraftsListDialog.tsx	8656	מסכים וממשק
-src/view/com/composer/drafts/state/api.ts	21235	מסכים וממשק
+src/view/com/composer/drafts/state/api.ts	21285	מסכים וממשק
 src/view/com/composer/drafts/state/logger.ts	92	מסכים וממשק
-src/view/com/composer/drafts/state/queries.test.tsx	5385	מסכים וממשק
+src/view/com/composer/drafts/state/queries.test.tsx	5531	מסכים וממשק
 src/view/com/composer/drafts/state/queries.ts	10930	מסכים וממשק
 src/view/com/composer/drafts/state/schema.ts	2016	מסכים וממשק
 src/view/com/composer/drafts/state/storage.ts	4507	מסכים וממשק
@@ -4096,14 +4160,14 @@ src/view/com/composer/photos/OpenCameraBtn.web.tsx	140	מסכים וממשק
 src/view/com/composer/photos/SelectGifBtn.tsx	1898	מסכים וממשק
 src/view/com/composer/select-language/PostLanguageSelect.tsx	7618	מסכים וממשק
 src/view/com/composer/select-language/SuggestedLanguage.tsx	16608	מסכים וממשק
-src/view/com/composer/state/composer.test.ts	2764	בדיקות
-src/view/com/composer/state/composer.ts	20888	מסכים וממשק
+src/view/com/composer/state/composer.test.ts	7157	בדיקות
+src/view/com/composer/state/composer.ts	23861	מסכים וממשק
 src/view/com/composer/state/video.ts	15619	מסכים וממשק
 src/view/com/composer/state/videoProgress.test.ts	2227	בדיקות
 src/view/com/composer/state/videoProgress.ts	1698	מסכים וממשק
-src/view/com/composer/text-input/TextInput.tsx	8231	מסכים וממשק
-src/view/com/composer/text-input/TextInput.types.ts	1019	מסכים וממשק
-src/view/com/composer/text-input/TextInput.web.tsx	17204	מסכים וממשק
+src/view/com/composer/text-input/TextInput.tsx	8315	מסכים וממשק
+src/view/com/composer/text-input/TextInput.types.ts	1046	מסכים וממשק
+src/view/com/composer/text-input/TextInput.web.tsx	17916	מסכים וממשק
 src/view/com/composer/text-input/__tests__/TextInput.native.test.tsx	3059	בדיקות
 src/view/com/composer/text-input/mobile/Autocomplete.tsx	3516	מסכים וממשק
 src/view/com/composer/text-input/text-input-util.ts	3593	מסכים וממשק
@@ -4111,7 +4175,9 @@ src/view/com/composer/text-input/textInputWebEmitter.ts	98	מסכים וממשק
 src/view/com/composer/text-input/web/Autocomplete.tsx	6029	מסכים וממשק
 src/view/com/composer/text-input/web/LinkDecorator.ts	2831	מסכים וממשק
 src/view/com/composer/text-input/web/TagDecorator.ts	3339	מסכים וממשק
-src/view/com/composer/threadgate/ThreadgateBtn.tsx	6404	מסכים וממשק
+src/view/com/composer/threadgate/ThreadgateBtn.tsx	6562	מסכים וממשק
+src/view/com/composer/topics/TopicButton.tsx	12095	מסכים וממשק
+src/view/com/composer/topics/recentTopics.ts	1125	מסכים וממשק
 src/view/com/composer/videos/SubtitleDialog.tsx	9583	מסכים וממשק
 src/view/com/composer/videos/SubtitleFilePicker.native.tsx	217	מסכים וממשק
 src/view/com/composer/videos/SubtitleFilePicker.shared.ts	100	מסכים וממשק
@@ -4124,8 +4190,8 @@ src/view/com/composer/videos/VideoTranscodeProgress.tsx	1839	מסכים וממש
 src/view/com/composer/videos/isAnimatedGif.ts	1499	מסכים וממשק
 src/view/com/composer/videos/metadata.ts	1072	מסכים וממשק
 src/view/com/composer/videos/metadata.web.ts	3278	מסכים וממשק
-src/view/com/feeds/ComposerPrompt.tsx	7291	מסכים וממשק
-src/view/com/feeds/FeedPage.tsx	6527	מסכים וממשק
+src/view/com/feeds/ComposerPrompt.tsx	2908	מסכים וממשק
+src/view/com/feeds/FeedPage.tsx	7147	מסכים וממשק
 src/view/com/feeds/FeedSourceCard.tsx	5625	מסכים וממשק
 src/view/com/feeds/MissingFeed.tsx	6630	מסכים וממשק
 src/view/com/feeds/ProfileFeedgens.tsx	7390	מסכים וממשק
@@ -4149,7 +4215,7 @@ src/view/com/pager/layout.ts	1001	מסכים וממשק
 src/view/com/post-thread/PostLikedBy.tsx	3166	מסכים וממשק
 src/view/com/post-thread/PostQuotes.tsx	5024	מסכים וממשק
 src/view/com/post-thread/PostRepostedBy.tsx	3208	מסכים וממשק
-src/view/com/post/Post.tsx	9863	מסכים וממשק
+src/view/com/post/Post.tsx	10204	מסכים וממשק
 src/view/com/posts/CustomFeedEmptyState.tsx	3150	מסכים וממשק
 src/view/com/posts/DiscoverFallbackHeader.tsx	1169	מסכים וממשק
 src/view/com/posts/FeedShutdownMsg.tsx	4636	מסכים וממשק
@@ -4157,14 +4223,14 @@ src/view/com/posts/FollowingEmptyState.tsx	3011	מסכים וממשק
 src/view/com/posts/FollowingEndOfFeed.tsx	2854	מסכים וממשק
 src/view/com/posts/PostFeed.tsx	37390	מסכים וממשק
 src/view/com/posts/PostFeedErrorMessage.tsx	8598	מסכים וממשק
-src/view/com/posts/PostFeedItem.tsx	18502	מסכים וממשק
+src/view/com/posts/PostFeedItem.tsx	18544	מסכים וממשק
 src/view/com/posts/PostFeedReason.tsx	3756	מסכים וממשק
 src/view/com/posts/ShowLessFollowup.tsx	1115	מסכים וממשק
 src/view/com/posts/ViewFullThread.tsx	2220	מסכים וממשק
 src/view/com/profile/ProfileCard.tsx	1139	מסכים וממשק
 src/view/com/profile/ProfileFollowers.tsx	7865	מסכים וממשק
 src/view/com/profile/ProfileFollows.tsx	6954	מסכים וממשק
-src/view/com/profile/ProfileMenu.tsx	25737	מסכים וממשק
+src/view/com/profile/ProfileMenu.tsx	24734	מסכים וממשק
 src/view/com/profile/ProfileSubpageHeader.tsx	5819	מסכים וממשק
 src/view/com/testing/TestCtrls.e2e.tsx	3751	מסכים וממשק
 src/view/com/testing/TestCtrls.tsx	46	מסכים וממשק
@@ -4181,7 +4247,7 @@ src/view/com/util/List.web.tsx	27537	מסכים וממשק
 src/view/com/util/LoadMoreRetryBtn.tsx	904	מסכים וממשק
 src/view/com/util/LoadingPlaceholder.tsx	3839	מסכים וממשק
 src/view/com/util/MainScrollProvider.tsx	8314	מסכים וממשק
-src/view/com/util/PostMeta.tsx	5996	מסכים וממשק
+src/view/com/util/PostMeta.tsx	6103	מסכים וממשק
 src/view/com/util/PressableWithHover.tsx	815	מסכים וממשק
 src/view/com/util/TimeElapsed.tsx	1036	מסכים וממשק
 src/view/com/util/Toast.tsx	1118	מסכים וממשק
@@ -4203,7 +4269,7 @@ src/view/com/util/listNativeTag.ts	367	מסכים וממשק
 src/view/com/util/listNativeTag.web.ts	274	מסכים וממשק
 src/view/com/util/load-latest/LoadLatestBtn.tsx	3949	מסכים וממשק
 src/view/com/util/numeric/format.ts	215	מסכים וממשק
-src/view/com/util/text/Text.tsx	2489	מסכים וממשק
+src/view/com/util/text/Text.tsx	1881	מסכים וממשק
 src/view/com/util/useListVirtualizer.web.ts	18598	מסכים וממשק
 src/view/icons/Logo.tsx	2377	מסכים וממשק
 src/view/icons/Logomark.tsx	1064	מסכים וממשק
@@ -4216,7 +4282,7 @@ src/view/screens/DebugMod/GroupedNotifications.tsx	17487	מסכים וממשק
 src/view/screens/DebugMod/index.tsx	30639	מסכים וממשק
 src/view/screens/DebugMod/mock.ts	7369	מסכים וממשק
 src/view/screens/Feeds.tsx	21780	מסכים וממשק
-src/view/screens/Home.tsx	11257	מסכים וממשק
+src/view/screens/Home.tsx	11780	מסכים וממשק
 src/view/screens/Lists.tsx	2688	מסכים וממשק
 src/view/screens/ModerationBlockedAccounts.tsx	5286	מסכים וממשק
 src/view/screens/ModerationModlists.tsx	2759	מסכים וממשק
@@ -4229,6 +4295,7 @@ src/view/screens/Storybook/Admonitions.tsx	3675	מסכים וממשק
 src/view/screens/Storybook/Breakpoints.tsx	737	מסכים וממשק
 src/view/screens/Storybook/Buttons.tsx	3478	מסכים וממשק
 src/view/screens/Storybook/Dialogs.tsx	11787	מסכים וממשק
+src/view/screens/Storybook/EmojiFallback.tsx	3266	מסכים וממשק
 src/view/screens/Storybook/Forms.tsx	13971	מסכים וממשק
 src/view/screens/Storybook/Haptics.tsx	3221	מסכים וממשק
 src/view/screens/Storybook/Icons.tsx	2241	מסכים וממשק
@@ -4236,7 +4303,7 @@ src/view/screens/Storybook/InviteFriendsStory.tsx	573	מסכים וממשק
 src/view/screens/Storybook/Links.tsx	3175	מסכים וממשק
 src/view/screens/Storybook/ListContained.tsx	3022	מסכים וממשק
 src/view/screens/Storybook/LocationStory.tsx	685	מסכים וממשק
-src/view/screens/Storybook/Menus.tsx	2453	מסכים וממשק
+src/view/screens/Storybook/Menus.tsx	4584	מסכים וממשק
 src/view/screens/Storybook/NewPostsPill.tsx	7804	מסכים וממשק
 src/view/screens/Storybook/Notifications.tsx	2648	מסכים וממשק
 src/view/screens/Storybook/Palette.tsx	7070	מסכים וממשק
@@ -4255,15 +4322,15 @@ src/view/screens/Storybook/Toasts.tsx	4475	מסכים וממשק
 src/view/screens/Storybook/Tooltips.tsx	1750	מסכים וממשק
 src/view/screens/Storybook/Typography.tsx	2027	מסכים וממשק
 src/view/screens/Storybook/index.tsx	526	מסכים וממשק
-src/view/screens/Storybook/stories.ts	7977	מסכים וממשק
+src/view/screens/Storybook/stories.ts	8461	מסכים וממשק
 src/view/screens/Support.tsx	1413	מסכים וממשק
 src/view/screens/TermsOfService.tsx	1348	מסכים וממשק
 src/view/shell/BlockDrawerGesture.tsx	776	מסכים וממשק
 src/view/shell/BlockDrawerGesture.web.tsx	98	מסכים וממשק
 src/view/shell/Composer.ios.test.tsx	3586	מסכים וממשק
-src/view/shell/Composer.ios.tsx	2934	מסכים וממשק
-src/view/shell/Composer.tsx	1597	מסכים וממשק
-src/view/shell/Composer.web.tsx	3057	מסכים וממשק
+src/view/shell/Composer.ios.tsx	2973	מסכים וממשק
+src/view/shell/Composer.tsx	1627	מסכים וממשק
+src/view/shell/Composer.web.tsx	3152	מסכים וממשק
 src/view/shell/Drawer.test.tsx	6105	מסכים וממשק
 src/view/shell/Drawer.tsx	25908	מסכים וממשק
 src/view/shell/NavSignupCard.tsx	2352	מסכים וממשק
@@ -4272,13 +4339,13 @@ src/view/shell/bottom-bar/BottomBarStyles.tsx	1611	מסכים וממשק
 src/view/shell/bottom-bar/BottomBarWeb.tsx	12828	מסכים וממשק
 src/view/shell/createNativeStackNavigatorWithAuth.tsx	8076	מסכים וממשק
 src/view/shell/desktop/Feeds.tsx	6741	מסכים וממשק
-src/view/shell/desktop/LeftNav.tsx	28653	מסכים וממשק
+src/view/shell/desktop/LeftNav.tsx	28955	מסכים וממשק
 src/view/shell/desktop/RightNav.tsx	6321	מסכים וממשק
-src/view/shell/desktop/Search.tsx	2582	מסכים וממשק
+src/view/shell/desktop/Search.tsx	2885	מסכים וממשק
 src/view/shell/desktop/SidebarTrendingTopics.tsx	5923	מסכים וממשק
 src/view/shell/desktop/composeButtonLayout.test.ts	1459	בדיקות
 src/view/shell/desktop/composeButtonLayout.ts	491	מסכים וממשק
-src/view/shell/index.tsx	9704	מסכים וממשק
+src/view/shell/index.tsx	9801	מסכים וממשק
 src/view/shell/index.web.tsx	6923	מסכים וממשק
 src/view/shell/nativeTabBarVisibility.test.ts	1592	בדיקות
 src/view/shell/nativeTabBarVisibility.ts	825	מסכים וממשק

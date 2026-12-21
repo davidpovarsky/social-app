@@ -1,14 +1,14 @@
 # Torah Social · לקוח
 
 <!-- code-atlas-live-sync-20261221 -->
-## קטלוג חי לענף הנוכחי (`recovery/torah-social-20261212-4e3ffb32`)
+## קטלוג חי לענף הנוכחי (`upstream-sync/social-app-20261222`)
 
-- **מאגר:** `davidpovarsky/social-app` · **ענף:** `recovery/torah-social-20261212-4e3ffb32` · **בסיס מסונכרן:** `875b51cc317d` · **תאריך סנכרון:** `2026-12-21`
-- **סה״כ נתיבים במעקב (אחרי ניקיון):** `4,289` · **תיקיות קוד:** `469`
+- **מאגר:** `davidpovarsky/social-app` · **ענף:** `upstream-sync/social-app-20261222` · **בסיס מסונכרן:** `47aa33a29cff` · **תאריך סנכרון:** `2026-12-22`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `4,356` · **תיקיות קוד:** `473`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
-### עץ ברמה העליונה (recovery/torah-social-20261212-4e3ffb32)
+### עץ ברמה העליונה (upstream-sync/social-app-20261222)
 
 ```text
   .buckconfig
@@ -20,7 +20,7 @@
   .env.e2e
   .env.example
   .fingerprintignore
-  .github/  (50)
+  .github/  (51)
   .gitignore
   .husky/  (1)
   .jscodeshift/  (3)
@@ -48,12 +48,12 @@
   __mocks__/  (7)
   __tests__/  (12)
   app.config.js
-  assets/  (745)
+  assets/  (746)
   babel.config.js
   bskyembed/  (46)
   bskylink/  (62)
-  bskyogcard/  (39)
-  bskyweb/  (94)
+  bskyogcard/  (40)
+  bskyweb/  (96)
   code-signing/  (1)
   crowdin.yml
   dev-env/  (11)
@@ -70,11 +70,11 @@
   lingui.config.ts
   lint-rules/  (7)
   metro.config.ts
-  modules/  (189)
+  modules/  (191)
   oxlint-suppressions.json
   package.json
   paseo.json
-  patches/  (60)
+  patches/  (70)
   plugins/  (46)
   pnpm-lock.yaml
   pnpm-workspace.yaml
@@ -82,7 +82,7 @@
   public/  (1)
   render.yaml
   scripts/  (55)
-  src/  (2394)
+  src/  (2444)
   svgo.config.mjs
   tsconfig.check.android.json
   tsconfig.check.ios.json
@@ -91,18 +91,18 @@
   tsconfig.json
 ```
 
-### התפלגות נתיבים (recovery/torah-social-20261212-4e3ffb32)
+### התפלגות נתיבים (upstream-sync/social-app-20261222)
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|
-| מסכים וממשק | 1797 | `__mocks__/@gorhom/bottom-sheet.tsx` · `assets/icons/ui/Accessibility_Stroke2_Corner2_Rounded.svg` |
-| משאבים ונכסים | 1021 | `.buckconfig` · `.bundle/config` |
-| מימוש | 850 | `.eloqnt/config.ts` · `.jscodeshift/file/lingui-v5.js` |
-| בדיקות | 293 | `__tests__/lib/async/bundle.test.ts` · `__tests__/lib/email.test.ts` |
-| בנייה וכלים | 128 | `.github/ISSUE_TEMPLATE/bug_report.yml` · `.github/ISSUE_TEMPLATE/bug_report_fabric.yml` |
-| תיעוד | 93 | `AGENTS.md` · `ASSETS.md` |
-| מודלים וחוזים | 60 | `bskylink/src/db/schema.ts` · `bskyogcard/src/types/bsky/index.ts` |
-| שירותים וליבה | 47 | `Dockerfile.torah-runtime` · `bskylink/src/cache/safelinkClient.ts` |
+| מסכים וממשק | 1820 | `__mocks__/@gorhom/bottom-sheet.tsx` · `assets/icons/ui/Accessibility_Stroke2_Corner2_Rounded.svg` |
+| משאבים ונכסים | 1025 | `.buckconfig` · `.bundle/config` |
+| מימוש | 868 | `.eloqnt/config.ts` · `.jscodeshift/file/lingui-v5.js` |
+| בדיקות | 305 | `__tests__/lib/async/bundle.test.ts` · `__tests__/lib/email.test.ts` |
+| בנייה וכלים | 130 | `.github/ISSUE_TEMPLATE/bug_report.yml` · `.github/ISSUE_TEMPLATE/bug_report_fabric.yml` |
+| תיעוד | 99 | `AGENTS.md` · `ASSETS.md` |
+| מודלים וחוזים | 61 | `bskylink/src/db/schema.ts` · `bskyogcard/src/types/bsky/index.ts` |
+| שירותים וליבה | 48 | `Dockerfile.torah-runtime` · `bskylink/src/cache/safelinkClient.ts` |
 <!-- /code-atlas-live-sync-20261221 -->
 
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.tsv) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
