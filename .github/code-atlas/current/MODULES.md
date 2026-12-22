@@ -1,6 +1,6 @@
 # social-app · מפת תיקיות מימוש חיה (upstream-sync/social-app-20261222)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `upstream-sync/social-app-20261222` · גרסה `47aa33a29c` · סונכרן `2026-12-22`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `upstream-sync/social-app-20261222` · גרסה `dea54fae6a` · סונכרן `2026-12-22`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|

@@ -73,7 +73,7 @@ path	size	category
 AGENTS.md	27201	תיעוד
 ASSETS.md	16222	תיעוד
 CLAUDE.md	2902	תיעוד
-CODE_ATLAS.md	15587	תיעוד
+CODE_ATLAS.md	15563	תיעוד
 Dockerfile	5467	משאבים ונכסים
 Dockerfile.bskylink	1325	משאבים ונכסים
 Dockerfile.bskyogcard	1379	משאבים ונכסים
@@ -2023,7 +2023,7 @@ src/components/Dialog/context.test.tsx	2466	מסכים וממשק
 src/components/Dialog/context.ts	2172	מסכים וממשק
 src/components/Dialog/dismissal.web.test.tsx	4635	מסכים וממשק
 src/components/Dialog/index.tsx	19711	מסכים וממשק
-src/components/Dialog/index.web.tsx	11440	מסכים וממשק
+src/components/Dialog/index.web.tsx	11334	מסכים וממשק
 src/components/Dialog/shared.tsx	1682	מסכים וממשק
 src/components/Dialog/sheet-wrapper.ts	702	מסכים וממשק
 src/components/Dialog/sourceViewTag.test.ts	2603	בדיקות
@@ -2798,14 +2798,14 @@ src/components/moderation/PostHider.tsx	4554	מסכים וממשק
 src/components/moderation/ProfileHeaderAlerts.tsx	1146	מסכים וממשק
 src/components/moderation/ReportDialog/ReportDialogMetadataContext.tsx	767	מסכים וממשק
 src/components/moderation/ReportDialog/action.test.tsx	4361	מסכים וממשק
-src/components/moderation/ReportDialog/action.ts	6830	מסכים וממשק
+src/components/moderation/ReportDialog/action.ts	6827	מסכים וממשק
 src/components/moderation/ReportDialog/const.ts	8129	מסכים וממשק
 src/components/moderation/ReportDialog/copy.test.ts	954	בדיקות
 src/components/moderation/ReportDialog/copy.ts	3079	מסכים וממשק
 src/components/moderation/ReportDialog/errors.test.ts	3265	בדיקות
 src/components/moderation/ReportDialog/errors.ts	2402	מסכים וממשק
 src/components/moderation/ReportDialog/index.tsx	36390	מסכים וממשק
-src/components/moderation/ReportDialog/isolated.test.tsx	5958	מסכים וממשק
+src/components/moderation/ReportDialog/isolated.test.tsx	6077	מסכים וממשק
 src/components/moderation/ReportDialog/state.test.ts	4434	בדיקות
 src/components/moderation/ReportDialog/state.ts	5781	מסכים וממשק
 src/components/moderation/ReportDialog/types.ts	2643	מסכים וממשק
@@ -3213,7 +3213,7 @@ src/lib/network-health.test.ts	3909	בדיקות
 src/lib/network-health.ts	1078	מימוש
 src/lib/notifications/__tests__/moderation.test.ts	2907	בדיקות
 src/lib/notifications/__tests__/registration.test.ts	6139	בדיקות
-src/lib/notifications/__tests__/service.test.ts	2244	בדיקות
+src/lib/notifications/__tests__/service.test.ts	2240	בדיקות
 src/lib/notifications/channels.ts	5683	מימוש
 src/lib/notifications/moderation.ts	2425	מימוש
 src/lib/notifications/notifications.e2e.ts	583	מימוש
@@ -3862,11 +3862,11 @@ src/state/preferences/moderation-opts.tsx	2547	מימוש
 src/state/preferences/subtitles.tsx	1357	מימוש
 src/state/preferences/trending.tsx	2410	מימוש
 src/state/preferences/used-starter-packs.tsx	1260	מימוש
-src/state/queries/__tests__/handle-availability-isolation.test.ts	6478	בדיקות
+src/state/queries/__tests__/handle-availability-isolation.test.ts	6476	בדיקות
 src/state/queries/__tests__/list-members.test.ts	2129	בדיקות
 src/state/queries/__tests__/list-opt-out.test.tsx	3001	בדיקות
-src/state/queries/__tests__/moderation-inbox-routing.test.tsx	7406	בדיקות
-src/state/queries/__tests__/pds-detection-isolation.test.ts	6004	בדיקות
+src/state/queries/__tests__/moderation-inbox-routing.test.tsx	7455	בדיקות
+src/state/queries/__tests__/pds-detection-isolation.test.ts	6002	בדיקות
 src/state/queries/__tests__/search-posts-params.test.ts	7737	בדיקות
 src/state/queries/__tests__/starter-packs.test.tsx	5323	בדיקות
 src/state/queries/activity-subscriptions.ts	3386	מימוש

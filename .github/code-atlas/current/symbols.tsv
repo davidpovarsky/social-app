@@ -2147,9 +2147,9 @@ src/components/moderation/ReportDialog/ReportDialogMetadataContext.tsx	3	ReportD
 src/components/moderation/ReportDialog/ReportDialogMetadataContext.tsx	7	ReportDialogMetadataRef
 src/components/moderation/ReportDialog/ReportDialogMetadataContext.tsx	16	Provider
 src/components/moderation/ReportDialog/ReportDialogMetadataContext.tsx	22	useReportDialogMetadataContext
-src/components/moderation/ReportDialog/action.ts	21	ReportInput
-src/components/moderation/ReportDialog/action.ts	23	useSubmitReportMutation
-src/components/moderation/ReportDialog/action.ts	201	toOpenSubject
+src/components/moderation/ReportDialog/action.ts	20	ReportInput
+src/components/moderation/ReportDialog/action.ts	22	useSubmitReportMutation
+src/components/moderation/ReportDialog/action.ts	203	toOpenSubject
 src/components/moderation/ReportDialog/copy.ts	5	useCopyForSubject
 src/components/moderation/ReportDialog/copy.ts	13	useGetCopyForSubject
 src/components/moderation/ReportDialog/errors.ts	5	ReportErrorKind
@@ -2162,7 +2162,7 @@ src/components/moderation/ReportDialog/index.tsx	64	ReportCategoryConfig
 src/components/moderation/ReportDialog/index.tsx	65	ReportOption
 src/components/moderation/ReportDialog/index.tsx	77	useGlobalReportDialogControl
 src/components/moderation/ReportDialog/index.tsx	81	GlobalReportDialog
-src/components/moderation/ReportDialog/isolated.test.tsx	54	renderMutation
+src/components/moderation/ReportDialog/isolated.test.tsx	57	renderMutation
 src/components/moderation/ReportDialog/state.ts	3	ReportCategoryConfig
 src/components/moderation/ReportDialog/state.ts	4	ReportOption
 src/components/moderation/ReportDialog/state.ts	8	NciiQualification
