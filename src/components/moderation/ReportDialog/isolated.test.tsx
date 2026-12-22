@@ -29,13 +29,16 @@ jest.mock('@lingui/react', () => ({
 }))
 jest.mock('#/logger', () => ({logger: {info: jest.fn()}}))
 jest.mock('#/state/session', () => ({
-  useAppviewClient: () => ({call: mockCall}),
+  useFirstPartyProxyClient: () => ({call: mockCall}),
+  useThirdPartyProxyClient: () => ({
+    call: () => Promise.reject(new Error('third-party client used')),
+  }),
 }))
 
-const env = jest.requireMock('#/env') as {
+const env = jest.requireMock<{
   BLUESKY_PROXY_DID: string
   MOD_PROXY_DID?: string
-}
+}>('#/env')
 const originalDev = __DEV__
 const state = {
   ...initialState,

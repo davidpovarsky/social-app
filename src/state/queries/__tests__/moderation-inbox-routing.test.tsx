@@ -29,7 +29,8 @@ jest.mock('#/env', () => ({
   MOD_PROXY_DID: undefined,
 }))
 jest.mock('#/state/session', () => ({
-  useAppviewClient: () => mockClient,
+  useFirstPartyProxyClient: () => mockClient,
+  useLabelerProxyClient: () => mockClient,
   useSession: () => ({
     hasSession: true,
     currentAccount: {did: 'did:plc:abcdefghijklmnopqrstuvwx'},
@@ -45,11 +46,11 @@ jest.mock('@lingui/react', () => ({
 jest.mock('#/components/Toast', () => ({show: jest.fn()}))
 jest.mock('#/logger', () => ({logger: {error: jest.fn()}}))
 
-const env = jest.requireMock('#/env') as {
+const env = jest.requireMock<{
   TORAH_ISOLATED_NETWORK: boolean
   BLUESKY_PROXY_DID: string
   MOD_PROXY_DID?: string
-}
+}>('#/env')
 const mockFetch = jest.fn((_path: string, _init: RequestInit) =>
   Promise.resolve(
     new Response(

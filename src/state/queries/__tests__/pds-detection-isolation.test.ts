@@ -21,7 +21,7 @@ jest.mock('#/state/session/clients', () => ({
 const did = 'did:plc:abcdefghijklmnopqrstuvwx'
 const host = 'https://pds.torah-test.invalid'
 const handle = 'alice.torah-test.invalid'
-const env = jest.requireMock('#/env') as {TORAH_ISOLATED_NETWORK: boolean}
+const env = jest.requireMock<{TORAH_ISOLATED_NETWORK: boolean}>('#/env')
 const actualFetch = global.fetch
 const mockFetch = jest.fn<ReturnType<typeof fetch>, Parameters<typeof fetch>>()
 

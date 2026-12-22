@@ -11,13 +11,13 @@ jest.mock('expo-application', () => ({
   applicationId: 'com.davidpovarsky.torahsocial',
 }))
 
-const env = jest.requireMock('#/env') as {
+const env = jest.requireMock<{
   TORAH_ISOLATED_NETWORK: boolean
   BLUESKY_PROXY_DID: string
-}
-const native = jest.requireMock('expo-application') as {
+}>('#/env')
+const native = jest.requireMock<{
   applicationId: string | null
-}
+}>('expo-application')
 
 beforeEach(() => {
   env.TORAH_ISOLATED_NETWORK = true

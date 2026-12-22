@@ -7,7 +7,6 @@ import {useMutation} from '@tanstack/react-query'
 import {isBlueskyModerationService} from '#/lib/constants'
 import {logger} from '#/logger'
 import {
-  useAppviewClient,
   useFirstPartyProxyClient,
   useThirdPartyProxyClient,
 } from '#/state/session'
@@ -22,7 +21,6 @@ type ReportInput = com.atproto.moderation.createReport.$InputBody
 
 export function useSubmitReportMutation() {
   const {_} = useLingui()
-  const appviewClient = useAppviewClient()
   const firstPartyClient = useFirstPartyProxyClient()
   const thirdPartyClient = useThirdPartyProxyClient()
 
@@ -169,11 +167,15 @@ export function useSubmitReportMutation() {
         if (TORAH_ISOLATED_NETWORK) {
           // This endpoint is owned by the configured AppView. It does not
           // require a fabricated labeler profile or public DID discovery.
-          await appviewClient.call(com.atproto.moderation.createReport, report, {
-            service: getIsolatedReportService(),
-            validateResponse: true,
-            strictResponseProcessing: true,
-          })
+          await firstPartyClient.call(
+            com.atproto.moderation.createReport,
+            report,
+            {
+              service: getIsolatedReportService(),
+              validateResponse: true,
+              strictResponseProcessing: true,
+            },
+          )
         } else if (labeler) {
           const client = isBlueskyModerationService(labeler.creator.did)
             ? firstPartyClient

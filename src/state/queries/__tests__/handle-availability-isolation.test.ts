@@ -26,7 +26,7 @@ const host = 'https://pds.torah-test.invalid'
 const serviceDid = 'did:web:pds.torah-test.invalid'
 const handle = 'alice.torah-test.invalid'
 const did = 'did:plc:abcdefghijklmnopqrstuvwx'
-const env = jest.requireMock('#/env') as {TORAH_ISOLATED_NETWORK: boolean}
+const env = jest.requireMock<{TORAH_ISOLATED_NETWORK: boolean}>('#/env')
 const actualFetch = global.fetch
 const mockFetch = jest.fn<ReturnType<typeof fetch>, Parameters<typeof fetch>>()
 
